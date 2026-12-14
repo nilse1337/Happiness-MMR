@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happiness MMR</title>
+<meta name="claude:search" content="Een tweetalige test (Nederlands en Engels, met vlaggetjes) in gamingstijl waarmee je je Happiness MMR kalibreert: 12 placement-vragen en een emotiekeuze geven een score en een rank, van Wood III tot Challenger. De 22 ranks volgen de emotionele schaal (upward en downward spiral), elk met groeitips, derank-signalen en Hoe?-knoppen met uitleg, oefeningen, boeken, video's en apps. Donkere, verzorgde pagina met zachte kleurgloed en een spiraal van paars en blauw naar goud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a12;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.075);--edge:rgba(255,255,255,.09);--ink:#f4f1fb;--mute:#aea8c2;--gold:#f2d25c;--orange:#ff8a3d;--rad:20px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(40vw 40vw at 85% 8%,rgba(247,146,50,.20),transparent 70%),
+ radial-gradient(45vw 45vw at 5% 30%,rgba(169,120,234,.18),transparent 70%),
+ radial-gradient(40vw 40vw at 70% 75%,rgba(59,184,204,.14),transparent 70%),
+ radial-gradient(35vw 35vw at 15% 95%,rgba(236,68,114,.12),transparent 70%),var(--bg)}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.6vw,60px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:19px}
+p{margin:0 0 12px}
+a{color:var(--gold)}
+.rk,.num,.mono{font-family:"Chakra Petch",Inter,sans-serif}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--rad);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sub{color:var(--mute);max-width:68ch}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,10,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Manrope;font-weight:800;font-size:19px;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand i{width:26px;height:26px;border-radius:50%;background:conic-gradient(#efe46e,#f79232,#ec4472,#a978ea,#4a8fe8,#3bb8cc,#efe46e);box-shadow:0 0 18px rgba(247,146,50,.45)}
+.brand span{color:var(--gold)}
+nav .links a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 6px}
+nav .links a:hover{color:var(--ink)}
+.lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
+.lang button{display:flex;align-items:center;gap:7px;background:transparent;color:var(--mute);padding:6px 12px;border-radius:999px;min-height:36px;font-weight:600;font-size:14px}
+.lang button svg{width:22px;height:15px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#120d18}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cta{background:linear-gradient(95deg,#f2d25c,#ff8a3d);color:#1a0f05;font-family:Manrope;font-weight:800;font-size:17px;padding:13px 26px;border-radius:999px;box-shadow:0 8px 30px rgba(255,138,61,.35)}
+.ghost{background:var(--glass2);color:var(--ink);padding:12px 22px;border:1px solid var(--edge);border-radius:999px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:#d6d0e6;max-width:54ch;margin-top:20px}
+.basis{font-size:15px;color:var(--mute);max-width:54ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 30px}
+.stats{display:flex;flex-wrap:wrap;gap:0}
+.stats div{padding:2px 26px 2px 0;margin-right:26px;border-right:1px solid var(--edge);font-size:14px;color:var(--mute)}
+.stats div:last-child{border:0}
+.stats strong{display:block;font-family:"Chakra Petch";font-size:30px;color:var(--ink);line-height:1.2}
+.spiralbox{padding:18px;position:relative}
+.spiralbox::after{content:"";position:absolute;inset:20% 15%;background:radial-gradient(closest-side,rgba(242,210,92,.18),transparent);z-index:-1}
+#spiral{width:100%;max-width:470px;margin:0 auto;display:block}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}#spiral{max-width:420px}}
+.lastrun{font-size:14px;color:var(--mute);margin-top:14px}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:22px}
+.steps .glass{padding:22px}
+.steps i{display:block;width:40px;height:40px;border-radius:12px;margin-bottom:14px}
+.steps p{color:var(--mute);font-size:15px;margin:6px 0 0}
+/* test */
+.box{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,40px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.bar{height:8px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;margin:10px 0 24px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a5ce6,#e94e8a,#ff8a3d,#f2d25c);transition:width .3s}
+.meta{color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;font-family:"Chakra Petch"}
+#q{font-size:clamp(21px,2.8vw,28px);margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opts button{background:rgba(255,255,255,.04);color:var(--ink);text-align:left;padding:13px 18px;border:1px solid var(--edge);font-size:16px;transition:border-color .15s,background .15s}
+.opts button:hover,.opts button.sel{border-color:var(--gold);background:rgba(242,210,92,.08)}
+.emo{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.emo button{display:flex;gap:10px;align-items:center;font-size:15px}
+.emo button i{flex:none;width:14px;height:14px;border-radius:50%}
+.nav2{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+/* result */
+#result{display:none}
+.res{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;max-width:1240px;margin:0 auto;align-items:start}
+@media(max-width:780px){.res{grid-template-columns:minmax(0,1fr)}}
+.badge{border-radius:24px;padding:30px 22px;text-align:center;color:#120d18;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.badge .n{font-family:"Chakra Petch";font-size:15px;font-weight:700;opacity:.75}
+.badge .rk{font-size:40px;font-weight:700;margin:6px 0}
+.badge .mmr{font-family:"Chakra Petch";font-size:60px;font-weight:700;line-height:1}
+.badge .lab{font-size:14px;font-weight:600}
+.badge .em{font-weight:600;margin-top:12px;font-size:15px}
+.prog{margin-top:16px;font-size:14px;color:var(--mute)}
+.prog .bar{margin:6px 0}
+.crisis{border:1px solid rgba(255,107,107,.6);background:rgba(255,80,80,.09);border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:15px}
+/* ladder */
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tiers a{text-decoration:none;color:#120d18;font-weight:700;font-family:"Chakra Petch";padding:7px 15px;border-radius:999px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:18px;margin-top:26px}
+.card{border-radius:var(--rad);overflow:hidden;background:var(--glass);border:1px solid var(--edge)}
+.card.me{border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,210,92,.16),0 20px 60px rgba(0,0,0,.35)}
+.card header{padding:16px 18px;color:#120d18;display:flex;gap:14px;align-items:center}
+.card .num{font-weight:700;font-size:28px;width:52px;height:52px;flex:none;border-radius:14px;background:rgba(255,255,255,.4);display:grid;place-items:center}
+.card header .rk{font-size:22px;font-weight:700;display:block;line-height:1.1}
+.card header small{display:block;font-weight:600;font-size:14px;line-height:1.35;margin-top:3px}
+.card .body{padding:16px 18px 20px;font-size:15px}
+.card h4{margin:16px 0 6px;font-size:13px;font-family:Manrope;font-weight:800;color:var(--gold)}
+.card h4.down{color:#8cc0ff}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:7px}
+.how{min-height:30px;padding:2px 12px;margin-left:6px;border-radius:999px;background:rgba(242,210,92,.08);color:var(--gold);border:1px solid rgba(242,210,92,.55);font-family:Manrope;font-weight:800;font-size:13px;vertical-align:middle}
+.how:hover{background:var(--gold);color:#120d18}
+.lens{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:12px;padding:10px 13px;margin-top:10px;font-size:14px;color:#d9d3e8}
+.lens b{font-family:Manrope}
+.tags{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.tags span{border:1px solid var(--edge);border-radius:999px;padding:2px 10px}
+/* about */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:22px}
+.cols .glass{padding:22px}
+.cols h3{margin-bottom:10px}
+.cols p{color:var(--mute);font-size:15px;margin:0}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:16px}
+.notes .glass{padding:20px 22px}
+.notes p{color:var(--mute);font-size:15px;margin:6px 0 0}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--edge)}
+/* dialog */
+dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;border:1px solid var(--edge);border-radius:22px;background:#16131f;color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,4,10,.7);backdrop-filter:blur(4px)}
+.dh{padding:20px 22px 16px;color:#120d18;display:flex;gap:12px;align-items:flex-start}
+.dh h3{font-size:24px;flex:1}
+.dh small{display:block;font-family:"Chakra Petch";font-weight:700;font-size:14px;margin-top:6px;opacity:.8}
+.dh button{background:rgba(0,0,0,.16);color:#120d18;width:44px;font-size:22px;font-weight:700;flex:none;border-radius:50%}
+.db{padding:18px 22px 24px}
+.db h4{font-family:Manrope;font-weight:800;margin:0 0 10px;font-size:15px;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;padding:4px;background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:14px;width:fit-content;max-width:100%}
+.tabs button{background:transparent;color:var(--mute);padding:6px 16px;font-weight:600;min-height:38px;border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#120d18}
+.pane ol,.pane ul{padding-left:22px;margin:0}
+.pane li{margin-bottom:9px}
+.res-l{list-style:none;padding:0!important;display:grid;gap:8px}
+.res-l li{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:12px;padding:11px 14px;margin:0!important}
+.res-l small{display:block;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><i></i>Happiness <span>MMR</span></a>
+  <div class="links"><a href="#test" id="nTest">Test</a> <a href="#ladder" id="nLadder">Ladder</a> <a href="#bronnen" id="nAbout">Achtergrond</a></div>
+  <div class="lang" role="group" aria-label="Taal / Language">
+    <button data-l="nl" aria-pressed="true" title="Nederlands"><svg viewBox="0 0 9 6"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg>NL</button>
+    <button data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30"><clipPath id="uk1"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="uk2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk1)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#uk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button>
+  </div>
+</div></nav>
+
+<header class="band" id="top"><div class="hero">
+  <div>
+    <h1 id="h1">Kalibreer je Happiness MMR</h1>
+    <p class="lead" id="lead"></p>
+    <p class="basis" id="basis"></p>
+    <div class="acts"><button class="cta" id="start">Start placements</button><a class="ghost" href="#ladder" id="ladderBtn">Bekijk de ladder</a></div>
+    <div class="stats"><div><strong>22</strong><span id="sR"></span></div><div><strong>0–4400</strong><span id="sM"></span></div><div><strong id="sTv"></strong><span id="sT"></span></div></div>
+    <p class="lastrun" id="last"></p>
+  </div>
+  <div class="glass spiralbox"><svg id="spiral" viewBox="-80 -12 580 652" role="img"></svg></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 id="howH"></h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="test"><div class="glass box">
+  <h2 id="testH"></h2>
+  <p class="sub" id="testP"></p>
+  <div class="meta"><span id="qn"></span><span id="qp">0%</span></div>
+  <div class="bar"><i id="qbar"></i></div>
+  <h3 id="q"></h3>
+  <div class="opts" id="opts"></div>
+  <div class="nav2"><button class="ghost" id="back"></button></div>
+</div></section>
+
+<section class="band" id="result"><div class="res">
+  <div>
+    <div class="badge" id="badge"></div>
+    <div class="prog" id="next"></div>
+    <div class="nav2"><button class="ghost" id="again"></button><button class="ghost" id="copy"></button></div>
+  </div>
+  <div id="detail"></div>
+</div></section>
+
+<section class="band" id="ladder"><div class="wrap">
+  <h2 id="ladderH"></h2>
+  <p class="sub" id="ladderP"></p>
+  <div class="tiers" id="tiers"></div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band" id="bronnen"><div class="wrap">
+  <h2 id="aboutH"></h2>
+  <div class="cols" id="src"></div>
+  <div class="notes"><div class="glass"><h3 id="noteH"></h3><p id="noteP"></p></div><div class="crisis" id="crisisBox" style="margin:0;padding:20px 22px;border-radius:var(--rad)"></div></div>
+</div></section>
+<footer id="foot"></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh" id="dhead"><h3 id="dt"></h3><button id="dx">×</button></div>
+  <div class="db">
+    <h4 id="dq"></h4>
+    <div class="tabs" id="dtabs" role="tablist"></div>
+    <div class="pane" id="dpane"></div>
+  </div>
+</dialog>
+
+<script src="nl.js"></script>
+<script src="en.js"></script>
+<script>
+{
+const C=['#efe46e','#f7b733','#f79232','#f56a2f','#f2504b','#ec4472','#d24fb0','#a978ea','#b46ee0','#d45fc8','#e0559e','#9a7ae8','#7b86ec','#5d8ff0','#4a8fe8','#4c9fe0','#47aeda','#3bb8cc','#38b4bd','#33a3ad','#2d8f9c','#4f6b84'];
+const NAMES=['Challenger','Grandmaster','Master','Diamond I','Diamond II','Platinum I','Platinum II','Gold I','Gold II','Gold III','Silver I','Silver II','Silver III','Bronze I','Bronze II','Bronze III','Iron I','Iron II','Iron III','Wood I','Wood II','Wood III'];
+const $=id=>document.getElementById(id);
+const lo=n=>(22-n)*200, rng=n=>n===1?'4200+':lo(n)+'–'+(lo(n)+199);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fill=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]);
+
+let lang='nl';
+try{const s=localStorage.getItem('hmmr-lang'); if(s&&L[s]) lang=s;}catch(e){}
+let D=L[lang], U=D.ui;
+let step=0, ans=[], lastMmr=null, cur=null, curRank=1;
+const N=13;
+
+function tip(s,n){
+  const [txt,id]=s.split('|');
+  return `<li>${txt}${id&&D.T[id]?` <button class="how" data-t="${id}" data-r="${n}" aria-haspopup="dialog">${U.howBtn}</button>`:''}</li>`;
+}
+function card(n,me){
+  const [emo,guna,feel,grow,watch,drk,joe]=D.R[n-1];
+  return `<article class="card${me?' me':''}" id="${me?'my':'rank'}-${n}"><header style="background:linear-gradient(120deg,${C[n-1]},${C[Math.min(21,n)]})"><span class="num">${n}</span><div><span class="rk">${NAMES[n-1]}</span><small>${emo}</small></div></header>
+  <div class="body"><div class="tags"><span>${rng(n)} MMR</span><span>${U.guna}: ${guna}</span><span>${n<=7?U.up:U.down}</span></div>
+  <h4>${U.feel}</h4><p>${feel}</p>
+  <h4>${U.grow}</h4><ul>${grow.map(g=>tip(g,n)).join('')}</ul>
+  <h4 class="down">${U.watch}</h4><ul>${watch.map(g=>`<li>${g}</li>`).join('')}</ul>
+  <div class="lens">${drk} <b>– <a href="https://www.youtube.com/@HealthyGamerGG">Dr. K @healthygamergg</a></b></div><div class="lens">${joe} <b>– <a href="https://www.youtube.com/@artofaccomplishment">Joe Hudson @artofaccomplishment</a></b></div></div></article>`;
+}
+
+/* pop-up */
+const yt=([ch,q])=>ch?`https://www.youtube.com/@${ch}/search?query=${encodeURIComponent(q)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+let curTab='x';
+function pane(k){
+  curTab=k; const t=D.T[cur]; let h='';
+  if(k==='x') h=`<p>${t.x}</p>`;
+  if(k==='s') h=`<p>${U.tryWeek}</p><ol>${t.s.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  if(k==='b') h=`<ul class="res-l">${t.b.map(([n,a,w])=>`<li><a href="${U.bookUrl}${encodeURIComponent(n.replace(/\s*\(.*\)/,'')+' '+a.split(' &')[0])}">${n}</a> · ${a}<small>${w}</small></li>`).join('')}</ul><p class="note">${U.booksNote}</p>`;
+  if(k==='v') h=`<ul class="res-l">${t.v.map(v=>`<li><a href="${yt(v)}">${v[0]?fill(U.vidBy,{w:v[0]==='HealthyGamerGG'?'Dr. K':'Joe Hudson',q:v[1]}):'YouTube: "'+v[1]+'"'}</a><small>${v[0]?fill(U.vidCh,{c:v[0]}):U.vidAll}</small></li>`).join('')}</ul><p class="note">${U.vidNote}</p>`;
+  if(k==='a') h=`<ul class="res-l">${t.a.map(a=>Array.isArray(a)?`<li><a href="${a[1]}">${a[0]}</a></li>`:`<li>${a}</li>`).join('')}</ul>`;
+  $('dpane').innerHTML=h;
+  $('dtabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+}
+function fillDlg(){
+  const t=D.T[cur];
+  $('dhead').style.background=`linear-gradient(120deg,${C[curRank-1]},${C[Math.min(21,curRank)]})`;
+  $('dt').innerHTML=`${t.t}<small>Rank #${curRank} ${NAMES[curRank-1]}</small>`;
+  $('dq').textContent=U.dlgQ; $('dx').setAttribute('aria-label',U.close);
+  $('dtabs').innerHTML=Object.keys(U.tabs).filter(k=>t[k]).map(k=>`<button role="tab" data-k="${k}">${U.tabs[k]}</button>`).join('');
+  pane(t[curTab]?curTab:'x');
+}
+function openHow(id,n){
+  cur=id; curRank=n; curTab='x'; fillDlg();
+  const d=$('dlg'); if(d.showModal) d.showModal(); else d.setAttribute('open','');
+}
+$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pane(b.dataset.k)});
+$('dx').onclick=()=>{const d=$('dlg'); d.close?d.close():d.removeAttribute('open')};
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+document.addEventListener('click',e=>{const b=e.target.closest('.how');if(b)openHow(b.dataset.t,+b.dataset.r)});
+
+function spiral(me){
+  const pts=[];
+  for(let i=0;i<22;i++) pts.push([210+120*Math.sin(i*0.85),610-i*27.6,22-i]);
+  let h='';
+  for(let i=0;i<21;i++){const a=pts[i],b=pts[i+1];h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${C[a[2]-1]}" stroke-width="16" stroke-linecap="round"/>`;}
+  pts.forEach(([x,y,n])=>{
+    const Lf=x<210, tx=Lf?x-18:x+18, m=me===n;
+    h+=`<circle cx="${x}" cy="${y}" r="${m?13:8}" fill="${C[n-1]}" stroke="${m?'#fff':'#0b0a12'}" stroke-width="3"/>`;
+    h+=`<text x="${tx}" y="${y+5}" font-size="14" font-family="Chakra Petch,sans-serif" font-weight="${m?700:600}" fill="${m?'#fff':'#cfc8e0'}" text-anchor="${Lf?'end':'start'}">#${n} ${NAMES[n-1]}${m?'  ← '+U.you:''}</text>`;
+  });
+  h+=`<text x="210" y="4" text-anchor="middle" font-size="15" fill="#efe46e" font-family="Chakra Petch,sans-serif" font-weight="700">${U.upward}</text>`;
+  $('spiral').innerHTML=h; $('spiral').setAttribute('aria-label',U.spiralAria);
+}
+
+function render(){
+  $('qn').textContent=fill(U.match,{i:step+1,n:N});
+  $('qp').textContent=Math.round(step/N*100)+'%';
+  $('qbar').style.width=(step/N*100)+'%';
+  $('back').style.visibility=step?'visible':'hidden';
+  const o=$('opts');
+  if(step<12){
+    $('q').textContent=D.Q[step][0];
+    o.className='opts';
+    o.innerHTML=D.Q[step][1].map((t,i)=>`<button data-v="${i}" class="${ans[step]===i?'sel':''}">${esc(t)}</button>`).join('');
+  } else {
+    $('q').textContent=U.emoQ;
+    o.className='opts emo';
+    o.innerHTML=D.R.map((r,i)=>`<button data-v="${i+1}" class="${ans[step]===i+1?'sel':''}"><i style="background:${C[i]}"></i>${r[0]}</button>`).join('');
+  }
+}
+function score(){
+  const avg=ans.slice(0,12).reduce((a,b)=>a+b,0)/12;
+  return Math.max(0,Math.min(4399,Math.round(0.55*(avg/4*4399)+0.45*(lo(ans[12])+100))));
+}
+function show(mmr){
+  const n=Math.max(1,Math.min(22,22-Math.floor(mmr/200))), r=D.R[n-1];
+  $('badge').style.background=`linear-gradient(160deg,${C[n-1]},${C[Math.max(0,n-2)]})`;
+  $('badge').innerHTML=`<div class="n">${fill(U.rankOf,{n})}</div><div class="rk">${NAMES[n-1]}</div><div class="mmr">${mmr}</div><div class="lab">${U.mmrLab}</div><div class="em">${r[0]}</div>`;
+  $('next').innerHTML=n>1?`${fill(U.toNext,{x:lo(n-1)-mmr,r:NAMES[n-2]})}<div class="bar"><i style="width:${(mmr-lo(n))/2}%"></i></div>`:U.top;
+  $('detail').innerHTML=(n>=16?`<div class="crisis">${U.crisisLow}</div>`:'')+card(n,true)
+    +(n>1?`<p class="prog" style="margin-top:14px">${U.nextAim} <a href="#rank-${n-1}">#${n-1} ${NAMES[n-2]}</a></p>`:'');
+  $('result').style.display='block';
+  spiral(n);
+  document.querySelectorAll('#cards .card.me').forEach(c=>c.classList.remove('me'));
+  const lc=$('rank-'+n); if(lc) lc.classList.add('me');
+  $('copy').textContent=U.copy;
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(fill(U.copyText,{m:mmr,n,r:NAMES[n-1],e:r[0]}));$('copy').textContent=U.copied}catch(e){$('copy').textContent=U.copyFail}};
+}
+
+function texts(){
+  document.documentElement.lang=lang;
+  const set=(id,k,html)=>{$(id)[html?'innerHTML':'textContent']=U[k]};
+  set('nTest','navTest');set('nLadder','navLadder');set('nAbout','navAbout');
+  set('h1','h1');set('lead','lead');set('basis','basis');set('start','start');set('ladderBtn','ladderBtn');
+  set('sR','statRanks');set('sM','statMmr');set('sT','statTime');set('sTv','timeVal');
+  set('howH','howH');set('testH','testH');set('testP','testP',1);set('back','back');set('again','again');set('copy','copy');
+  set('ladderH','ladderH');set('ladderP','ladderP',1);set('aboutH','aboutH');set('noteH','noteH');set('noteP','noteP');
+  set('crisisBox','crisisBox',1);set('foot','footer');
+  const sc=['#f7b733','#ec4472','#3bb8cc'];
+  $('steps').innerHTML=U.how.map(([t,d],i)=>`<div class="glass"><i style="background:linear-gradient(135deg,${sc[i]},${C[i*7+4]})"></i><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('src').innerHTML=U.src.map(([t,d])=>`<div class="glass"><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('tiers').innerHTML=[['Challenger',1],['Grandmaster',2],['Master',3],['Diamond',4],['Platinum',6],['Gold',8],['Silver',11],['Bronze',14],['Iron',17],['Wood',20]].map(([t,n])=>`<a href="#rank-${n}" style="background:${C[n-1]}">${t}</a>`).join('');
+  $('cards').innerHTML=D.R.map((r,i)=>card(i+1,false)).join('');
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); $('last').textContent=l&&typeof l.mmr==='number'?fill(U.last,{d:l.d,m:l.mmr}):'';}catch(e){}
+  render();
+  if(lastMmr!==null) show(lastMmr); else spiral(0);
+  if($('dlg').open) fillDlg();
+}
+
+document.querySelector('.lang').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||!L[b.dataset.l]) return;
+  lang=b.dataset.l; D=L[lang]; U=D.ui;
+  try{localStorage.setItem('hmmr-lang',lang)}catch(e){}
+  texts();
+});
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  ans[step]=+b.dataset.v; step++;
+  if(step>=N){
+    lastMmr=score(); show(lastMmr);
+    try{localStorage.setItem('hmmr',JSON.stringify({mmr:lastMmr,d:new Date().toLocaleDateString(lang==='nl'?'nl-NL':'en-GB')}))}catch(e){}
+    $('result').scrollIntoView(); step=N-1;
+  }
+  render(); if(step===N-1&&lastMmr!==null){$('qbar').style.width='100%';$('qp').textContent='100%'}
+});
+$('back').onclick=()=>{if(step>0){step--;render()}};
+$('start').onclick=()=>$('test').scrollIntoView();
+$('again').onclick=()=>{ans=[];step=0;render();$('test').scrollIntoView()};
+texts();
+}
+</script>
+</body>
+</html>
