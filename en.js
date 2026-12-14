@@ -294,3 +294,70 @@ rust:{t:'Scheduling rest and recovery',
  v:[['HealthyGamerGG','burnout'],['HealthyGamerGG','sleep']]}
 }
 };
+
+/* ===== Extension: shame, projection, emotion explanations ===== */
+Object.assign(L.en.ui,{
+lead:'Play 19 placement matches and find out which emotional rank you are on right now. You also get a shame profile: shame from within, shame from outside, and projection. Every rank shows how to climb and what to watch for so you don\'t derank.',
+timeVal:'± 4 min',
+how:[['Play your placements','18 questions about the past two weeks, including shame and projection, plus the one emotion you recognise most.'],['Get your rank','Your score from 0 to 4400 MMR puts you on one of 22 ranks, plus a shame profile.'],['Climb','For every rank: what helps, what to watch for, How? buttons with exercises, books and videos, and clickable emotions with explanations.']],
+ladderP:'From #1 Challenger to #22 Wood III. Every step up feels like relief, even when that step goes from despair to anger. Click an <b>emotion</b> to learn what it is telling you, or <b>How?</b> for exercises, books, videos and apps.',
+dlgQ:'What feels best? Open any section.',
+emoSec:['What is it?','What is it telling you?','Where do you feel it?','How to digest it','Videos'],
+emoNote:'Based on how Joe Hudson approaches emotions: feeling them instead of pushing them away. Our own summary, not a quote.',
+emoLab:'Emotion',
+joeMore:'More from Joe Hudson on "{q}"',
+aoaPod:'All Art of Accomplishment videos and podcasts',
+shameH:'Your shame profile',
+shameP:'Shame is the feeling that something is wrong with who you are (guilt is: I did something wrong). <b>Shame from within</b> comes from your own inner critic. <b>Shame from outside</b> is the fear of others\' judgement or rejection. <b>Projection</b> is when we strongly notice and judge in others what we don\'t accept in ourselves. The higher the bar, the more this is playing a role right now.',
+shameDims:{in:'Shame from within',out:'Shame from outside',proj:'Projection'},
+shameTxt:{
+in:['You are mostly kind to yourself. You can make mistakes without it touching your worth.','Your inner critic is regularly active. On bad days a mistake feels like proof that something is wrong with you.','There is a lot of inner shame: the feeling that something is wrong with who you are. That is heavy, and it is not the truth about you. Kindness helps, and often professional support does too.'],
+out:['You feel fairly free to show yourself as you are.','Other people\'s judgement sometimes weighs heavily, and you adapt to fit in.','Fear of rejection drives much of what you do. You hide parts of yourself to stay safe.'],
+proj:['When there is tension, you also look at your own part. What bothers you in others becomes a mirror.','Sometimes you strongly see in others what you find hard in yourself. That is very human and a chance to know yourself better.','Much of what bothers you in others may say something about yourself. Projection protects you from shame, but also keeps you stuck in conflict.']},
+shameLvl:['low','medium','high'],
+shameMore:'Go deeper:'
+});
+L.en.SQ=[
+['How often do you feel that something is wrong with who you are, even when no one is watching?',['Almost always','Often','Sometimes','Rarely','Almost never'],'in'],
+['When you make a mistake, what does your inner voice usually say?',['"I\'m worthless"','"I\'m so stupid"','"Too bad, that wasn\'t smart"','"Okay, what can I learn?"','"Mistakes are part of it"'],'in'],
+['How afraid are you of what others think of you?',['It rules my life','Very afraid','Sometimes','A little','Hardly'],'out'],
+['How often do you adapt or hide part of yourself to avoid rejection?',['Almost always','Often','Sometimes','Rarely','Almost never'],'out'],
+['How often are you strongly irritated by traits in others that, honestly, you also recognise in yourself?',['Almost always','Often','Sometimes','Rarely','Almost never'],'proj'],
+['When there is tension with someone, where do you look first?',['It\'s always the other person','Mostly at the other person','I don\'t know','At both of us','First at what it touches in me'],'proj']
+];
+L.en.E=[
+['An open, light state in which you feel connected to yourself and others.','This is what remains when you fight nothing. It says: this is right, this matters.','Space in your chest, relaxed shoulders, a smile that comes by itself.'],
+['Strong, focused energy towards something that moves you.','It points to what is meaningful for you.','Warmth and energy in chest and belly, wanting to stand tall.'],
+['Eagerness and energy to begin.','There is something here you want: go towards it.','A fizzing feeling, talking faster, light tension.'],
+['Trust that things can work out and that you matter.','You have seen evidence that you have influence.','Standing firm, calm breathing, leaning forward.'],
+['The tendency to see chances and bright spots.','More is possible than your fear says.','Lightness, an open gaze, a relaxed face.'],
+['A careful longing for things to get better.','You want something again: that is life force returning.','A soft, vulnerable feeling in your chest, sometimes a lump in your throat.'],
+['Calm and enough-ness, with nothing that needs to happen.','Your needs are met right now.','Heavy, relaxed limbs, calm breathing, a soft belly.'],
+['A lack of stimulation or meaning; often a numbed emotion.','You want something else but don\'t know what yet, or there is something underneath you don\'t want to feel.','Sluggish, restless, heavy head, urge to scroll.'],
+['Expecting things to disappoint.','You want to protect yourself from disappointment.','Slumped posture, sighing, little energy.'],
+['Energy that gets stuck because something isn\'t going your way.','A desire or a boundary is at stake.','Tight jaw and shoulders, heat, impatient movements.'],
+['Too much at once; your system gets overloaded.','You need more space, support or fewer tasks.','Rushed, pressure on your chest, chaos in your head, sometimes freezing.'],
+['Sadness about an expectation that didn\'t come true.','You cared about something; that desire was real.','A heavy, sunken feeling in chest or belly.'],
+['Going back and forth between choices, or between believing and not believing in yourself.','There is fear underneath: of choosing wrong or being rejected.','Restlessness, feeling stuck, a tense stomach.'],
+['Your mind trying to prevent future dangers.','There is fear that wants to be felt, not solved in your head.','A knot in your stomach, shallow breathing, poor sleep.'],
+['Placing the cause of your pain outside yourself.','There is pain or anger, often a boundary that was touched. Sometimes it is also projection.','Heat, a tight jaw, energy pointing outward.'],
+['The feeling that your effort gets you nowhere.','You need support, rest or a smaller step.','Heavy, tired, little drive in your body.'],
+['Powerful energy that arises when a boundary is crossed or something feels unfair.','There is something you want to protect or that needs to change.','Heat, tight jaw and fists, adrenaline, a faster heartbeat.'],
+['The wish for the other person to feel the same pain.','You have been deeply hurt and feel powerless.','Tension, grinding thoughts, restlessness.'],
+['Intense anger that turns the other person into an enemy.','There is great pain and a strong need for safety or justice.','Everything on edge, tunnel vision, trembling, pounding heart.'],
+['Pain about what someone else has and you want.','There is a desire you don\'t yet allow yourself.','A sting in your chest, a clenched stomach.'],
+['The feeling that something is wrong with you (shame) or that you did something wrong (guilt).','Guilt points to something you can repair. Shame wants to be seen and felt with kindness.','Wanting to shrink, eyes down, a hot face, curling up.'],
+['Fear of danger, grief over loss, and in depression a numbing of feeling.','Grief asks for time and support, fear for safety, numbness for small steps and help.','Heavy, empty or shaky; tears, tiredness, pressure on the chest.']
+];
+Object.assign(L.en.T,{
+schaamte:{t:'Shame from within and from outside',
+ x:'Guilt says "I did something wrong", shame says "something is wrong with me". Shame from within comes from your own critic; shame from outside is the fear of being rejected by others. Shame grows in hiding and shrinks when you feel it and share it with someone safe. Shame comes up often in the Art of Accomplishment podcast: don\'t push it away, but feel with curiosity what happens in your body.',
+ s:['Notice when you want to hide, look down or make yourself smaller: that is often shame.','Ask: is this from within (my own judgement) or from outside (fear of someone else\'s judgement)?','Feel it in your body: heat in your face, shrinking. Stay curious with it for one minute.','Tell yourself: "Nothing is wrong with me; I am feeling shame."','Share it with one safe person. Shame loses power when it is seen.'],
+ b:[['Daring Greatly','Brené Brown','Research on shame and vulnerability.'],['Healing the Shame That Binds You','John Bradshaw','A classic on healthy and toxic shame.']],
+ v:[['artofaccomplishment','shame'],['artofaccomplishment','self judgment'],['HealthyGamerGG','shame']]},
+projectie:{t:'Recognising projection',
+ x:'Projection is when we strongly notice in someone else what we don\'t want to see in ourselves. A harsh judgement of someone can say something about what you reject in yourself, or about a desire you don\'t allow yourself. See strong irritation as a mirror: what does this touch in me? Not everything is projection: sometimes another person\'s behaviour simply isn\'t okay and a boundary is needed.',
+ s:['Pick someone who strongly irritates you and write down which trait bothers you.','Ask honestly: where do I do this myself, or where do I forbid it in myself?','Ask: which feeling don\'t I want to feel when I look at this person?','Turn it around: "Sometimes I am also…" and feel what that does to you.','Check: was a real boundary crossed too? Then you may set it.'],
+ b:[['The Dark Side of the Light Chasers','Debbie Ford','Recognising and embracing your shadow sides.'],['A Little Book on the Human Shadow','Robert Bly','Short and vivid, about the shadow.']],
+ v:[['artofaccomplishment','projection'],['artofaccomplishment','judgment'],['HealthyGamerGG','projection']]}
+});

@@ -296,3 +296,72 @@ rust:{t:'Rust en herstel inplannen',
  v:[['HealthyGamerGG','burnout'],['HealthyGamerGG','sleep']]}
 }
 };
+
+/* ===== Uitbreiding: schaamte, projectie, emotie-uitleg ===== */
+Object.assign(L.nl.ui,{
+lead:'Speel 19 placement matches en ontdek op welke rank je emotioneel nu staat. Je krijgt ook een schaamteprofiel: schaamte van binnen, van buiten en projectie. Bij elke rank zie je hoe je omhoog klimt en waar je op moet letten zodat je niet deranked.',
+timeVal:'± 4 min',
+how:[['Speel je placements','18 vragen over de afgelopen twee weken, waaronder schaamte en projectie, en één emotie die je het meest herkent.'],['Krijg je rank','Je score van 0 tot 4400 MMR plaatst je op één van 22 ranks, plus een schaamteprofiel.'],['Klim omhoog','Per rank: wat je kunt doen, waar je op moet letten, Hoe?-knoppen met oefeningen, boeken en video\'s, en klikbare emoties met uitleg.']],
+ladderP:'Van #1 Challenger tot #22 Wood III. Elke stap omhoog voelt als opluchting, ook als die stap van wanhoop naar boosheid gaat. Klik op een <b>emotie</b> voor uitleg over wat ze je vertelt, of op <b>Hoe?</b> voor oefeningen, boeken, video\'s en apps.',
+dlgQ:'Wat voelt het best? Klik een onderdeel open.',
+emoSec:['Wat is het?','Wat wil het je vertellen?','Waar voel je het?','Zo verteer je het','Video\'s'],
+emoNote:'Gebaseerd op hoe Joe Hudson naar emoties kijkt: voelen in plaats van wegduwen. Eigen samenvatting, geen citaat.',
+emoLab:'Emotie',
+joeMore:'Meer van Joe Hudson over "{q}"',
+aoaPod:'Alle video\'s en podcasts van Art of Accomplishment',
+shameH:'Je schaamteprofiel',
+shameP:'Schaamte is het gevoel dat er iets mis is met wie je bent (schuld is: ik deed iets fout). <b>Schaamte van binnen</b> komt van je eigen innerlijke criticus. <b>Schaamte van buiten</b> is de angst voor het oordeel of de afwijzing van anderen. <b>Projectie</b> is wanneer we wat we bij onszelf niet accepteren, juist sterk opmerken en veroordelen bij anderen. Hoe hoger de balk, hoe meer dit nu speelt.',
+shameDims:{in:'Schaamte van binnen',out:'Schaamte van buiten',proj:'Projectie'},
+shameTxt:{
+in:['Je bent overwegend mild voor jezelf. Je kunt fouten maken zonder dat het je waarde aantast.','Je innerlijke criticus is regelmatig actief. Op slechte dagen voelt een fout als bewijs dat er iets mis met je is.','Er is veel innerlijke schaamte: het gevoel dat er iets mis is met wie je bent. Dat is zwaar, en het is niet de waarheid over jou. Mildheid helpt, en vaak ook hulp van een professional.'],
+out:['Je voelt je redelijk vrij om jezelf te laten zien zoals je bent.','Het oordeel van anderen weegt soms zwaar. Je past je dan aan om erbij te horen.','De angst om afgewezen te worden stuurt veel van wat je doet. Je verbergt delen van jezelf om veilig te blijven.'],
+proj:['Bij spanning kijk je ook naar je eigen aandeel. Wat je bij anderen stoort, gebruik je als spiegel.','Soms zie je bij anderen sterk wat je bij jezelf lastig vindt. Dat is heel menselijk en een kans om jezelf beter te leren kennen.','Veel van wat je bij anderen stoort, kan iets over jezelf zeggen. Projectie beschermt je tegen schaamte, maar houdt je ook vast in conflicten.']},
+shameLvl:['laag','gemiddeld','hoog'],
+shameMore:'Verdiepen:'
+});
+/* Extra testvragen. [vraag, antwoorden (ongezond -> gezond), dimensie] */
+L.nl.SQ=[
+['Hoe vaak voel je dat er iets mis is met wie je bent, ook als niemand kijkt?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit'],'in'],
+['Als je een fout maakt, wat zegt je innerlijke stem dan meestal?',['"Ik ben waardeloos"','"Ik ben zo dom"','"Balen, dat was niet handig"','"Oké, wat leer ik hiervan?"','"Fouten maken hoort erbij"'],'in'],
+['Hoe bang ben je voor wat anderen van je denken?',['Het beheerst mijn leven','Heel bang','Soms','Een beetje','Nauwelijks'],'out'],
+['Hoe vaak pas je je aan of verberg je iets van jezelf om niet afgewezen te worden?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit'],'out'],
+['Hoe vaak irriteer je je sterk aan eigenschappen van anderen die je, eerlijk gezegd, ook bij jezelf herkent?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit'],'proj'],
+['Als er spanning is met iemand, waar kijk je dan als eerste?',['Het ligt altijd aan de ander','Meestal aan de ander','Dat weet ik niet','Naar ons allebei','Eerst naar wat het bij mij raakt'],'proj']
+];
+/* Emotie-uitleg per rank: [wat is het, wat wil het je vertellen, waar voel je het] */
+L.nl.E=[
+['Een open, lichte staat waarin je verbonden bent met jezelf en anderen.','Dit is wat overblijft als je nergens tegen vecht. Het zegt: dit klopt, dit is belangrijk.','Ruimte in je borst, ontspannen schouders, een glimlach die vanzelf komt.'],
+['Sterke, gerichte energie naar iets dat je raakt.','Het wijst naar wat voor jou betekenis heeft.','Warmte en energie in borst en buik, rechtop willen staan.'],
+['Zin en energie om te beginnen.','Hier zit iets wat je wilt: ga ernaartoe.','Bruisend gevoel, sneller praten, lichte spanning.'],
+['Vertrouwen dat het goed kan komen en dat jij ertoe doet.','Je hebt bewijs gezien dat je invloed hebt.','Stevig staan, rustige adem, naar voren gericht.'],
+['De neiging om kansen en lichtpuntjes te zien.','Er is meer mogelijk dan je angst zegt.','Lichtheid, open blik, ontspannen gezicht.'],
+['Een voorzichtig verlangen dat het beter wordt.','Je wilt weer iets: dat is levenskracht die terugkomt.','Zacht, kwetsbaar gevoel in je borst, soms een brok in je keel.'],
+['Rust en genoeg-zijn, zonder dat er iets hoeft.','Je behoeften zijn op dit moment vervuld.','Zware, ontspannen ledematen, rustige adem, zachte buik.'],
+['Gebrek aan prikkels of betekenis; vaak een verdoofde emotie.','Je wilt iets anders maar weet nog niet wat, of er zit iets onder dat je niet wilt voelen.','Loom, rusteloos, zwaar hoofd, zin om te scrollen.'],
+['Verwachten dat het tegenvalt.','Je wilt je beschermen tegen teleurstelling.','Ingezakte houding, zuchten, weinig energie.'],
+['Energie die vastloopt omdat iets niet gaat zoals jij wilt.','Er is een verlangen of een grens in het spel.','Gespannen kaken en schouders, hitte, ongeduldige bewegingen.'],
+['Te veel tegelijk; je systeem raakt overbelast.','Je hebt meer ruimte, steun of minder taken nodig.','Gejaagd, druk op je borst, chaos in je hoofd, soms bevriezen.'],
+['Verdriet om een verwachting die niet uitkwam.','Je gaf ergens om; dat verlangen was echt.','Zwaar, ingezakt gevoel in borst of buik.'],
+['Heen en weer gaan tussen keuzes, of tussen geloven en niet-geloven in jezelf.','Er zit angst onder: om fout te kiezen of afgewezen te worden.','Onrust, vastzitten, gespannen maag.'],
+['Je hoofd probeert toekomstige gevaren te voorkomen.','Er is angst die gevoeld wil worden, niet opgelost in je hoofd.','Knoop in je maag, ondiepe adem, slecht slapen.'],
+['De oorzaak van je pijn buiten jezelf leggen.','Er is pijn of boosheid, en vaak een grens die geraakt is. Soms is het ook projectie.','Hitte, gespannen kaak, wijzende energie naar buiten.'],
+['Het gevoel dat je inspanning niets oplevert.','Je hebt steun, rust of een kleinere stap nodig.','Zwaar, moe, weinig drive in je lijf.'],
+['Krachtige energie die opkomt als een grens wordt overschreden of iets oneerlijk voelt.','Er is iets wat je wilt beschermen of wat moet veranderen.','Hitte, gespannen kaken en vuisten, adrenaline, sneller hart.'],
+['Het verlangen dat de ander dezelfde pijn voelt.','Je bent diep geraakt en voelt je machteloos.','Spanning, malende gedachten, onrust.'],
+['Intense boosheid die de ander tot vijand maakt.','Er is grote pijn en een sterke behoefte aan veiligheid of rechtvaardigheid.','Alles op scherp, tunnelvisie, trillen, bonzend hart.'],
+['Pijn om wat een ander heeft en jij wilt.','Er is een verlangen dat je jezelf nog niet toestaat.','Steek in je borst, samengeknepen maag.'],
+['Het gevoel dat er iets mis is met jou (schaamte) of dat je iets fout deed (schuld).','Schuld wijst naar iets wat je kunt herstellen. Schaamte wil gezien en met mildheid gevoeld worden.','Klein willen worden, blik naar beneden, warm gezicht, ineenkrimpen.'],
+['Angst voor gevaar, verdriet om verlies, en bij depressie een verdoving van gevoel.','Verdriet vraagt om tijd en steun, angst om veiligheid, verdoving om kleine stappen en hulp.','Zwaar, leeg of trillerig; tranen, moeheid, druk op de borst.']
+];
+Object.assign(L.nl.T,{
+schaamte:{t:'Schaamte van binnen en van buiten',
+ x:'Schuld zegt "ik deed iets fout", schaamte zegt "er is iets mis met mij". Schaamte van binnen komt van je eigen criticus; schaamte van buiten is de angst om door anderen afgewezen te worden. Schaamte groeit in het verborgene en krimpt als je haar voelt en deelt met iemand die veilig is. In de Art of Accomplishment-podcast komt schaamte vaak terug: niet wegduwen, maar nieuwsgierig voelen wat er in je lijf gebeurt.',
+ s:['Merk op wanneer je wilt wegkruipen, je blik neerslaat of jezelf kleiner maakt: dat is vaak schaamte.','Vraag: is dit van binnen (mijn eigen oordeel) of van buiten (angst voor het oordeel van een ander)?','Voel het in je lijf: warmte in je gezicht, ineenkrimpen. Blijf er een minuut nieuwsgierig bij.','Zeg tegen jezelf: "Er is niets mis met mij; ik voel schaamte."','Deel het met één veilig persoon. Schaamte verliest kracht als ze gezien wordt.'],
+ b:[['Daring Greatly','Brené Brown','Onderzoek naar schaamte en kwetsbaarheid.'],['Healing the Shame That Binds You','John Bradshaw','Klassieker over gezonde en giftige schaamte.']],
+ v:[['artofaccomplishment','shame'],['artofaccomplishment','self judgment'],['HealthyGamerGG','shame']]},
+projectie:{t:'Projectie herkennen',
+ x:'Projectie is wanneer we iets wat we bij onszelf niet willen zien, sterk opmerken bij een ander. Een hard oordeel over iemand kan iets zeggen over wat je bij jezelf afkeurt, of over een verlangen dat je jezelf niet toestaat. Zie sterke irritatie als een spiegel: wat raakt dit bij mij? Niet alles is projectie: soms is gedrag van een ander gewoon niet oké en is een grens nodig.',
+ s:['Kies iemand die je sterk irriteert en schrijf op welke eigenschap je stoort.','Vraag eerlijk: waar doe ik dit zelf, of waar verbied ik het mezelf?','Vraag: welk gevoel wil ik niet voelen als ik naar deze persoon kijk?','Draai het om: "Ik ben soms ook…" en voel wat dat met je doet.','Check: is hier ook een echte grens overschreden? Dan mag je die ook stellen.'],
+ b:[['The Dark Side of the Light Chasers','Debbie Ford','Je schaduwkanten herkennen en omarmen.'],['A Little Book on the Human Shadow','Robert Bly','Kort en beeldend over de schaduw.']],
+ v:[['artofaccomplishment','projection'],['artofaccomplishment','judgment'],['HealthyGamerGG','projection']]}
+});
