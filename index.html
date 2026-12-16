@@ -151,6 +151,91 @@ details li{margin-bottom:9px}
 .res-l li{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:12px;padding:11px 14px;margin:0!important}
 .res-l small{display:block;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
+/* ---------- emotiewiel + dagboek ---------- */
+.sm{min-height:40px;padding:8px 16px;font-size:14px}
+.cta.sm{font-size:15px;padding:9px 18px}
+button:disabled{opacity:.4;cursor:default}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px;align-items:start}
+.wbox{padding:16px}
+.wnav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.wcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;color:var(--mute);font-size:14px}
+.crumb{background:none;color:var(--mute);min-height:32px;padding:2px 6px;border-radius:8px;font-weight:600}
+.crumb:hover,.crumb[aria-current]{color:var(--ink)}
+#wsvg{width:100%;max-width:520px;display:block;margin:0 auto;touch-action:manipulation}
+#wsvg .seg{cursor:pointer;outline:none}
+#wsvg .seg path{stroke:#0b0a12;stroke-width:2;transition:filter .15s,opacity .15s}
+#wsvg .seg:hover path,#wsvg .seg:focus-visible path{filter:brightness(1.15)}
+#wsvg .seg:focus-visible path{stroke:#fff;stroke-width:3}
+#wsvg .seg.on path{stroke:#fff;stroke-width:3}
+#wsvg .seg text{fill:#120d18;font-family:Manrope,Inter,sans-serif;font-weight:800;pointer-events:none}
+#wsvg .hub text{fill:var(--ink);font-family:Manrope,Inter,sans-serif;font-weight:800;pointer-events:none}
+#wsvg .hub .hubb{fill:var(--mute);font-weight:600;font-family:Inter,sans-serif}
+#wsvg .hub.up{cursor:pointer;outline:none}
+#wsvg .hub.up:hover circle,#wsvg .hub.up:focus-visible circle{stroke:#fff;stroke-width:3}
+.winfo{padding:22px;min-height:200px}
+.winfo h3{font-size:24px;margin:6px 0 10px}
+.winfo h4,.jstep h4{margin:16px 0 6px;font-size:13px;font-family:Manrope;font-weight:800;color:var(--gold)}
+.winfo ul,.jq{padding-left:20px;margin:0;color:#d9d3e8;font-size:15px}
+.winfo li{margin-bottom:6px}
+.wtag{display:inline-block;font-family:"Chakra Petch";font-weight:700;font-size:14px;color:#120d18;background:var(--c);padding:3px 12px;border-radius:999px}
+.wneeds{display:flex;flex-wrap:wrap;gap:6px}
+.wneeds span{border:1px solid var(--edge);border-radius:999px;padding:3px 11px;font-size:14px;background:rgba(255,255,255,.04)}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.wchip{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--edge);border-left:6px solid var(--c,var(--gold));min-height:40px;padding:6px 14px;border-radius:12px;font-weight:600;font-size:15px}
+.wchip:hover,.wchip[aria-current],.wchip[aria-pressed=true]{border-color:var(--gold);background:rgba(242,210,92,.1)}
+.wchip.need{border-left-width:1px}
+.wchip.need[aria-pressed=true]::before{content:"✓ ";color:var(--gold)}
+.wnote{font-size:14px;color:var(--mute);margin:12px 0 0}
+.wrank{min-height:36px;padding:4px 14px;border-radius:999px;background:rgba(242,210,92,.08);color:var(--gold);border:1px solid rgba(242,210,92,.55);font-family:Manrope;font-weight:800;font-size:13px}
+.wrank:hover{background:var(--gold);color:#120d18}
+.wacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.wlogbox{padding:20px 22px;margin-top:18px}
+.wdist{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0;gap:2px}
+.wleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.wleg i,.wlist i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.wlist{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}
+.wlist li{display:flex;align-items:center;gap:4px;font-size:15px;border-bottom:1px solid var(--edge);padding-bottom:6px}
+.wlist span{flex:1}
+.wlist small{color:var(--mute);font-family:"Chakra Petch"}
+.jsteps{display:grid;gap:16px;margin-top:22px}
+.jstep{padding:22px}
+.jstep h3{margin:4px 0 8px}
+.jstep .sub{font-size:15px}
+.jnum{font-family:"Chakra Petch";font-weight:700;color:var(--gold);font-size:14px}
+.jarch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:10px}
+.jcard{border:1px solid var(--edge);border-radius:16px;padding:16px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:6px}
+.jcard.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,210,92,.15)}
+.jcard h4{margin:0;font-size:18px;color:var(--ink)}
+.jcard .jc{font-family:"Chakra Petch";color:var(--gold);font-size:14px}
+.jcard>p{font-size:14px;color:#d9d3e8;margin:0;flex:1}
+.jcard details{margin:4px 0}
+.jcard details summary{font-size:14px;min-height:40px;padding:8px 12px}
+.jcard details div{font-size:14px}
+.jcard details p{margin:2px 0 8px}
+.jcard details ul{margin:2px 0 8px}
+.jbig{font-family:Manrope;font-weight:800;font-size:21px;margin-bottom:8px}
+.jin{width:100%;font:inherit;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--edge);border-radius:12px;padding:11px 14px;margin-top:10px;resize:vertical}
+.jin:focus{outline:2px solid var(--gold);outline-offset:1px}
+.jq{margin-top:12px;color:var(--mute)}
+.jpill{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:8px 0 12px}
+.jpill>div{border:1px solid var(--edge);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.jpill small{display:block;color:var(--mute);font-size:13px}
+.jpill b{font-family:Manrope;font-size:17px}
+.jmicro{display:grid;gap:8px}
+.jmicro label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;padding:8px 10px;border:1px solid var(--edge);border-radius:12px}
+.jmicro input{width:18px;height:18px;margin-top:3px;accent-color:#f2d25c;flex:none}
+.jbottom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:16px;align-items:start}
+.jhist,.jextra{padding:20px 22px}
+.jhist h3,.jextra h3{margin-bottom:12px}
+.jentry summary span{font-weight:700;font-size:15px}
+.jentry p{font-size:15px;margin:0 0 6px}
+.jpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:10px}
+.jpgrid>div{border:1px solid var(--edge);border-radius:12px;padding:12px}
+.jpgrid p{margin:4px 0;font-size:14px}
+.jpgrid small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.jloop li,.jseason li{margin-bottom:8px}
+@media(max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav .links a{font-size:14px;padding:8px 2px}.winfo,.jstep{padding:16px}.wbox{padding:10px}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}#spiral{max-width:420px}.res{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
  body{font-size:15.5px}
@@ -181,7 +266,7 @@ details li{margin-bottom:9px}
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><i></i>Happiness <span>MMR</span></a>
-  <div class="links"><a href="#test" id="nTest">Test</a><a href="#ladder" id="nLadder">Cirkel</a><a href="#bronnen" id="nAbout">Achtergrond</a></div>
+  <div class="links"><a href="#test" id="nTest">Test</a><a href="#wiel" id="navWheel">Emoties</a><a href="#dagboek" id="navJournal">Dagboek</a><a href="#ladder" id="nLadder">Cirkel</a><a href="#bronnen" id="nAbout">Achtergrond</a></div>
   <div class="lang" role="group" aria-label="Taal / Language">
     <button data-l="nl" aria-pressed="true" title="Nederlands"><svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg><span>NL</span></button>
     <button data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk1"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="uk2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk1)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#uk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
@@ -224,6 +309,26 @@ details li{margin-bottom:9px}
   <div><div class="glass shame" id="shame"></div><div id="detail"></div></div>
 </div></section>
 
+<section class="band" id="wiel"><div class="wrap">
+  <h2 id="wheelH">Emotiewiel</h2>
+  <p class="sub" id="wheelP"></p>
+  <div class="wgrid">
+    <div class="glass wbox">
+      <div class="wnav"><button class="ghost sm" id="wback">← Terug</button><div class="wcrumbs" id="wcrumbs"></div></div>
+      <svg id="wsvg" viewBox="-205 -205 410 410" role="group"></svg>
+    </div>
+    <div class="glass winfo" id="winfo" aria-live="polite"></div>
+  </div>
+  <div class="glass wlogbox" id="wlog-box"></div>
+</div></section>
+
+<section class="band" id="dagboek" style="padding-top:0"><div class="wrap">
+  <h2 id="journalH">Zelfwaarde-dagboek</h2>
+  <p class="sub" id="journalP"></p>
+  <div class="jsteps" id="jsteps"></div>
+  <div class="jbottom"><div class="glass jhist" id="jhist"></div><div class="glass jextra" id="jextra"></div></div>
+</div></section>
+
 <section class="band" id="ladder"><div class="wrap">
   <h2 id="ladderH"></h2>
   <p class="sub" id="ladderP"></p>
@@ -245,6 +350,9 @@ details li{margin-bottom:9px}
 
 <script src="nl.js"></script>
 <script src="en.js"></script>
+<script src="wheel-data.js"></script>
+<script src="wheel-nl.js"></script>
+<script src="wheel-en.js"></script>
 <script>
 {
 const C=['#efe46e','#f7b733','#f79232','#f56a2f','#f2504b','#ec4472','#d24fb0','#a978ea','#b46ee0','#d45fc8','#e0559e','#9a7ae8','#7b86ec','#5d8ff0','#4a8fe8','#4c9fe0','#47aeda','#3bb8cc','#38b4bd','#33a3ad','#2d8f9c','#4f6b84'];
@@ -432,6 +540,7 @@ function texts(){
   spiral();
   if(last) show(score(last.a));
   if($('dlg').open) fillDlg();
+  window.dispatchEvent(new CustomEvent('hmmr-lang',{detail:lang}));
 }
 
 document.querySelector('.lang').addEventListener('click',e=>{
@@ -458,7 +567,9 @@ $('back').onclick=()=>{if(step>0){step--;render()}};
 $('start').onclick=()=>$('test').scrollIntoView();
 $('again').onclick=()=>{ans=[];step=0;render();openLadder();$('test').scrollIntoView()};
 texts();
+window.HMMR={openEmo:n=>openDlg('emo',null,n)};
 }
 </script>
+<script src="wheel.js"></script>
 </body>
 </html>
