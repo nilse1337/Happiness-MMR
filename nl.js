@@ -61,7 +61,7 @@ Q:[
 /* [emotie, guna, hoe het voelt, groei-tips (|onderwerp = Hoe?-knop), derank-signalen, Dr. K, Joe Hudson] */
 R:[
 ['Vreugde · Kennis · Empowerment · Vrijheid · Liefde · Waardering','Sattva','Je voelt je licht, verbonden en vrij. Dingen stromen, je bent aanwezig en dankbaar zonder dat het moeite kost.',
-['Deel het: help iemand anders een rank omhoog; geven verankert deze staat.','Blijf oefenen als het goed gaat (meditatie, journaling), niet alleen als het slecht gaat.|meditatie','Steek je energie in je dharma: werk dat jou én anderen dient.|dharma'],
+['Deel het: help iemand anders een stap naar binnen; geven verankert deze staat.','Blijf oefenen als het goed gaat (meditatie, journaling), niet alleen als het slecht gaat.|meditatie','Steek je energie in je dharma: werk dat jou én anderen dient.|dharma'],
 ['Vastklampen: deze staat krampachtig willen vasthouden.','Spiritual bypassing: moeilijke gevoelens wegpraten met "alles is goed".','Ego: jezelf beter vinden omdat je "hoger" zit.'],
 'Sattva: helderheid en rust. Ook hier blijft de oefening belangrijk; geluk is geen eindbaas die je één keer verslaat.',
 'Waardering ontstaat vanzelf als je niets wegduwt. Blijf álle gevoelens verwelkomen, ook de kleine dipjes.'],
@@ -165,8 +165,8 @@ R:[
 ['Jezelf straffen of verwaarlozen.','Isolatie: je verstoppen omdat je denkt dat je een last bent.','Schuldgevoel over dingen die niet jouw schuld zijn.'],
 'Waardeloosheid is een gedachte, geen feit. Je zelfbeeld is ooit gevormd en kan opnieuw geschreven worden, vaak met hulp van een professional.',
 'De innerlijke criticus probeert je te beschermen. Word nieuwsgierig naar wat hij wil voorkomen, en hij verliest zijn macht.'],
-['Angst · Verdriet · Depressie · Machteloosheid','Tamas','Alles voelt zwaar, leeg of hopeloos. Weinig energie en het idee dat niets helpt. Dit is de respawn-zone: vanaf hier kun je weer omhoog.',
-['Zoek hulp: huisarts, psycholoog, of iemand die je vertrouwt.|hulp','Mini-quests: douchen, 5 minuten naar buiten, een glas water.|gewoonte','Elk gevoel met méér energie (ook boosheid) is een stap omhoog.|voelen'],
+['Angst · Verdriet · Depressie · Machteloosheid','Tamas','Alles voelt zwaar, leeg of hopeloos. Weinig energie en het idee dat niets helpt. Dit is de respawn-zone: vanaf hier kun je weer naar binnen rollen.',
+['Zoek hulp: huisarts, psycholoog, of iemand die je vertrouwt.|hulp','Mini-quests: douchen, 5 minuten naar buiten, een glas water.|gewoonte','Elk gevoel met méér energie (ook boosheid) is een stap naar binnen.|voelen'],
 ['Gedachten om jezelf iets aan te doen: bel dan direct 113 (0800-0113) of 112.','Volledig terugtrekken uit contact.','Verdoven met middelen of eindeloos gamen.'],
 'Depressie is geen gebrek aan wilskracht. Professionele hulp zoeken is net zo normaal als naar de dokter gaan met een gebroken been.',
 'Verdriet dat gevoeld wordt, beweegt; verdriet dat we tegenhouden, wordt zwaar. Laat tranen er zijn, het liefst met iemand naast je.']
@@ -365,3 +365,49 @@ projectie:{t:'Projectie herkennen',
  b:[['The Dark Side of the Light Chasers','Debbie Ford','Je schaduwkanten herkennen en omarmen.'],['A Little Book on the Human Shadow','Robert Bly','Kort en beeldend over de schaduw.']],
  v:[['artofaccomplishment','projection'],['artofaccomplishment','judgment'],['HealthyGamerGG','projection']]}
 });
+
+/* ===== Uitbreiding: cirkel in plaats van ladder, uitslag met quote ===== */
+Object.assign(L.nl.ui,{
+navLadder:'Cirkel',
+start:'Klik hier om te beginnen',ladderBtn:'Bekijk de cirkel',
+lead:'Beantwoord 19 korte vragen en ontdek welke emotie nu het meest bij je past. Je krijgt ook een schaamteprofiel: schaamte van binnen, van buiten en projectie. Bij elke rank zie je wat je helpt en waar je op kunt letten.',
+how:[['Beantwoord de vragen','18 vragen over de afgelopen twee weken, waaronder schaamte en projectie, en één emotie die je het meest herkent.'],['Zie waar je nu bent','Je score van 0 tot 4400 MMR geeft je een plek op een cirkel van 22 ranks, plus een schaamteprofiel.'],['Rol naar binnen','Per rank: wat je kunt doen, waar je op kunt letten, Hoe?-knoppen met oefeningen, boeken en video\'s, en klikbare emoties met uitleg.']],
+testH:'Jouw momentopname',
+match:'Vraag {i} van {n}',
+ladderH:'De cirkel: 22 ranks',
+ladderP:'De ranks liggen op een cirkel die naar binnen rolt, van Wood III aan de buitenkant tot Challenger in het midden. Er is geen boven of onder en niemand is beter: je beweegt alleen dichter naar je kern. Elke stap naar binnen voelt lichter, ook als die stap van wanhoop naar boosheid gaat. Klik op een <b>emotie</b> voor uitleg over wat ze je vertelt, of op <b>Hoe?</b> voor oefeningen, boeken, video\'s en apps.',
+up:'Binnenste ring',down:'Buitenste ringen',
+grow:'Naar binnen: zo groei je',watch:'Let hierop',
+upward:'NAAR BINNEN',spiralAria:'Cirkel van 22 ranks die naar binnen rolt, van Wood III aan de buitenkant tot Challenger in het midden',
+rankOf:'Jouw rank',
+circleH:'Jouw plek op de cirkel',
+circleSmall:'Je ziet alleen jouw plek en de stappen vlak bij je. Meer hoef je nu niet te zien: één stap naar binnen is genoeg.',
+circleBig:'De stip ben jij. Elke stap naar binnen brengt je dichter bij je kern.',
+showAll:'Bekijk alle 22 ranks',
+top:'Je bent in het midden van de cirkel. Blijf oefenen en help anderen.'
+});
+/* Motiverende quote per rank (eigen teksten, geen citaten) */
+L.nl.MQ=[
+'Je hoeft dit niet vast te houden. Het mag stromen, en het komt terug.',
+'Laat je vuur je verwarmen, niet opbranden. Rust hoort ook bij de reis.',
+'Kies één ding en geef het je volle aandacht. Diepte geeft meer dan snelheid.',
+'Je hoeft niet te weten hoe het afloopt. Je kunt elk gevoel aan dat onderweg komt.',
+'Je ziet het licht. Zet er vandaag één kleine stap naartoe.',
+'Hoop is een zaadje. Geef het vandaag een beetje water.',
+'Hier mag je gewoon even zijn. Rust is geen stilstand.',
+'Verveling is ruimte. Wat zou je doen als niemand keek?',
+'Je gedachten zijn een weerbericht, geen voorspelling. Kijk wat er vandaag wél kan.',
+'Frustratie laat zien dat je iets belangrijk vindt. Adem uit en kies de volgende kleine stap.',
+'Je hoeft niet alles vandaag te doen. Alleen het volgende ding.',
+'Teleurstelling is verdriet om iets wat je hoopte. Het mag er zijn, en je hoop ook.',
+'Je hoeft niet zeker te zijn om een stap te zetten. Een kleine stap maakt het helderder.',
+'Kom terug naar nu. Voel je voeten op de grond: dit moment kun je aan.',
+'Wat ligt er binnen jouw bereik? Daar begint je kracht.',
+'Je bent niet te laat en niet te ver. Eén kleine stap telt.',
+'Je boosheid beschermt iets wat je dierbaar is. Voel het, zonder dat het jou stuurt.',
+'Je pijn is echt. Je mag hem voelen zonder dat iemand anders hoeft te betalen.',
+'Zoveel vuur betekent zoveel pijn. Adem langzaam uit; je hoeft nu niets te doen.',
+'Wat je bij een ander ziet, wijst naar wat jij verlangt. Dat verlangen is van jou.',
+'Er is niets mis met jou. Je voelt iets zwaars, en dat mag.',
+'Vandaag hoef je alleen te ademen en één klein ding te doen. Dat is genoeg.'
+];
