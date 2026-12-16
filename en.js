@@ -60,7 +60,7 @@ Q:[
 ],
 R:[
 ['Joy · Knowledge · Empowerment · Freedom · Love · Appreciation','Sattva','You feel light, connected and free. Things flow, you are present and grateful without effort.',
-['Share it: help someone else rank up; giving anchors this state.','Keep practising when things go well (meditation, journaling), not only when they go badly.|meditatie','Put your energy into your dharma: work that serves you and others.|dharma'],
+['Share it: help someone else take a step inward; giving anchors this state.','Keep practising when things go well (meditation, journaling), not only when they go badly.|meditatie','Put your energy into your dharma: work that serves you and others.|dharma'],
 ['Clinging: trying to hold on to this state too tightly.','Spiritual bypassing: talking away difficult feelings with "everything is fine".','Ego: thinking you\'re better because you\'re "higher".'],
 'Sattva: clarity and calm. Practice still matters here; happiness isn\'t a final boss you beat once.',
 'Appreciation arises on its own when you push nothing away. Keep welcoming every feeling, including the small dips.'],
@@ -164,8 +164,8 @@ R:[
 ['Punishing or neglecting yourself.','Isolation: hiding because you think you\'re a burden.','Guilt about things that aren\'t your fault.'],
 'Unworthiness is a thought, not a fact. Your self-image was formed once and can be rewritten, often with a professional\'s help.',
 'The inner critic is trying to protect you. Get curious about what it wants to prevent, and it loses its power.'],
-['Fear · Grief · Depression · Powerlessness','Tamas','Everything feels heavy, empty or hopeless. Little energy and a sense that nothing helps. This is the respawn zone: from here you can climb again.',
-['Get help: a GP, psychologist, or someone you trust.|hulp','Mini-quests: shower, 5 minutes outside, a glass of water.|gewoonte','Any feeling with more energy (even anger) is a step up.|voelen'],
+['Fear · Grief · Depression · Powerlessness','Tamas','Everything feels heavy, empty or hopeless. Little energy and a sense that nothing helps. This is the respawn zone: from here you can roll inward again.',
+['Get help: a GP, psychologist, or someone you trust.|hulp','Mini-quests: shower, 5 minutes outside, a glass of water.|gewoonte','Any feeling with more energy (even anger) is a step inward.|voelen'],
 ['Thoughts of harming yourself: get help immediately (113 in NL, or findahelpline.com) or call 112.','Withdrawing completely from contact.','Numbing with substances or endless gaming.'],
 'Depression isn\'t a lack of willpower. Seeking professional help is as normal as seeing a doctor for a broken leg.',
 'Grief that is felt moves; grief we hold back gets heavy. Let tears be there, ideally with someone beside you.']
@@ -361,3 +361,49 @@ projectie:{t:'Recognising projection',
  b:[['The Dark Side of the Light Chasers','Debbie Ford','Recognising and embracing your shadow sides.'],['A Little Book on the Human Shadow','Robert Bly','Short and vivid, about the shadow.']],
  v:[['artofaccomplishment','projection'],['artofaccomplishment','judgment'],['HealthyGamerGG','projection']]}
 });
+
+/* ===== Extension: circle instead of ladder, result with quote ===== */
+Object.assign(L.en.ui,{
+navLadder:'Circle',
+start:'Click here to begin',ladderBtn:'View the circle',
+lead:'Answer 19 short questions and find out which emotion fits you best right now. You also get a shame profile: shame from within, shame from outside, and projection. Every rank shows what helps and what to watch for.',
+how:[['Answer the questions','18 questions about the past two weeks, including shame and projection, plus the one emotion you recognise most.'],['See where you are','Your score from 0 to 4400 MMR gives you a place on a circle of 22 ranks, plus a shame profile.'],['Roll inward','For every rank: what helps, what to watch for, How? buttons with exercises, books and videos, and clickable emotions with explanations.']],
+testH:'Your snapshot',
+match:'Question {i} of {n}',
+ladderH:'The circle: 22 ranks',
+ladderP:'The ranks sit on a circle that rolls inward, from Wood III on the outside to Challenger in the centre. There is no top or bottom and no one is better: you only move closer to your core. Every step inward feels lighter, even when that step goes from despair to anger. Click an <b>emotion</b> to learn what it is telling you, or <b>How?</b> for exercises, books, videos and apps.',
+up:'Inner ring',down:'Outer rings',
+grow:'Inward: how to grow',watch:'Watch for',
+upward:'INWARD',spiralAria:'Circle of 22 ranks rolling inward, from Wood III on the outside to Challenger in the centre',
+rankOf:'Your rank',
+circleH:'Your place on the circle',
+circleSmall:'You only see your place and the steps close to you. That is all you need right now: one step inward is enough.',
+circleBig:'The dot is you. Every step inward brings you closer to your core.',
+showAll:'View all 22 ranks',
+top:'You are at the centre of the circle. Keep practising and help others.'
+});
+/* Motivational quote per rank (our own words, not quotes) */
+L.en.MQ=[
+'You don\'t have to hold on to this. Let it flow; it knows the way back.',
+'Let your fire warm you, not burn you out. Rest is part of the journey too.',
+'Choose one thing and give it your full attention. Depth gives more than speed.',
+'You don\'t need to know how it ends. You can handle every feeling along the way.',
+'You can see the light. Take one small step towards it today.',
+'Hope is a seed. Give it a little water today.',
+'You are allowed to simply be here. Rest is not standing still.',
+'Boredom is space. What would you do if no one was watching?',
+'Your thoughts are a weather report, not a prophecy. See what is possible today.',
+'Frustration shows you care. Breathe out and choose the next small step.',
+'You don\'t have to do everything today. Only the next thing.',
+'Disappointment is grief for something you hoped for. It is allowed, and so is your hope.',
+'You don\'t need certainty to take a step. A small step makes things clearer.',
+'Come back to now. Feel your feet on the floor: you can handle this moment.',
+'What is within your reach? That is where your power begins.',
+'You are not too late and not too far. One small step counts.',
+'Your anger protects something you care about. Feel it without letting it steer you.',
+'Your hurt is real. You can feel it without anyone else having to pay.',
+'This much fire means this much hurt. Breathe out slowly; you don\'t have to act now.',
+'What you see in someone else points to what you long for. That longing is yours.',
+'Nothing is wrong with you. You are feeling something heavy, and that is okay.',
+'Today you only need to breathe and do one small thing. That is enough.'
+];

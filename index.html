@@ -55,6 +55,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .stats strong{display:block;font-family:"Chakra Petch";font-size:30px;color:var(--ink);line-height:1.2}
 .spiralbox{padding:18px}
 #spiral{width:100%;max-width:470px;margin:0 auto;display:block}
+.circ{padding:20px 22px;margin-top:18px;text-align:center}
+.circ h3{margin-bottom:6px}
+#mycircle{width:100%;max-width:300px;display:block;margin:0 auto}
+#mycircle.small{max-width:210px}
+.circ blockquote{margin:10px 0 0;font-family:Manrope;font-weight:700;font-size:18px;line-height:1.45;color:var(--ink)}
+.circ blockquote::before{content:"“";display:block;font-size:42px;line-height:.6;color:var(--gold)}
+.circ .note{margin-top:10px}
 .lastrun{font-size:14px;color:var(--mute);margin-top:14px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:22px}
 .steps .glass{padding:22px}
@@ -67,7 +74,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 #q{font-size:clamp(20px,2.8vw,28px);margin-bottom:20px}
 .opts{display:grid;gap:10px}
 .opts button{background:rgba(255,255,255,.04);color:var(--ink);text-align:left;padding:13px 18px;border:1px solid var(--edge);font-size:16px;line-height:1.4}
-.opts button:hover,.opts button.sel{border-color:var(--gold);background:rgba(242,210,92,.08)}
+.opts button.sel{border-color:var(--gold);background:rgba(242,210,92,.08)}
+@media(hover:hover){.opts:not(.fresh) button:hover{border-color:rgba(242,210,92,.5);background:rgba(255,255,255,.07)}}
 .emo{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
 .emo button{display:flex;gap:10px;align-items:center;font-size:15px}
 .emo button i{flex:none;width:14px;height:14px;border-radius:50%}
@@ -178,6 +186,8 @@ button:disabled{opacity:.4;cursor:default}
 .wchip.need{border-left-width:1px}
 .wchip.need[aria-pressed=true]::before{content:"✓ ";color:var(--gold)}
 .wnote{font-size:14px;color:var(--mute);margin:12px 0 0}
+.wrank{min-height:36px;padding:4px 14px;border-radius:999px;background:rgba(242,210,92,.08);color:var(--gold);border:1px solid rgba(242,210,92,.55);font-family:Manrope;font-weight:800;font-size:13px}
+.wrank:hover{background:var(--gold);color:#120d18}
 .wacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .wlogbox{padding:20px 22px;margin-top:18px}
 .wdist{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0;gap:2px}
@@ -256,7 +266,7 @@ button:disabled{opacity:.4;cursor:default}
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><i></i>Happiness <span>MMR</span></a>
-  <div class="links"><a href="#test" id="nTest">Test</a><a href="#wiel" id="navWheel">Emoties</a><a href="#dagboek" id="navJournal">Dagboek</a><a href="#ladder" id="nLadder">Ladder</a><a href="#bronnen" id="nAbout">Achtergrond</a></div>
+  <div class="links"><a href="#test" id="nTest">Test</a><a href="#wiel" id="navWheel">Emoties</a><a href="#dagboek" id="navJournal">Dagboek</a><a href="#ladder" id="nLadder">Cirkel</a><a href="#bronnen" id="nAbout">Achtergrond</a></div>
   <div class="lang" role="group" aria-label="Taal / Language">
     <button data-l="nl" aria-pressed="true" title="Nederlands"><svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg><span>NL</span></button>
     <button data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk1"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="uk2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk1)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#uk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
@@ -268,11 +278,11 @@ button:disabled{opacity:.4;cursor:default}
     <h1 id="h1">Kalibreer je Happiness MMR</h1>
     <p class="lead" id="lead"></p>
     <p class="basis" id="basis"></p>
-    <div class="acts"><button class="cta" id="start">Start placements</button><a class="ghost" href="#ladder" id="ladderBtn">Bekijk de ladder</a></div>
+    <div class="acts"><button class="cta" id="start">Klik hier om te beginnen</button><a class="ghost" href="#ladder" id="ladderBtn">Bekijk de cirkel</a></div>
     <div class="stats"><div><strong>22</strong><span id="sR"></span></div><div><strong>0–4400</strong><span id="sM"></span></div><div><strong id="sTv"></strong><span id="sT"></span></div></div>
     <p class="lastrun" id="last"></p>
   </div>
-  <div class="glass spiralbox"><svg id="spiral" viewBox="-70 -14 560 654" role="img"></svg></div>
+  <div class="glass spiralbox"><svg id="spiral" viewBox="-330 -330 660 660" role="img"></svg></div>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -293,8 +303,8 @@ button:disabled{opacity:.4;cursor:default}
 <section class="band" id="result"><div class="res">
   <div>
     <div class="badge" id="badge"></div>
-    <div class="prog" id="next"></div>
-    <div class="nav2"><button class="ghost" id="again"></button><button class="ghost" id="copy"></button></div>
+    <div class="glass circ" id="circ"><h3 id="circH"></h3><svg id="mycircle" role="img"></svg><blockquote id="quote"></blockquote><p class="note" id="circNote"></p></div>
+    <div class="nav2"><button class="ghost" id="again"></button><button class="ghost" id="copy"></button><button class="ghost" id="showAll"></button></div>
   </div>
   <div><div class="glass shame" id="shame"></div><div id="detail"></div></div>
 </div></section>
@@ -420,18 +430,35 @@ document.addEventListener('click',e=>{
   const m=e.target.closest('.emob'); if(m) return openDlg('emo',null,+m.dataset.e);
 });
 
-function spiral(me){
-  const pts=[];
-  for(let i=0;i<22;i++) pts.push([210+115*Math.sin(i*0.85),610-i*27.6,22-i]);
+/* Cirkel die naar binnen rolt: ranks[0] ligt buiten, de laatste in het midden */
+function circleSvg(ranks,o){
+  const {R=290,r0=72,turns=1.75,labels=true,me=0,w=16,fs=15,mfs=20}=o||{};
+  const T=turns*2*Math.PI, at=t=>{const rr=R-(R-r0)*t/T, a=Math.PI/2+t; return [rr*Math.cos(a),rr*Math.sin(a),a]};
+  const dense=[],len=[0]; const K=600;
+  for(let k=0;k<=K;k++){const p=at(T*k/K);dense.push(p); if(k) len.push(len[k-1]+Math.hypot(p[0]-dense[k-1][0],p[1]-dense[k-1][1]));}
+  const m=ranks.length, tot=len[K], idx=[];
+  for(let i=0;i<m;i++){const L0=m>1?tot*i/(m-1):0; let k=0; while(k<K&&len[k]<L0)k++; idx.push(k);}
+  const f=v=>v.toFixed(1);
   let h='';
-  for(let i=0;i<21;i++){const a=pts[i],b=pts[i+1];h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${C[a[2]-1]}" stroke-width="16" stroke-linecap="round"/>`;}
-  pts.forEach(([x,y,n])=>{
-    const Lf=x<210, tx=Lf?x-17:x+17, m=me===n;
-    h+=`<circle cx="${x}" cy="${y}" r="${m?13:8}" fill="${C[n-1]}" stroke="${m?'#fff':'#0b0a12'}" stroke-width="3"/>`;
-    h+=`<text x="${tx}" y="${y+5}" font-size="15" font-family="Chakra Petch,sans-serif" font-weight="${m?700:600}" fill="${m?'#fff':'#cfc8e0'}" text-anchor="${Lf?'end':'start'}">#${n} ${NAMES[n-1]}${m?' ← '+U.you:''}</text>`;
+  for(let i=0;i<m-1;i++){
+    const seg=dense.slice(idx[i],idx[i+1]+1).map(p=>f(p[0])+','+f(p[1])).join(' ');
+    h+=`<polyline points="${seg}" fill="none" stroke="${C[ranks[i]-1]}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  idx.forEach((k,i)=>{
+    const [x,y,a]=dense[k], n=ranks[i], isMe=me===n, c=Math.cos(a), sn=Math.sin(a);
+    h+=`<circle cx="${f(x)}" cy="${f(y)}" r="${isMe?w*.95:w*.55}" fill="${C[n-1]}" stroke="${isMe?'#fff':'#0b0a12'}" stroke-width="${isMe?4:3}"><title>${isMe?U.you:'#'+n+' '+NAMES[n-1]}</title></circle>`;
+    if(labels||isMe){
+      const d=isMe?w+12:w*.55+9, tx=x+c*d, ty=y+sn*d+5, anc=Math.abs(c)<.35?'middle':c<0?'end':'start';
+      const dy=Math.abs(c)<.35?(sn>0?10:-4):0;
+      h+=`<text x="${f(tx)}" y="${f(ty+dy)}" font-size="${isMe?mfs:fs}" font-family="Chakra Petch,sans-serif" font-weight="${isMe?700:600}" fill="${isMe?'#fff':'#cfc8e0'}" text-anchor="${anc}" paint-order="stroke" stroke="#0b0a12" stroke-width="4">${labels?NAMES[n-1]:''}${isMe?(labels?' · ':'')+U.you:''}</text>`;
+    }
   });
-  h+=`<text x="210" y="2" text-anchor="middle" font-size="16" fill="#efe46e" font-family="Chakra Petch,sans-serif" font-weight="700">${U.upward}</text>`;
-  $('spiral').innerHTML=h; $('spiral').setAttribute('aria-label',U.spiralAria);
+  return h;
+}
+function spiral(){
+  const all=[];for(let n=22;n>=1;n--)all.push(n);
+  $('spiral').innerHTML=circleSvg(all,{})+`<text x="0" y="6" text-anchor="middle" font-size="15" fill="#efe46e" font-family="Chakra Petch,sans-serif" font-weight="700">${U.upward}</text>`;
+  $('spiral').setAttribute('aria-label',U.spiralAria);
 }
 
 function render(){
@@ -451,6 +478,7 @@ function render(){
     o.className='opts emo';
     o.innerHTML=D.R.map((r,i)=>`<button data-v="${i+1}" class="${ans[step]===i+1?'sel':''}"><i style="background:${C[i]}"></i>${r[0]}</button>`).join('');
   }
+  o.classList.add('fresh');
 }
 function score(a){
   const k=NQ(), avg=a.slice(0,k).reduce((x,y)=>x+y,0)/k;
@@ -469,13 +497,23 @@ function shameHtml(sh){
 function show(res){
   const mmr=res.mmr, n=Math.max(1,Math.min(22,22-Math.floor(mmr/200))), r=D.R[n-1];
   $('badge').style.background=`linear-gradient(160deg,${C[n-1]},${C[Math.max(0,n-2)]})`;
-  $('badge').innerHTML=`<div class="n">${fill(U.rankOf,{n})}</div><div class="rk">${NAMES[n-1]}</div><div class="mmr">${mmr}</div><div class="lab">${U.mmrLab}</div><div class="em">${r[0]}</div>`;
-  $('next').innerHTML=n>1?`${fill(U.toNext,{x:lo(n-1)-mmr,r:NAMES[n-2]})}<div class="bar"><i style="width:${(mmr-lo(n))/2}%"></i></div>`:U.top;
+  $('badge').innerHTML=`<div class="n">${U.rankOf}</div><div class="rk">${NAMES[n-1]}</div><div class="mmr">${mmr}</div><div class="lab">${U.mmrLab}</div><div class="em">${r[0]}</div>`;
+  /* Kleine cirkel voor wie een groot beeld niet helpt: buitenste ranks of veel schaamte/projectie */
+  const small=n>=14||res.sh.in>=67||res.sh.proj>=67;
+  const ranks=[]; if(small){for(let k=n;k>=Math.max(1,n-3);k--)ranks.push(k);} else for(let k=22;k>=1;k--)ranks.push(k);
+  const mc=$('mycircle');
+  mc.setAttribute('viewBox',small?'-210 -200 420 450':'-330 -330 660 680');
+  mc.classList.toggle('small',small);
+  mc.innerHTML=circleSvg(ranks,small?{R:150,r0:40,turns:.8,labels:false,me:n,w:20,mfs:36}:{labels:false,me:n,mfs:38});
+  mc.setAttribute('aria-label',U.circleH);
+  $('circH').textContent=U.circleH;
+  $('quote').textContent=D.MQ[n-1];
+  $('circNote').textContent=n===1?U.top:small?U.circleSmall:U.circleBig;
   $('shame').innerHTML=shameHtml(res.sh);
-  $('detail').innerHTML=(n>=16||res.sh.in>=67?`<div class="crisis">${U.crisisLow}</div>`:'')+card(n,true)
-    +(n>1?`<p class="prog" style="margin-top:14px">${U.nextAim} <a href="#rank-${n-1}">#${n-1} ${NAMES[n-2]}</a></p>`:'');
+  $('detail').innerHTML=(n>=16||res.sh.in>=67?`<div class="crisis">${U.crisisLow}</div>`:'')+card(n,true);
   $('result').style.display='block';
-  spiral(n);
+  $('ladder').style.display='none';
+  $('showAll').textContent=U.showAll;
   document.querySelectorAll('#cards .card.me').forEach(c=>c.classList.remove('me'));
   const lc=$('rank-'+n); if(lc) lc.classList.add('me');
   $('copy').textContent=U.copy;
@@ -499,7 +537,8 @@ function texts(){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); $('last').textContent=l&&typeof l.mmr==='number'?fill(U.last,{d:l.d,m:l.mmr}):'';}catch(e){}
   render();
-  if(last) show(score(last.a)); else spiral(0);
+  spiral();
+  if(last) show(score(last.a));
   if($('dlg').open) fillDlg();
   window.dispatchEvent(new CustomEvent('hmmr-lang',{detail:lang}));
 }
@@ -520,9 +559,13 @@ $('opts').addEventListener('click',e=>{
     $('result').scrollIntoView();
   } else render();
 });
+$('opts').addEventListener('pointermove',()=>$('opts').classList.remove('fresh'));
+const openLadder=()=>{$('ladder').style.display='';};
+$('showAll').onclick=()=>{openLadder();$('ladder').scrollIntoView()};
+document.querySelectorAll('a[href="#ladder"]').forEach(a=>a.addEventListener('click',openLadder));
 $('back').onclick=()=>{if(step>0){step--;render()}};
 $('start').onclick=()=>$('test').scrollIntoView();
-$('again').onclick=()=>{ans=[];step=0;render();$('test').scrollIntoView()};
+$('again').onclick=()=>{ans=[];step=0;render();openLadder();$('test').scrollIntoView()};
 texts();
 window.HMMR={openEmo:n=>openDlg('emo',null,n)};
 }

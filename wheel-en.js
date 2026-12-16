@@ -4,7 +4,7 @@ W.en={
 ui:{
  navWheel:'Emotions',navJournal:'Journal',
  wheelH:'Emotion wheel',
- wheelP:'Start at a core emotion and drill down until you find the word that fits exactly. Your body responds to the specific feeling, not the category, so the more precisely you name it, the better you know what you need. Click the centre or <b>Back</b> to go up a level.',
+ wheelP:'Start at a core emotion and drill down until you find the word that fits exactly. Your body responds to the specific feeling, not the category, so the more precisely you name it, the better you know what you need. Click the centre or <b>Back</b> to go back a level.',
  all:'All emotions',back:'Back',center:'How do you feel?',
  rootH:'Where do you start?',
  rootP:'Pick the core emotion that comes closest. Unsure? Pick what you notice first; you can always go back.',

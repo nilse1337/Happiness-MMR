@@ -74,7 +74,7 @@ function crumbs(){
   $('wback').disabled=!path.length;
 }
 function chips(items){ return `<div class="wchips">${items.map(s=>`<button class="wchip" data-p="${s.to.join(',')}" style="--c:${s.color}"${s.sel?' aria-current="true"':''}>${esc(s.label)}</button>`).join('')}</div>`; }
-function rankBtn(n){ return n?`<button class="how wrank" data-e="${n}">${fill(U.rankLink,{n})}</button>`:''; }
+function rankBtn(n){ return n?`<button class="wrank" data-e="${n}">${fill(U.rankLink,{n})}</button>`:''; }
 function info(){
   let h='';
   if(!path.length){
