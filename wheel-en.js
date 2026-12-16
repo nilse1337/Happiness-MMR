@@ -11,7 +11,7 @@ ui:{
  rootTip:'Tip: fear, anger and sadness often point to a need that isn\'t met. Joy, love and surprise show what works for you; they are just as worth logging.',
  needs:'What it asks for',body:'Where you feel it',signal:'What it tells you',cope:'Patterns that often cover this feeling',
  deeper:'Pick a more precise word:',
- rankLink:'See it on the ladder: rank #{n}',
+ rankLink:'See rank #{n} on the circle',
  askH:'Ask yourself',
  ask:['What did my body need the moment this feeling showed up?','What would have helped me feel steadier or more supported?','What was I trying to get through, or to avoid?','If I listened to this feeling now, what care or support would I give myself?'],
  logBtn:'Log this feeling',logged:'Logged ✓',useBtn:'Use in my journal',used:'Added to journal ✓',

@@ -11,7 +11,7 @@ ui:{
  rootTip:'Tip: angst, boosheid en verdriet wijzen vaak op een behoefte die niet vervuld is. Vreugde, liefde en verrassing laten zien wat voor jou werkt; die mag je net zo goed vastleggen.',
  needs:'Waar het om vraagt',body:'Waar je het voelt',signal:'Wat het je vertelt',cope:'Patronen die dit gevoel vaak afdekken',
  deeper:'Kies een preciezer woord:',
- rankLink:'Bekijk op de ladder: rank #{n}',
+ rankLink:'Bekijk rank #{n} op de cirkel',
  askH:'Vraag jezelf',
  ask:['Wat had mijn lijf nodig op het moment dat dit gevoel opkwam?','Wat had me rustiger of meer gesteund laten voelen?','Waar probeerde ik doorheen te komen, wat probeerde ik te vermijden?','Welke zorg of steun zou ik mezelf nu geven als ik naar dit gevoel luister?'],
  logBtn:'Log dit gevoel',logged:'Gelogd ✓',useBtn:'Gebruik in mijn dagboek',used:'Toegevoegd aan dagboek ✓',
