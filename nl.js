@@ -47,16 +47,16 @@ vidBy:'{w} over "{q}"',vidCh:'Zoekt in het kanaal @{c}',vidAll:'Algemene zoekopd
 Q:[
 ['Hoe word je meestal wakker?',['Zwaar, ik wil niet opstaan','Moe en met tegenzin','Neutraal','Redelijk fris','Fris en met zin in de dag']],
 ['Hoeveel energie heb je overdag?',['Bijna geen','Weinig, ik kom moeilijk op gang','Wisselend','Meestal genoeg','Veel, ik voel drive']],
-['Hoe praat je in je hoofd tegen jezelf?',['Hard en afkrakend','Vaak kritisch','Wisselend','Meestal vriendelijk','Warm en bemoedigend']],
+['Hoe praat je in je hoofd tegen jezelf?',['Hard en afkrakend','Vaak kritisch','Wisselend','Meestal vriendelijk','Vriendelijk, en als mijn criticus opspeelt, vraag ik wat hij wil beschermen']],
 ['Als iets misgaat, wat doe je dan meestal?',['Ik geef op, het heeft toch geen zin','Ik word boos of geef anderen de schuld','Ik baal en blijf erin hangen','Ik baal even en pak het dan weer op','Ik leer ervan en ga door']],
 ['Hoe vaak vlucht je in scrollen, gamen, eten of iets anders om iets niet te hoeven voelen?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit']],
 ['Hoe kijk je naar de komende maanden?',['Hopeloos','Ik maak me veel zorgen','Ik weet het niet','Hoopvol','Ik heb er echt zin in']],
-['Hoe verbonden voel je je met mensen om je heen?',['Helemaal alleen','Vaak eenzaam','Het gaat','Best verbonden','Heel verbonden']],
-['Hoe vaak ben je geïrriteerd of boos?',['Bijna constant','Vaak','Soms','Zelden','Bijna nooit']],
+['Hoe gezien en begrepen voel je je door de mensen om je heen?',['Helemaal niet, ook niet als er mensen bij me zijn','Zelden','Soms','Meestal','Ja, bij hen kan ik echt mezelf zijn']],
+['Wat doe je meestal als je boos bent?',['Ik ontplof of blijf er dagen in hangen','Ik slik het in tot het er ineens uit knalt','Dat wisselt','Ik merk het op en zeg meestal wat ik nodig heb','Ik voel het, zie welke grens geraakt is en kom voor mezelf op']],
 ['Hoe vaak vergelijk je jezelf met anderen en voel je je daardoor minder?',['Constant','Vaak','Soms','Zelden','Bijna nooit']],
 ['Heb je het gevoel dat wat je doet ertoe doet?',['Nee, nergens','Weinig','Een beetje','Grotendeels','Ja, echt']],
 ['Kun je genieten van kleine dingen?',['Nee, niets raakt me','Moeilijk','Soms','Meestal','Ja, heel vaak']],
-['Als er een zwaar gevoel opkomt, wat doe je ermee?',['Ik verdoof of verstop het','Ik duw het weg en ga door','Ik blijf erover piekeren: dezelfde zorgen draaien rondjes in mijn hoofd','Ik denk erover na om te begrijpen waar het vandaan komt','Ik laat het er zijn en voel het in mijn lijf, en het trekt weer weg']]
+['Als er een zwaar gevoel opkomt, wat doe je ermee?',['Ik verdoof of verstop het','Ik duw het weg of praat het snel positief','Ik blijf erover piekeren: dezelfde zorgen draaien rondjes in mijn hoofd','Ik denk erover na om te begrijpen waar het vandaan komt','Ik laat het er zijn en voel het in mijn lijf, en het trekt weer weg']]
 ],
 /* [emotie, guna, hoe het voelt, groei-tips (|onderwerp = Hoe?-knop), derank-signalen, Dr. K, Joe Hudson] */
 R:[
@@ -324,9 +324,10 @@ L.nl.SQ=[
 ['Hoe vaak voel je dat er iets mis is met wie je bent, ook als niemand kijkt?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit'],'in'],
 ['Als je een fout maakt, wat zegt je innerlijke stem dan meestal?',['"Ik ben waardeloos"','"Ik ben zo dom"','"Balen, dat was niet handig"','"Oké, wat leer ik hiervan?"','"Fouten maken hoort erbij"'],'in'],
 ['Hoe bang ben je voor wat anderen van je denken?',['Het beheerst mijn leven','Heel bang','Soms','Een beetje','Nauwelijks'],'out'],
-['Hoe vaak pas je je aan of verberg je iets van jezelf om niet afgewezen te worden?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit'],'out'],
+['Hoe vaak slik je je mening, behoefte of gevoel in om de band met anderen goed te houden?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit'],'out'],
 ['Hoe vaak irriteer je je sterk aan eigenschappen van anderen die je, eerlijk gezegd, ook bij jezelf herkent?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit'],'proj'],
-['Als er spanning is met iemand, waar kijk je dan als eerste?',['Het ligt altijd aan de ander','Meestal aan de ander','Dat weet ik niet','Naar ons allebei','Eerst naar wat het bij mij raakt'],'proj']
+['Als er spanning is met iemand, waar kijk je dan als eerste?',['Het ligt altijd aan de ander','Meestal aan de ander','Dat weet ik niet','Naar ons allebei','Eerst naar wat het bij mij raakt'],'proj'],
+['Als iemand je feedback geeft of een grens stelt, hoe voelt dat?',['Alsof ik word aangevallen','Ik schiet vaak in de verdediging','Dat wisselt','Het raakt me, maar ik kan luisteren','Ik voel wat het raakt en kijk wat er klopt'],'proj']
 ];
 /* Emotie-uitleg per rank: [wat is het, wat wil het je vertellen, waar voel je het] */
 L.nl.E=[
@@ -370,8 +371,8 @@ projectie:{t:'Projectie herkennen',
 Object.assign(L.nl.ui,{
 navLadder:'Cirkel',
 start:'Klik hier om te beginnen',ladderBtn:'Bekijk de cirkel',
-lead:'Beantwoord 19 korte vragen en ontdek welke emotie nu het meest bij je past. Je krijgt ook een schaamteprofiel: schaamte van binnen, van buiten en projectie. Bij elke rank zie je wat je helpt en waar je op kunt letten.',
-how:[['Beantwoord de vragen','18 vragen over de afgelopen twee weken, waaronder schaamte en projectie, en één emotie die je het meest herkent.'],['Zie waar je nu bent','Je score van 0 tot 4400 MMR geeft je een plek op een cirkel van 22 ranks, plus een schaamteprofiel.'],['Rol naar binnen','Per rank: wat je kunt doen, waar je op kunt letten, Hoe?-knoppen met oefeningen, boeken en video\'s, en klikbare emoties met uitleg.']],
+lead:'Beantwoord 20 korte vragen en ontdek welke emotie nu het meest bij je past. Je krijgt ook een schaamteprofiel: schaamte van binnen, van buiten en projectie. Bij elke rank zie je wat je helpt en waar je op kunt letten.',
+how:[['Beantwoord de vragen','19 vragen over de afgelopen twee weken, waaronder schaamte en projectie, en één emotie die je het meest herkent.'],['Zie waar je nu bent','Je score van 0 tot 4400 MMR geeft je een plek op een cirkel van 22 ranks, plus een schaamteprofiel.'],['Rol naar binnen','Per rank: wat je kunt doen, waar je op kunt letten, Hoe?-knoppen met oefeningen, boeken en video\'s, en klikbare emoties met uitleg.']],
 testH:'Jouw momentopname',
 match:'Vraag {i} van {n}',
 qmapAria:'Spring naar een vraag',qmapGo:'Naar vraag {i}',resume:'Terug naar vraag {i} ›',
