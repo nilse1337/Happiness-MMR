@@ -15,7 +15,7 @@ const yt=([ch,q])=>ch?`https://www.youtube.com/@${ch}/search?query=${encodeURICo
 let lang='nl';
 try{const s=localStorage.getItem('hmmr-lang'); if(s&&L[s]) lang=s;}catch(e){}
 let D=L[lang], U=D.ui;
-let step=0, ans=[], last=null, dlgMode=null, dlgKey=null, dlgRank=1;
+let step=0, here=0, jumped=false, ans=[], last=null, dlgMode=null, dlgKey=null, dlgRank=1;
 const NQ=()=>D.Q.length+D.SQ.length;
 const N=()=>NQ()+1;
 const qAt=i=>i<D.Q.length?D.Q[i]:D.SQ[i-D.Q.length];
@@ -115,6 +115,14 @@ function render(){
   $('qp').textContent=Math.round(step/n*100)+'%';
   $('qbar').style.width=(step/n*100)+'%';
   $('back').style.visibility=step?'visible':'hidden';
+  /* Vraagkaart: spring naar een beantwoorde vraag; 'here' is de vraag waar je was */
+  here=Math.max(here,step);
+  $('qmap').setAttribute('aria-label',U.qmapAria);
+  $('qmap').innerHTML=Array.from({length:n},(_,i)=>{
+    const done=ans[i]!==undefined, open=done||i<=here;
+    return `<button data-q="${i}" class="${done?'done':''}${i===step?' cur':''}${i===here&&i!==step?' here':''}"${open?'':' disabled'}${i===step?' aria-current="step"':''} title="${esc(fill(U.qmapGo,{i:i+1}))}">${i+1}</button>`;
+  }).join('');
+  const r=$('resume'); r.hidden=step>=here; r.textContent=fill(U.resume,{i:here+1});
   const o=$('opts');
   if(step<NQ()){
     const q=qAt(step);
@@ -200,7 +208,10 @@ document.querySelector('.lang').addEventListener('click',e=>{
 });
 $('opts').addEventListener('click',e=>{
   const b=e.target.closest('button[data-v]'); if(!b)return;
-  ans[step]=+b.dataset.v; step++;
+  ans[step]=+b.dataset.v;
+  /* Na een sprong ga je meteen terug naar de vraag waar je was */
+  if(jumped&&step<here){ step=here; jumped=false; } else step++;
+  if(last&&step<N()&&ans.length>=N()){ last=score(ans); show(last); } /* test al af: uitslag meteen bijwerken */
   if(step>=N()){
     last=score(ans); show(last);
     try{localStorage.setItem('hmmr',JSON.stringify({mmr:last.mmr,d:new Date().toLocaleDateString(lang==='nl'?'nl-NL':'en-GB')}))}catch(e){}
@@ -213,8 +224,13 @@ const openLadder=()=>{$('ladder').style.display='';};
 $('showAll').onclick=()=>{openLadder();$('ladder').scrollIntoView()};
 document.querySelectorAll('a[href="#ladder"]').forEach(a=>a.addEventListener('click',openLadder));
 $('back').onclick=()=>{if(step>0){step--;render()}};
+$('qmap').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-q]'); if(!b||b.disabled) return;
+  step=+b.dataset.q; jumped=step<here; render();
+});
+$('resume').onclick=()=>{step=here; jumped=false; render();};
 $('start').onclick=()=>$('test').scrollIntoView();
-$('again').onclick=()=>{ans=[];step=0;if(window.HMMRW)HMMRW.reset();render();openLadder();$('test').scrollIntoView()};
+$('again').onclick=()=>{ans=[];step=0;here=0;jumped=false;if(window.HMMRW)HMMRW.reset();render();openLadder();$('test').scrollIntoView()};
 texts();
 window.HMMR={openEmo:n=>openDlg('emo',null,n)};
 }
