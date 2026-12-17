@@ -156,3 +156,13 @@ P:{
  presence:{n:'Aanwezigheid',f:'Lang genoeg vertragen om te voelen wat er in je gebeurt.',st:'Je kunt bij een gevoel blijven zonder het weg te drukken.',er:'je jezelf constant afleidt of verdooft.',stay:'lang genoeg vertragen om te voelen wat er in mij gebeurt.',mi:['Leg je hand op je borst en adem tien tellen.','Zit lang genoeg stil om te benoemen wat je voelt.','Schrijf één zin op over wat je lijf je vertelt.']}
 }
 };
+
+/* Uitleg bij de middelste laag die later is toegevoegd (zelfde volgorde als in wheel-data.js). */
+W.nl.M.anger.push(
+ 'Je wilt terugduwen of aanvallen; vaak voel je je uitgedaagd of bedreigd en zoekt de spanning een uitweg.',
+ 'Je trekt je terug en houdt afstand; boosheid die je niet uitspreekt, wordt koel en wantrouwig.',
+ 'Je ziet vooral wat er niet klopt; kritiek kan een grens bewaken, maar ook een gevoel op afstand houden.',
+ 'Je voelt je vernederd of niet serieus genomen; je waardigheid is geraakt.',
+ 'Iets voelt verkeerd of onsmakelijk; je keurt het af en wilt er afstand van.');
+W.nl.M.fear.push('Je ontwijkt iets omdat het spannend voelt; je aarzelt en stelt uit, terwijl het gevoel blijft wachten.');
+W.nl.C.anger[0]='Boosheid zegt: er is een grens overschreden, of je voelt dat dat gaat gebeuren, of iets voelt oneerlijk. Het geeft energie om voor jezelf op te komen.';
