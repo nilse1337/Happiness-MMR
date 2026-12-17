@@ -7,7 +7,7 @@ const T={
  nl:{title:'Emotiekaart · Happiness MMR',modes:[['all','Algemeen','alles'],['h','Hart','voelen'],['e','Derde oog','doorzien']],
   q:[['pair','Relatie'],['hood','Netwerk']],
   pair:['Ik wil de relatie tussen','en','weten.'],hood:['Welke connecties heeft','?'],ph:'typ een emotie',
-  clear:'Wissen',lens:'Lens',filtOn:'Je kijkt door',filtN:'verbindingen',filtX:'Filter weghalen',
+  clear:'Wissen',lens:'Lens',filtOn:'Je kijkt door',stimH:'Prikkels',stim:['Bij meer prikkels','Bij minder prikkels','Zo stuur je bij'],filtN:'verbindingen',filtX:'Filter weghalen',
   stAll:'<b>{n}</b> emoties en <b>{m}</b> verbindingen. Beweeg over een lijntje en klik om het te openen, of klik op een bolletje voor het netwerk eromheen.',
   stMode:'Lens <b>{l}</b>: {m} verbindingen.',
   stPair:'Route van <b>{a}</b> naar <b>{b}</b>: {s}.',stDirect:'een directe verbinding',stSteps:'{k} stappen',
@@ -29,7 +29,7 @@ const T={
  en:{title:'Emotion map · Happiness MMR',modes:[['all','General','everything'],['h','Heart','feeling'],['e','Third eye','seeing through']],
   q:[['pair','Relation'],['hood','Network']],
   pair:['I want to know the relation between','and','.'],hood:['Which connections does','have?'],ph:'type an emotion',
-  clear:'Clear',lens:'Lens',filtOn:'You are looking through',filtN:'connections',filtX:'Remove filter',
+  clear:'Clear',lens:'Lens',filtOn:'You are looking through',stimH:'Stimulation',stim:['With more stimulation','With less stimulation','How to steer'],filtN:'connections',filtX:'Remove filter',
   stAll:'<b>{n}</b> emotions and <b>{m}</b> connections. Hover a line and click to open it, or click a dot for the network around it.',
   stMode:'Lens <b>{l}</b>: {m} connections.',
   stPair:'Route from <b>{a}</b> to <b>{b}</b>: {s}.',stDirect:'a direct connection',stSteps:'{k} steps',
@@ -342,9 +342,15 @@ function fillNode(){
  pop.innerHTML=`<button class="x" aria-label="${L.close}">×</button>
  <div class="pair"><span><i style="background:${n.c}"></i>${esc(L.fam[n.fam]||'')}</span></div>
  <h3>${esc(name(n))}</h3><p>${esc(desc(n))}</p>
+ ${guideHTML({a:n,b:n})}
  <h4>${L.nConn} (${es2.length})</h4>
  ${es2.length?`<div class="cklist">${es2.map(e=>{const o=e.a===n?e.b:e.a; return `<button class="chip" data-ed="${e.i}"><i style="background:${o.c}"></i>${esc(name(o))}</button>`;}).join('')}</div>`:`<p class="note">${L.nNone}</p>`}`;
  pop.scrollTop=0;
+}
+function guideHTML(e){
+ const G=K.guide||{}, k=[e.a.id,e.b.id].find(x=>G[x]), g=(G[k||'_body']||{})[lang];
+ if(!g) return '';
+ return `<details class="guide"${k?' open':''}><summary>${esc(g.h)}</summary><ol>${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${g.stuck?`<div class="stuck">${esc(g.stuck)}</div>`:''}</details>`;
 }
 function fillPop(){
  if(selN) return fillNode();
@@ -361,6 +367,8 @@ function fillPop(){
  ${d.l?`<div class="lensbadges">${d.l.includes('h')?`<span class="who joe">${L.lensJ}</span>`:''}${d.l.includes('e')?`<span class="who drk">${L.lensK}</span>`:''}</div>`:''}
  <h3>${esc(ti)}</h3><p>${esc(body)}</p>
  <h4>${L.tryH}</h4><div class="try">${esc(tr)}</div>
+ ${guideHTML(e)}
+ ${d.st?`<h4>${L.stimH}</h4><div class="stim">${[['up','↑'],['down','↓'],['steer','⇅']].map(([k,ic],j)=>`<div class="sr ${k}"><span class="si" title="${L.stim[j]}">${ic}</span><div>${j===2?`<b>${L.stim[j]}</b>`:''}${esc((d.st[lang]||d.st.nl)[j])}</div></div>`).join('')}</div>`:''}
  ${route}
  <h4>${L.endsH}</h4><div class="ends">${[e.a,e.b].map(n=>`<button data-n="${n.id}"><b><i style="background:${n.c}"></i>${esc(name(n))}</b>${esc(desc(n))}</button>`).join('')}</div>
  <h4>${L.ckH}</h4>${lens}

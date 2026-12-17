@@ -2,6 +2,8 @@
    Tekst staat in wheel-nl.js / wheel-en.js, structuur in wheel-data.js. */
 (function(){
 const $=id=>document.getElementById(id);
+const on=(id,ev,fn)=>{ const el=$(id); if(el) el.addEventListener(ev,fn); };
+const full=!!$('wsvg'); /* wiel, logboek en dagboek staan op dagboek.html; de startpagina gebruikt alleen de keuze in de test */
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fill=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]);
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
@@ -122,12 +124,12 @@ function onPick(e){
   const t=e.target.closest('[data-p]'); if(t) return go(parseP(t.dataset.p),t.closest('#wsvg'));
   if(e.target.closest('.hub.up')) return go(path.slice(0,-1),true);
 }
-$('wsvg').addEventListener('click',onPick);
-$('wsvg').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onPick(e); } });
-$('wcrumbs').addEventListener('click',onPick);
-$('wback').onclick=()=>path.length&&go(path.slice(0,-1));
+on('wsvg','click',onPick);
+on('wsvg','keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onPick(e); } });
+on('wcrumbs','click',onPick);
+if(full) $('wback').onclick=()=>path.length&&go(path.slice(0,-1));
 document.addEventListener('keydown',e=>{ if(e.key==='Backspace'&&path.length&&e.target.closest&&e.target.closest('#wiel')&&!/INPUT|TEXTAREA/.test(e.target.tagName)){ e.preventDefault(); go(path.slice(0,-1),true); } });
-$('winfo').addEventListener('click',e=>{
+on('winfo','click',e=>{
   const c=e.target.closest('[data-p]'); if(c) return go(parseP(c.dataset.p));
   const r=e.target.closest('.wrank'); if(r&&window.HMMR) return HMMR.openEmo(+r.dataset.e);
   if(e.target.id==='wlog'){ log.unshift({t:Date.now(),p:path.slice()}); log=log.slice(0,500); store('hmmr-emo',log); e.target.textContent=U.logged; drawLog(); }
@@ -142,7 +144,7 @@ function drawLog(){
   const bars=tot?`<div class="wdist">${W.wheel.map((k,i)=>cnt[i]?`<i style="flex:${cnt[i]};background:${k.c}" title="${esc(k[lang])}: ${cnt[i]}"></i>`:'').join('')}</div><div class="wleg">${W.wheel.map((k,i)=>cnt[i]?`<span><i style="background:${k.c}"></i>${esc(k[lang])} ${cnt[i]}</span>`:'').join('')}</div>`:'';
   $('wlog-box').innerHTML=`<h3>${U.logH}</h3><p class="wnote">${U.log30}</p>${bars}<ul class="wlist">${log.slice(0,8).map(x=>W.wheel[x.p[0]]?`<li><i style="background:${core(x.p[0]).c}"></i><span>${esc(trail(x.p))}</span><small>${fmtDate(x.t)}</small></li>`:'').join('')}</ul><button class="ghost sm" id="wclear">${clearArm?U.logSure:U.logClear}</button>`;
 }
-$('wlog-box').addEventListener('click',e=>{
+on('wlog-box','click',e=>{
   if(e.target.id!=='wclear') return;
   if(!clearArm){ clearArm=true; e.target.textContent=U.logSure; setTimeout(()=>{clearArm=false; drawLog();},4000); return; }
   clearArm=false; log=[]; store('hmmr-emo',log); drawLog();
@@ -198,7 +200,7 @@ function drawHist(){
      <button class="ghost sm" data-del="${i}">${U.del}</button></div></details>`;}).join(''):`<p class="wnote">${U.histEmpty}</p>`);
 }
 const toWheel=()=>{ const m=J.a!=null?W.arch[J.a]:null; go(J.e?J.e.slice(0,2):m?(m.m!=null?[W.wheel.findIndex(k=>k.k===m.core),m.m]:[W.wheel.findIndex(k=>k.k===m.core)]):[]); $('wiel').scrollIntoView(); };
-$('jsteps').addEventListener('click',e=>{
+on('jsteps','click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.a!=null){ J.a=+b.dataset.a; J.mi=[]; if(!J.ruleEdited) J.rule=''; saveDraft(); drawJournal(); return; }
   if(b.dataset.n!=null){ const n=b.dataset.n; J.n=J.n||[]; const i=J.n.indexOf(n); i<0?J.n.push(n):J.n.splice(i,1); saveDraft(); drawJournal(); return; }
@@ -210,14 +212,14 @@ $('jsteps').addEventListener('click',e=>{
   }
   if(b.id==='jreset'){ J={}; saveDraft(); drawJournal(); }
 });
-$('jsteps').addEventListener('input',e=>{
+on('jsteps','input',e=>{
   const t=e.target;
   if(t.id==='jown'){ J.own=t.value; saveDraft(); if(!J.ruleEdited) $('jrule').value=ruleText(); }
   else if(t.id==='jrule'){ J.rule=t.value; J.ruleEdited=true; saveDraft(); }
   else if(t.id==='jplan'){ J.plan=t.value; saveDraft(); }
   else if(t.dataset.mi!=null){ J.mi=J.mi||[]; const i=J.mi.indexOf(t.dataset.mi); t.checked?(i<0&&J.mi.push(t.dataset.mi)):(i>=0&&J.mi.splice(i,1)); saveDraft(); }
 });
-$('jhist').addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; hist.splice(+b.dataset.del,1); store('hmmr-journal',hist); drawHist(); });
+on('jhist','click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; hist.splice(+b.dataset.del,1); store('hmmr-journal',hist); drawHist(); });
 
 /* ---------- verdieping ---------- */
 function drawExtra(){
@@ -271,8 +273,10 @@ window.HMMRW={
 function texts(){
   T=W[lang]; U=T.ui;
   ['navWheel','navJournal','wheelH','journalH'].forEach(k=>{ const el=$(k); if(el) el.textContent=U[k]; });
-  $('wheelP').innerHTML=U.wheelP; $('journalP').textContent=U.journalP; $('wback').textContent='← '+U.back;
-  drawWheel(); crumbs(); info(); drawLog(); drawJournal(); drawExtra();
+  if(full){
+    $('wheelP').innerHTML=U.wheelP; $('journalP').textContent=U.journalP; $('wback').textContent='← '+U.back;
+    drawWheel(); crumbs(); info(); drawLog(); drawJournal(); drawExtra();
+  }
   if(tEl&&tEl.querySelector('.tpick')) drawPicker();
 }
 window.addEventListener('hmmr-lang',e=>{ if(W[e.detail]){ lang=e.detail; texts(); } });
