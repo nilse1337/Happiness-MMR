@@ -2,7 +2,7 @@
    Journal-inhoud is in eigen woorden samengevat uit The Self-Worth Journal (Aisha Marshall). */
 W.nl={
 ui:{
- navWheel:'Emoties',navJournal:'Dagboek',
+ navWheel:'Emotiewiel',navJournal:'Dagboek',
  wheelH:'Emotiewiel',
  wheelP:'Begin bij een hoofdemotie en zak dan dieper, tot je het woord vindt dat precies past. Je lijf reageert op het precieze gevoel, niet op de categorie, dus hoe preciezer je het benoemt, hoe beter je weet wat je nodig hebt. Klik op het midden of op <b>Terug</b> om een laag terug te gaan.',
  all:'Alle emoties',back:'Terug',center:'Hoe voel je je?',

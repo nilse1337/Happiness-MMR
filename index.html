@@ -240,7 +240,7 @@ button:disabled{opacity:.4;cursor:default}
 @media(max-width:640px){
  body{font-size:15.5px}
  nav .wrap{flex-wrap:wrap;padding:8px 16px}
- nav .links{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--edge);padding-top:2px}
+ nav .links{order:3;width:100%;justify-content:flex-start;border-top:1px solid var(--edge);padding-top:2px}
  nav .links a{padding:8px 4px}
  .brand{font-size:17px}
  .lang button{padding:6px 9px}
@@ -260,13 +260,39 @@ button:disabled{opacity:.4;cursor:default}
  .dh{padding:16px}.db{padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px))}
  .dh h3{font-size:20px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+/* ---------- topbalk, modus-keuze en sectielabels ---------- */
+nav .links{overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{position:relative;flex:none;white-space:nowrap;border-radius:10px;padding:10px 9px}
+nav .links a:hover{background:var(--glass)}
+nav .links a.on{color:var(--ink)}
+nav .links a.on::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f2d25c,#ff8a3d)}
+nav .links a.new::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:2px;box-shadow:0 0 8px var(--gold)}
+.eyebrow{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.eyebrow:empty{display:none}
+.hubband{padding-top:0}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}
+.tile{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border-radius:20px;background:var(--glass);border:1px solid var(--edge);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .18s,border-color .18s,background .18s}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,var(--c),transparent 55%);opacity:.12;pointer-events:none;transition:opacity .18s}
+.tile:hover{transform:translateY(-2px);border-color:rgba(242,210,92,.45);background:var(--glass2)}
+.tile:hover::after{opacity:.22}
+.tile .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c),var(--c2));box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.2)}
+.tile .ic svg{width:34px;height:34px;stroke:#120d18;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tile .n{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:12px;color:var(--mute);letter-spacing:.1em}
+.tile h3{font-size:19px;margin:2px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tile p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
+.tile .badge2{font-family:"Chakra Petch",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;background:var(--gold);color:#120d18}
+footer .fnav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
+footer .fnav a{color:var(--ink);text-decoration:none;font-weight:600}
+footer .fnav a:hover{color:var(--gold)}
+@media(max-width:640px){.tile{grid-template-columns:52px minmax(0,1fr);padding:14px 16px}.tile .ic{width:52px;height:52px;border-radius:14px}.tile .ic svg{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.tile{transition:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><i></i>Happiness <span>MMR</span></a>
-  <div class="links"><a href="#test" id="nTest">Test</a><a href="#wiel" id="navWheel">Emoties</a><a href="#dagboek" id="navJournal">Dagboek</a><a href="#ladder" id="nLadder">Cirkel</a><a href="#bronnen" id="nAbout">Achtergrond</a></div>
+  <div class="links"><a href="#test" id="nTest">Kalibreren</a><a href="#wiel" id="navWheel">Emotiewiel</a><a href="#dagboek" id="navJournal">Dagboek</a><a href="#ladder" id="nLadder">Cirkel</a><a href="emotiekaart.html" id="nMap" class="new">Emotiekaart</a><a href="lichaamskaart.html" id="nBody" class="new">Lichaamskaart</a></div>
   <div class="lang" role="group" aria-label="Taal / Language">
     <button data-l="nl" aria-pressed="true" title="Nederlands"><svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg><span>NL</span></button>
     <button data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk1"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="uk2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk1)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#uk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
@@ -285,12 +311,20 @@ button:disabled{opacity:.4;cursor:default}
   <div class="glass spiralbox"><svg id="spiral" viewBox="-330 -330 660 660" role="img"></svg></div>
 </div></header>
 
+<section class="band hubband" id="hub"><div class="wrap">
+  <div class="eyebrow" id="hubE">Kies je modus</div>
+  <h2 id="hubH">Zes manieren om naar je gevoel te kijken</h2>
+  <div class="hub" id="hubG"></div>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow" data-eb="how"></div>
   <h2 id="howH"></h2>
   <div class="steps" id="steps"></div>
 </div></section>
 
 <section class="band" id="test"><div class="glass box">
+  <div class="eyebrow" data-eb="test"></div>
   <h2 id="testH"></h2>
   <p class="sub" id="testP"></p>
   <div class="meta"><span id="qn"></span><span id="qp">0%</span></div>
@@ -310,6 +344,7 @@ button:disabled{opacity:.4;cursor:default}
 </div></section>
 
 <section class="band" id="wiel"><div class="wrap">
+  <div class="eyebrow" data-eb="wheel"></div>
   <h2 id="wheelH">Emotiewiel</h2>
   <p class="sub" id="wheelP"></p>
   <div class="wgrid">
@@ -323,6 +358,7 @@ button:disabled{opacity:.4;cursor:default}
 </div></section>
 
 <section class="band" id="dagboek" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow" data-eb="journal"></div>
   <h2 id="journalH">Zelfwaarde-dagboek</h2>
   <p class="sub" id="journalP"></p>
   <div class="jsteps" id="jsteps"></div>
@@ -330,6 +366,7 @@ button:disabled{opacity:.4;cursor:default}
 </div></section>
 
 <section class="band" id="ladder"><div class="wrap">
+  <div class="eyebrow" data-eb="circle"></div>
   <h2 id="ladderH"></h2>
   <p class="sub" id="ladderP"></p>
   <div class="tiers" id="tiers"></div>
@@ -337,11 +374,12 @@ button:disabled{opacity:.4;cursor:default}
 </div></section>
 
 <section class="band" id="bronnen"><div class="wrap">
+  <div class="eyebrow" data-eb="about"></div>
   <h2 id="aboutH"></h2>
   <div class="cols" id="src"></div>
   <div class="notes"><div class="glass"><h3 id="noteH"></h3><p id="noteP"></p></div><div class="crisis" id="crisisBox" style="margin:0;padding:20px 22px;border-radius:var(--rad)"></div></div>
 </div></section>
-<footer id="foot"></footer>
+<footer><nav class="fnav"><a href="#bronnen" id="nAbout">Achtergrond</a><a href="emotiekaart.html" id="fMap">Emotiekaart</a><a href="lichaamskaart.html" id="fBody">Lichaamskaart</a></nav><div id="foot"></div></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh" id="dhead"><h3 id="dt"></h3><button id="dx">×</button></div>
@@ -571,5 +609,6 @@ window.HMMR={openEmo:n=>openDlg('emo',null,n)};
 }
 </script>
 <script src="wheel.js"></script>
+<script src="hub.js"></script>
 </body>
 </html>

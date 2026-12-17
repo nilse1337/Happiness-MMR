@@ -2,7 +2,7 @@ window.L=window.L||{};
 L.nl={
 code:'nl',
 ui:{
-navTest:'Test',navLadder:'Ladder',navAbout:'Achtergrond',
+navTest:'Kalibreren',navLadder:'Ladder',navAbout:'Achtergrond',
 h1:'Kalibreer je Happiness MMR',
 lead:'Speel 13 placement matches en ontdek op welke rank je emotioneel nu staat. Bij elke rank zie je hoe je omhoog klimt en waar je op moet letten zodat je niet deranked.',
 basis:'Gebaseerd op de emotionele schaal en de ideeën van Dr. K (HealthyGamerGG) en Joe Hudson (Art of Accomplishment).',

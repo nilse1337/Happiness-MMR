@@ -1,0 +1,396 @@
+/* Emotiekaart: zwevend netwerk van emoties, verbindingen selecteren op de lijntjes zelf. */
+(function(){
+const K=window.KAART;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+ nl:{title:'Emotiekaart · Happiness MMR',modes:[['all','Algemeen','alles'],['h','Hart','Joe Hudson'],['e','Derde oog','Dr. K']],
+  q:[['pair','Relatie'],['hood','Netwerk']],
+  pair:['Ik wil de relatie tussen','en','weten.'],hood:['Welke connecties heeft','?'],ph:'typ een emotie',
+  clear:'Wissen',lens:'Lens',
+  stAll:'<b>{n}</b> emoties en <b>{m}</b> verbindingen. Beweeg over een lijntje en klik om het te openen, of klik op een bolletje voor het netwerk eromheen.',
+  stMode:'Lens <b>{l}</b>: {m} verbindingen uit deze bron.',
+  stPair:'Route van <b>{a}</b> naar <b>{b}</b>: {s}.',stDirect:'een directe verbinding',stSteps:'{k} stappen',
+  stNone:'Geen route tussen <b>{a}</b> en <b>{b}</b> in deze lens. Probeer “Algemeen”.',
+  stHood:'<b>{a}</b> heeft {k} verbindingen. Klik op een lijntje om te lezen waarom.',stHood1:'<b>{a}</b> heeft één verbinding. Klik op het lijntje om te lezen waarom.',
+  stHoodNone:'<b>{a}</b> heeft geen verbindingen in deze lens.',
+  hint:'Beweeg over een lijntje: het golft en kleurt rood. Klik om de uitleg te openen. Klik op een bolletje om alleen het netwerk eromheen te zien.',
+  fam:{shame:'Schaamte en oordeel',anger:'Woede',fear:'Angst',sad:'Verdriet',light:'Liefde en vreugde',state:'Toestanden'},
+  tryH:'Probeer dit',ckH:'Chakra-lens',endsH:'De twee emoties',lensH:'Door de lens van',lensNone:'Lees deze verbinding door een chakra',lensMain:'Deze verbinding leeft vooral hier.',lensOther:'Deze verbinding zit niet vooral hier, maar je kunt haar ook zo lezen.',
+  lensNote:'De chakra-lens is een leeshulp van deze site, geen uitspraak van Joe Hudson of Dr. K.',
+  srcH:'Bronnen',tr:'transcript',body:'Bekijk in de lichaamskaart: {p}',route:'Route',close:'Sluiten',
+  lensJ:'Hart · Joe Hudson',lensK:'Derde oog · Dr. K',
+  disc:'Samengevat in eigen woorden uit openbare bronnen. Geen letterlijke transcripten, geen diagnose of behandeling, en niet verbonden aan Joe Hudson of Dr. K.',
+  sideH:'Lichaamskaart',sideFull:'Volledig openen ↗',
+  ckWho:{heart:'Joe',eye:'Dr. K'}},
+ en:{title:'Emotion map · Happiness MMR',modes:[['all','General','everything'],['h','Heart','Joe Hudson'],['e','Third eye','Dr. K']],
+  q:[['pair','Relation'],['hood','Network']],
+  pair:['I want to know the relation between','and','.'],hood:['Which connections does','have?'],ph:'type an emotion',
+  clear:'Clear',lens:'Lens',
+  stAll:'<b>{n}</b> emotions and <b>{m}</b> connections. Hover a line and click to open it, or click a dot for the network around it.',
+  stMode:'Lens <b>{l}</b>: {m} connections from this source.',
+  stPair:'Route from <b>{a}</b> to <b>{b}</b>: {s}.',stDirect:'a direct connection',stSteps:'{k} steps',
+  stNone:'No route between <b>{a}</b> and <b>{b}</b> in this lens. Try “General”.',
+  stHood:'<b>{a}</b> has {k} connections. Click a line to read why.',stHood1:'<b>{a}</b> has one connection. Click the line to read why.',
+  stHoodNone:'<b>{a}</b> has no connections in this lens.',
+  hint:'Hover a line: it waves and turns red. Click to open the explanation. Click a dot to see only the network around it.',
+  fam:{shame:'Shame and judgment',anger:'Anger',fear:'Fear',sad:'Sadness',light:'Love and joy',state:'States'},
+  tryH:'Try this',ckH:'Chakra lens',endsH:'The two emotions',lensH:'Through the lens of',lensNone:'Read this connection through a chakra',lensMain:'This connection mainly lives here.',lensOther:'This connection doesn\'t mainly live here, but you can read it this way too.',
+  lensNote:'The chakra lens is a reading aid of this site, not a statement by Joe Hudson or Dr. K.',
+  srcH:'Sources',tr:'transcript',body:'See it on the body map: {p}',route:'Route',close:'Close',
+  lensJ:'Heart · Joe Hudson',lensK:'Third eye · Dr. K',
+  disc:'Summarised in our own words from public sources. No verbatim transcripts, no diagnosis or treatment, and not affiliated with Joe Hudson or Dr. K.',
+  sideH:'Body map',sideFull:'Open full page ↗',
+  ckWho:{heart:'Joe',eye:'Dr. K'}}
+};
+let lang=HMMRShell.mount('map',l=>{lang=l;texts();});
+let L=T[lang];
+
+/* ---------- data ---------- */
+const N=K.nodes.map((n,i)=>({i,id:n[0],nl:n[1],en:n[2],fam:n[3],dnl:n[4],den:n[5],c:K.F[n[3]],deg:0,x:0,y:0,cx:0,cy:0,tx:0,ty:0,ph:Math.random()*6.28,ph2:Math.random()*6.28,sp:.5+Math.random()*.5}));
+const byId={};N.forEach(n=>byId[n.id]=n);
+const EDG=K.edges.map((e,i)=>({i,a:byId[e.a],b:byId[e.b],d:e}));
+EDG.forEach(e=>{e.a.deg++;e.b.deg++;});
+const name=n=>n[lang];
+const desc=n=>lang==='nl'?n.dnl:n.den;
+const CK={};K.chakras.forEach(c=>CK[c.k]=c);
+const bodyName=id=>{const b=K.body.find(x=>x.id===id);return b?b[lang][0]:id;};
+
+/* ---------- layout (vaste seed, zodat de kaart altijd hetzelfde oogt) ---------- */
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+(function layout(){
+ const fams=Object.keys(K.F);
+ N.forEach(n=>{const a=fams.indexOf(n.fam)/fams.length*Math.PI*2+rnd()*.9; const r=.4+rnd()*.5; n.x=Math.cos(a)*r; n.y=Math.sin(a)*r;});
+ for(let it=0;it<900;it++){
+  const t=1-it/900, F=N.map(()=>[0,0]);
+  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){
+   let dx=N[i].x-N[j].x, dy=N[i].y-N[j].y, d2=dx*dx+dy*dy+1e-4, f=.0048/d2;
+   F[i][0]+=dx*f;F[i][1]+=dy*f;F[j][0]-=dx*f;F[j][1]-=dy*f;
+  }
+  EDG.forEach(e=>{const dx=e.b.x-e.a.x, dy=e.b.y-e.a.y, d=Math.hypot(dx,dy)+1e-4, f=(d-.36)*.06;
+   F[e.a.i][0]+=dx/d*f;F[e.a.i][1]+=dy/d*f;F[e.b.i][0]-=dx/d*f;F[e.b.i][1]-=dy/d*f;});
+  N.forEach((n,i)=>{F[i][0]-=n.x*.012;F[i][1]-=n.y*.012;
+   const m=Math.hypot(F[i][0],F[i][1]), lim=.03*t+.002; if(m>lim){F[i][0]*=lim/m;F[i][1]*=lim/m;}
+   n.x+=F[i][0];n.y+=F[i][1];});
+ }
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;N.forEach(n=>{x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y);});
+ N.forEach(n=>{n.x=(n.x-x0)/(x1-x0)*2-1;n.y=(n.y-y0)/(y1-y0)*2-1;});
+ /* botsingen: bolletjes en labels mogen niet over elkaar vallen */
+ for(let it=0;it<300;it++){ let moved=false;
+  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){
+   const dx=(N[i].x-N[j].x)/.2, dy=(N[i].y-N[j].y)/.15, d=Math.hypot(dx,dy);
+   if(d<1){ moved=true; const f=(1-d)*.5/(d||.01); N[i].x+=dx*f*.2*.5;N[i].y+=dy*f*.15*.5;N[j].x-=dx*f*.2*.5;N[j].y-=dy*f*.15*.5; }
+  }
+  N.forEach(n=>{n.x=Math.max(-1,Math.min(1,n.x));n.y=Math.max(-1,Math.min(1,n.y));});
+  if(!moved) break; }
+ N.forEach(n=>{n.bx=n.x;n.by=n.y;n.tx=n.x;n.ty=n.y;n.cx=n.x;n.cy=n.y;});
+})();
+
+/* ---------- toestand ---------- */
+let mode='all', qtype='pair', ck=null, focus=null, sel=null, hover=null, hoverNode=null;
+const qa={id:null}, qb={id:null}, qx={id:null};
+const params=new URLSearchParams(location.search);
+
+/* ---------- canvas ---------- */
+const cv=$('cv'), ctx=cv.getContext('2d'), stage=$('stage'), hud=$('hud');
+let W=0,H=0,DPR=1, top0=150;
+function resize(){
+ DPR=Math.min(2,window.devicePixelRatio||1); W=stage.clientWidth; H=stage.clientHeight;
+ cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+ top0=$('hud').offsetHeight+28;
+}
+window.addEventListener('resize',()=>{resize();placePop();});
+const mob=()=>W<760;
+let inset=0, insetT=0;
+function toScreen(x,y){
+ const padX=mob()?34:70, bot=mob()?30:120, w=W-inset;
+ return [padX+(x+1)/2*(w-padX*2), top0+(y+1)/2*(H-top0-bot)];
+}
+const RAD=n=>(mob()?4:5)+Math.sqrt(n.deg)*(mob()?1.5:2.1);
+
+/* ---------- zichtbaarheid ---------- */
+const lensOk=e=>mode==='all'||e.d.l.includes(mode);
+function edgeOn(e){ if(!lensOk(e)) return false; if(focus) return focus.edges.has(e); return true; }
+function nodeAlpha(n){
+ if(focus) return focus.nodes.has(n)?1:.07;
+ return EDG.some(e=>(e.a===n||e.b===n)&&lensOk(e))?1:.16;
+}
+
+/* ---------- zoeken: route en netwerk ---------- */
+function bfs(a,b){
+ const prev=new Map([[a,null]]), q=[a];
+ while(q.length){const n=q.shift(); if(n===b) break;
+  EDG.forEach(e=>{ if(!lensOk(e)) return; const m=e.a===n?e.b:e.b===n?e.a:null; if(m&&!prev.has(m)){prev.set(m,{n,e});q.push(m);} });}
+ if(!prev.has(b)) return null;
+ const path=[]; let c=b; while(prev.get(c)){const p=prev.get(c); path.unshift(p.e); c=p.n;} return path;
+}
+function resetTargets(){N.forEach(n=>{n.tx=n.bx;n.ty=n.by;});}
+function runQuery(){
+ sel=null; hidePop();
+ if(qtype==='pair'){
+  resetTargets();
+  if(!qa.id||!qb.id||qa.id===qb.id){focus=null; status(); return;}
+  const a=byId[qa.id], b=byId[qb.id], path=bfs(a,b);
+  if(!path){focus={type:'pair',a,b,path:[],nodes:new Set([a,b]),edges:new Set()}; status(); return;}
+  const nodes=new Set([a]); path.forEach(e=>{nodes.add(e.a);nodes.add(e.b);});
+  focus={type:'pair',a,b,path,nodes,edges:new Set(path)};
+  /* route netjes op een lijn leggen */
+  const order=[a]; path.forEach(e=>order.push(order[order.length-1]===e.a?e.b:e.a));
+  order.forEach((n,k)=>{const t=order.length>1?k/(order.length-1):.5; n.tx=-.62+t*1.24; n.ty=-.62-Math.sin(t*Math.PI)*.18;});
+  status(); select(path[0]);
+ } else {
+  resetTargets();
+  if(!qx.id){focus=null; status(); return;}
+  const x=byId[qx.id], es=EDG.filter(e=>lensOk(e)&&(e.a===x||e.b===x));
+  const nodes=new Set([x]); es.forEach(e=>{nodes.add(e.a);nodes.add(e.b);});
+  focus={type:'hood',x,nodes,edges:new Set(es)};
+  x.tx=0;x.ty=0;
+  const nb=[...nodes].filter(n=>n!==x).sort((p,q)=>K.nodes.findIndex(z=>z[0]===p.id)-K.nodes.findIndex(z=>z[0]===q.id));
+  nb.forEach((n,k)=>{const a=-Math.PI/2+k/nb.length*Math.PI*2; n.tx=Math.cos(a)*.62; n.ty=Math.sin(a)*.78;});
+  status();
+ }
+}
+function status(){
+ const s=$('status'), f=(t,o)=>t.replace(/\{(\w)\}/g,(m,k)=>o[k]);
+ if(focus&&focus.type==='pair'){
+  s.innerHTML=focus.path.length?f(L.stPair,{a:esc(name(focus.a)),b:esc(name(focus.b)),s:focus.path.length===1?L.stDirect:f(L.stSteps,{k:focus.path.length})}):f(L.stNone,{a:esc(name(focus.a)),b:esc(name(focus.b))});
+ } else if(focus&&focus.type==='hood'){
+  s.innerHTML=focus.edges.size?f(focus.edges.size===1?L.stHood1:L.stHood,{a:esc(name(focus.x)),k:focus.edges.size}):f(L.stHoodNone,{a:esc(name(focus.x))});
+ } else if(mode!=='all'){
+  s.innerHTML=f(L.stMode,{l:mode==='h'?L.lensJ:L.lensK,m:EDG.filter(lensOk).length});
+ } else s.innerHTML=f(L.stAll,{n:N.length,m:EDG.length});
+}
+
+/* ---------- autocomplete ---------- */
+function makeAC(state,onPick){
+ const box=document.createElement('div'); box.className='ac';
+ const inp=document.createElement('input'); inp.type='text'; inp.autocomplete='off'; inp.spellcheck=false; inp.setAttribute('role','combobox'); inp.setAttribute('aria-expanded','false');
+ const ul=document.createElement('ul'); ul.hidden=true; ul.setAttribute('role','listbox');
+ box.append(inp,ul);
+ let items=[],act=0;
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ function sync(){const n=state.id&&byId[state.id]; inp.value=n?name(n):''; inp.classList.toggle('ok',!!n); inp.placeholder=L.ph;}
+ function open(){
+  const v=norm(inp.value.trim());
+  items=N.filter(n=>!v||norm(n.nl).includes(v)||norm(n.en).includes(v)).sort((p,q)=>{const a=norm(name(p)).startsWith(v)?0:1,b=norm(name(q)).startsWith(v)?0:1;return a-b||name(p).localeCompare(name(q));});
+  act=0;
+  ul.innerHTML=items.map((n,k)=>`<li role="option" data-k="${k}" aria-selected="${k===0}"><i style="background:${n.c}"></i>${esc(name(n))}<small>${n.deg}</small></li>`).join('');
+  ul.hidden=!items.length; inp.setAttribute('aria-expanded',String(!ul.hidden));
+ }
+ function pick(n){state.id=n.id; ul.hidden=true; inp.setAttribute('aria-expanded','false'); sync(); onPick();}
+ inp.addEventListener('focus',()=>{inp.select();open();});
+ inp.addEventListener('input',()=>{state.id=null;inp.classList.remove('ok');open();});
+ inp.addEventListener('keydown',e=>{
+  if(ul.hidden) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+   [...ul.children].forEach((li,k)=>li.setAttribute('aria-selected',k===act)); ul.children[act].scrollIntoView({block:'nearest'});}
+  else if(e.key==='Enter'){e.preventDefault(); if(items[act]) pick(items[act]);}
+  else if(e.key==='Escape'){ul.hidden=true;}
+ });
+ ul.addEventListener('mousedown',e=>{const li=e.target.closest('li'); if(li){e.preventDefault(); pick(items[+li.dataset.k]);}});
+ inp.addEventListener('blur',()=>setTimeout(()=>{ul.hidden=true;sync();},120));
+ sync();
+ return {el:box,sync};
+}
+const acA=makeAC(qa,()=>{ if(qb.id) runQuery(); else acB.el.querySelector('input').focus(); });
+const acB=makeAC(qb,()=>{ if(qa.id) runQuery(); else acA.el.querySelector('input').focus(); });
+const acX=makeAC(qx,runQuery);
+
+/* ---------- panelen ---------- */
+function texts(){
+ L=T[lang]; document.title=L.title;
+ $('modes').innerHTML=L.modes.map(([k,t,s])=>`<button data-m="${k}" aria-pressed="${mode===k}">${t}<small>${s}</small></button>`).join('');
+ $('qtype').innerHTML=L.q.map(([k,t])=>`<button data-q="${k}" aria-pressed="${qtype===k}">${t}</button>`).join('');
+ const ask=$('ask'); ask.innerHTML='';
+ const w=t=>{const s=document.createElement('span');s.className='w';s.textContent=t;return s;};
+ if(qtype==='pair'){ ask.append(w(L.pair[0]),acA.el,w(L.pair[1]),acB.el); if(L.pair[2]) ask.append(w(L.pair[2])); }
+ else { ask.append(w(L.hood[0]),acX.el,w(L.hood[1])); }
+ const c=document.createElement('button'); c.className='clear'; c.textContent=L.clear; c.onclick=clearAll; ask.append(c);
+ acA.sync();acB.sync();acX.sync();
+ $('ckH').textContent=L.lens;
+ $('cks').innerHTML=K.chakras.map(c=>`<button class="ck" data-k="${c.k}" style="--c:${c.c}" aria-pressed="${ck===c.k}" title="${esc(c[lang][0]+' · '+c[lang][1])}"><i></i><span class="l">${esc(c[lang][0])}</span>${L.ckWho[c.k]?`<span class="who ${c.k==='heart'?'joe':'drk'}">${L.ckWho[c.k]}</span>`:''}</button>`).join('');
+ $('legend').innerHTML=Object.keys(K.F).map(f=>`<span><i style="background:${K.F[f]}"></i>${L.fam[f]}</span>`).join('');
+ $('sideH').textContent=L.sideH; $('sideFull').textContent=L.sideFull; $('sideX').setAttribute('aria-label',L.close);
+ status(); if(sel) fillPop(); resize();
+ const sf=$('sideF'); if(sf.dataset.part) sf.contentWindow&&sf.contentWindow.postMessage({hmmr:'lang',lang},'*');
+}
+function clearAll(){qa.id=qb.id=qx.id=null; focus=null; sel=null; hidePop(); resetTargets(); acA.sync();acB.sync();acX.sync(); status();}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; mode=b.dataset.m;
+ ck=mode==='h'?'heart':mode==='e'?'eye':null; texts(); if(focus) runQuery();});
+$('qtype').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; qtype=b.dataset.q;
+ if(qtype==='hood'&&!qx.id&&qa.id) qx.id=qa.id; texts(); runQuery();});
+$('cks').addEventListener('click',e=>{const b=e.target.closest('.ck'); if(!b) return; ck=ck===b.dataset.k?null:b.dataset.k; texts();});
+
+/* ---------- informatievak ---------- */
+const pop=$('pop');
+function select(e){sel=e; fillPop(); pop.classList.add('on'); placePop();}
+function hidePop(){pop.classList.remove('on'); sel=null;}
+function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':'Joe Hudson';
+ return `<li><span class="who ${s.who}">${who}</span><a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>${s.tr?` · <a href="${s.tr}" target="_blank" rel="noopener">${L.tr}</a>`:''}</li>`;}
+function fillPop(){
+ const e=sel, d=e.d, tx=d[lang]||d.nl, [ti,body,tr]=tx;
+ let route='';
+ if(focus&&focus.type==='pair'&&focus.path.length>1){
+  route=`<h4>${L.route}</h4><div class="route">${focus.path.map((p,k)=>`<button data-r="${k}"${p===e?' aria-current="true"':''}>${k+1}. ${esc(name(p.a))} – ${esc(name(p.b))}</button>`).join('')}</div>`;
+ }
+ let lens;
+ if(ck){const c=CK[ck], C=c[lang]; lens=`<div class="lensbox" style="border-color:${c.c}55"><div class="lt"><i style="background:${c.c}"></i>${L.lensH} ${esc(C[0])} <small style="color:var(--mute);font-weight:600">${C[1]}</small></div><p>${esc(C[2])} ${d.c.includes(ck)?L.lensMain:L.lensOther}</p><q>${esc(C[3])}</q></div>`;}
+ else lens=`<p style="font-size:13px;color:var(--mute);margin:0">${L.lensNone}:</p><div class="cklist">${d.c.map(k=>`<button class="chip" data-ck="${k}"><i style="background:${CK[k].c}"></i>${esc(CK[k][lang][0])}</button>`).join('')}</div>`;
+ pop.innerHTML=`<button class="x" aria-label="${L.close}">×</button>
+ <div class="pair"><span><i style="background:${e.a.c}"></i>${esc(name(e.a))}</span><span class="arr">⟷</span><span><i style="background:${e.b.c}"></i>${esc(name(e.b))}</span></div>
+ <div class="lensbadges">${d.l.includes('h')?`<span class="who joe">${L.lensJ}</span>`:''}${d.l.includes('e')?`<span class="who drk">${L.lensK}</span>`:''}</div>
+ <h3>${esc(ti)}</h3><p>${esc(body)}</p>
+ <h4>${L.tryH}</h4><div class="try">${esc(tr)}</div>
+ ${route}
+ <h4>${L.endsH}</h4><div class="ends">${[e.a,e.b].map(n=>`<button data-n="${n.id}"><b><i style="background:${n.c}"></i>${esc(name(n))}</b>${esc(desc(n))}</button>`).join('')}</div>
+ <h4>${L.ckH}</h4>${lens}
+ ${d.p?`<button class="btn gold bodylink" data-p="${d.p}">${esc(L.body.replace('{p}',bodyName(d.p)))} →</button>`:''}
+ <h4>${L.srcH}</h4><ul class="srcs">${d.s.map(srcLine).join('')}</ul>
+ <p class="note">${L.disc}${ck?' '+L.lensNote:''}</p>`;
+ pop.scrollTop=0;
+}
+pop.addEventListener('click',ev=>{
+ const t=ev.target;
+ if(t.closest('.x')) return hidePop();
+ const r=t.closest('[data-r]'); if(r) return select(focus.path[+r.dataset.r]);
+ const c=t.closest('[data-ck]'); if(c){ck=c.dataset.ck; texts(); return;}
+ const n=t.closest('[data-n]'); if(n){qtype='hood'; qx.id=n.dataset.n; texts(); runQuery(); return;}
+ const p=t.closest('[data-p]'); if(p) openBody(p.dataset.p);
+});
+function edgeMid(e){const a=toScreen(e.a.cx,e.a.cy), b=toScreen(e.b.cx,e.b.cy); return [(a[0]+b[0])/2,(a[1]+b[1])/2];}
+let popXY=[0,0];
+function placePop(){
+ if(!sel||mob()){pop.style.maxHeight='';return;}
+ const [mx,my]=edgeMid(sel), w=pop.offsetWidth, full=Math.min(H*.62,560), Wv=W-inset;
+ let x=mx-w/2, y, mh=full;
+ const below=H-(my+22)-12, above=my-22-top0+30;
+ if(below>=Math.min(full,300)){ y=my+22; mh=Math.min(full,below); }
+ else if(above>=Math.min(full,300)){ mh=Math.min(full,above); y=my-22-Math.min(pop.scrollHeight,mh); }
+ else { mh=Math.min(full,H-top0-10); y=Math.max(top0-20,Math.min(H-mh-10,my-mh/2)); x=mx+30+w<Wv-10?mx+30:mx-30-w; }
+ x=Math.max(10,Math.min(Wv-w-10,x));
+ if(Math.abs(x-popXY[0])>.5||Math.abs(y-popXY[1])>.5||popXY[2]!==mh){popXY=[x,y,mh]; pop.style.left=x+'px'; pop.style.top=y+'px'; pop.style.maxHeight=mh+'px';}
+}
+
+/* ---------- lichaamskaart in zijpaneel ---------- */
+const side=$('side'), sf=$('sideF');
+function openBody(p){
+ const url=`lichaamskaart.html?embed=1&part=${encodeURIComponent(p)}&lang=${lang}`;
+ $('sideFull').href=`lichaamskaart.html?part=${encodeURIComponent(p)}`;
+ if(sf.dataset.part&&sf.contentWindow){ sf.contentWindow.postMessage({hmmr:'part',part:p,lang},'*'); }
+ else sf.src=url;
+ sf.dataset.part=p;
+ side.classList.add('on'); side.setAttribute('aria-hidden','false');
+ insetT=mob()?0:side.offsetWidth;
+}
+$('sideX').onclick=()=>{side.classList.remove('on'); side.setAttribute('aria-hidden','true'); insetT=0;};
+window.addEventListener('message',ev=>{const d=ev.data||{}; if(d.hmmr!=='open-map') return;
+ if(d.a&&d.b&&byId[d.a]&&byId[d.b]){qtype='pair';qa.id=d.a;qb.id=d.b;texts();runQuery();}
+ else if(d.e&&byId[d.e]){qtype='hood';qx.id=d.e;texts();runQuery();}});
+
+/* ---------- interactie ---------- */
+function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy; let t=l?((px-ax)*dx+(py-ay)*dy)/l:0; t=Math.max(0,Math.min(1,t)); return Math.hypot(px-ax-t*dx,py-ay-t*dy);}
+let mouse=null;
+function pick(x,y){
+ let best=null,bd=1e9;
+ N.forEach(n=>{ if(nodeAlpha(n)<.5) return; const [sx,sy]=n.sxy; const d=Math.hypot(x-sx,y-sy); if(d<RAD(n)+6&&d<bd){bd=d;best={n};} });
+ if(best) return best;
+ const tol=mob()?14:9; bd=tol;
+ EDG.forEach(e=>{ if(!edgeOn(e)) return; const d=segDist(x,y,e.a.sxy[0],e.a.sxy[1],e.b.sxy[0],e.b.sxy[1]); if(d<bd){bd=d;best={e};} });
+ return best;
+}
+cv.addEventListener('pointermove',ev=>{
+ const r=cv.getBoundingClientRect(); mouse=[ev.clientX-r.left,ev.clientY-r.top];
+ const p=pick(mouse[0],mouse[1]); hover=p&&p.e||null; hoverNode=p&&p.n||null;
+ cv.style.cursor=p?'pointer':'default';
+});
+cv.addEventListener('pointerleave',()=>{hover=null;hoverNode=null;mouse=null;});
+cv.addEventListener('click',ev=>{
+ const r=cv.getBoundingClientRect(), p=pick(ev.clientX-r.left,ev.clientY-r.top);
+ if(p&&p.e) select(p.e);
+ else if(p&&p.n){qtype='hood'; qx.id=p.n.id; texts(); runQuery();}
+ else if(sel) hidePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){ if(side.classList.contains('on')) $('sideX').click(); else hidePop(); }});
+
+/* ---------- tekenen ---------- */
+const sparks=[];
+function spark(e,n){
+ const [ax,ay]=e.a.sxy,[bx,by]=e.b.sxy;
+ for(let k=0;k<n;k++){const t=Math.random(), ox=(Math.random()-.5)*18, oy=(Math.random()-.5)*18;
+  sparks.push({x:ax+(bx-ax)*t+ox,y:ay+(by-ay)*t+oy,vx:(Math.random()-.5)*.5,vy:-.2-Math.random()*.6,life:0,max:40+Math.random()*40,s:1.5+Math.random()*2.8,c:Math.random()<.5?'#ffd27a':Math.random()<.5?'#ffffff':'#ff6b7a'});}
+}
+function star(x,y,s){ctx.beginPath();ctx.moveTo(x,y-s*2);ctx.quadraticCurveTo(x,y,x+s*2,y);ctx.quadraticCurveTo(x,y,x,y+s*2);ctx.quadraticCurveTo(x,y,x-s*2,y);ctx.quadraticCurveTo(x,y,x,y-s*2);ctx.fill();}
+function wave(e,tm,amp,col,w){
+ const [ax,ay]=e.a.sxy,[bx,by]=e.b.sxy, dx=bx-ax, dy=by-ay, len=Math.hypot(dx,dy)||1, nx=-dy/len, ny=dx/len, steps=Math.max(20,len/4|0);
+ ctx.beginPath();
+ for(let k=0;k<=steps;k++){const t=k/steps, o=Math.sin(t*len/13-tm*7)*amp*Math.sin(Math.PI*t); const x=ax+dx*t+nx*o, y=ay+dy*t+ny*o; k?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+ ctx.strokeStyle=col; ctx.lineWidth=w; ctx.stroke();
+}
+let last=performance.now();
+function frame(now){
+ const dt=Math.min(50,now-last); last=now; const tm=now/1000;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ctx.clearRect(0,0,W,H);
+ /* zachte sterrenhemel */
+ const g=ctx.createRadialGradient(W*.5,H*.55,0,W*.5,H*.55,Math.max(W,H)*.7); g.addColorStop(0,'#0b0916'); g.addColorStop(1,'#000'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+ /* posities */
+ const k=1-Math.pow(.004,dt/1000);
+ inset+=(insetT-inset)*Math.min(1,k*3);
+ if(!mob()){ const hl=Math.round((W-inset)/2)+'px'; if(hud.style.left!==hl){ hud.style.left=hl; hud.style.width=`min(900px, ${Math.round(W-inset-24)}px)`; } }
+ N.forEach(n=>{n.cx+=(n.tx-n.cx)*k*2.2; n.cy+=(n.ty-n.cy)*k*2.2;
+  const [sx,sy]=toScreen(n.cx,n.cy), b=reduce?0:1;
+  n.sxy=[sx+Math.sin(tm*n.sp+n.ph)*4*b, sy+Math.cos(tm*n.sp*.8+n.ph2)*4*b];});
+ /* lijnen */
+ ctx.lineCap='round';
+ EDG.forEach(e=>{
+  if(e===hover||e===sel) return;
+  const on=edgeOn(e); let al=on?(focus?.75:.26):(lensOk(e)?.035:.02);
+  const inLens=ck&&e.d.c.includes(ck);
+  if(ck&&!focus&&on) al=inLens?.55:.1;
+  if(hoverNode&&on&&(e.a===hoverNode||e.b===hoverNode)) al=.8;
+  const [ax,ay]=e.a.sxy,[bx,by]=e.b.sxy;
+  const gr=ctx.createLinearGradient(ax,ay,bx,by);
+  const ca=inLens?CK[ck].c:e.a.c, cb=inLens?CK[ck].c:e.b.c;
+  gr.addColorStop(0,ca); gr.addColorStop(1,cb);
+  ctx.globalAlpha=al; ctx.strokeStyle=gr; ctx.lineWidth=focus&&on?2.2:inLens?1.8:1.2;
+  ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+ });
+ ctx.globalAlpha=1;
+ /* geselecteerde en gehoverde lijn: rood, golvend, met sparkles */
+ if(sel&&sel!==hover){ctx.save();ctx.shadowColor='#ff3b4f';ctx.shadowBlur=14;wave(sel,tm,reduce?0:3.5,'rgba(255,59,79,.95)',2.2);ctx.restore(); if(!reduce&&Math.random()<.35) spark(sel,1);}
+ if(hover){ctx.save();ctx.shadowColor='#ff3b4f';ctx.shadowBlur=18;wave(hover,tm,reduce?0:6,'rgba(255,59,79,1)',2.8);ctx.restore(); if(!reduce) spark(hover,2);}
+ /* sparkles */
+ for(let i=sparks.length-1;i>=0;i--){const s=sparks[i]; s.life+=dt/16; s.x+=s.vx; s.y+=s.vy; if(s.life>s.max){sparks.splice(i,1);continue;}
+  const a=Math.sin(Math.PI*s.life/s.max); ctx.globalAlpha=a; ctx.fillStyle=s.c; star(s.x,s.y,s.s*(.6+.4*Math.sin(s.life*.3)));}
+ ctx.globalAlpha=1;
+ /* bolletjes */
+ const hot=new Set(); [sel,hover].forEach(e=>{if(e){hot.add(e.a);hot.add(e.b);}});
+ N.forEach(n=>{
+  const a=nodeAlpha(n), [x,y]=n.sxy, r=RAD(n)*(hot.has(n)||n===hoverNode?1.25:1);
+  ctx.globalAlpha=a;
+  const gl=ctx.createRadialGradient(x,y,0,x,y,r*3.2); gl.addColorStop(0,n.c+'66'); gl.addColorStop(1,n.c+'00');
+  ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(x,y,r*3.2,0,7); ctx.fill();
+  ctx.fillStyle=n.c; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(x-r*.3,y-r*.3,r*.35,0,7); ctx.fill();
+  if(hot.has(n)){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+3,0,7);ctx.stroke();}
+  const big=hot.has(n)||n===hoverNode||(focus&&focus.nodes.has(n));
+  if(a>.5||big){
+   ctx.font=`${big?700:600} ${big?(mob()?13:14):(mob()?10.5:12)}px Manrope, Inter, sans-serif`;
+   ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='rgba(0,0,0,.85)';
+   ctx.globalAlpha=a*(big?1:.78); ctx.strokeText(name(n),x,y+r+14); ctx.fillStyle=big?'#fff':'#d8d2e8'; ctx.fillText(name(n),x,y+r+14);
+  }
+ });
+ ctx.globalAlpha=1;
+ placePop();
+ requestAnimationFrame(frame);
+}
+
+/* ---------- start ---------- */
+const pm=params.get('mode'); if(pm==='h'||pm==='e'){mode=pm; ck=pm==='h'?'heart':'eye';}
+if(params.get('e')&&byId[params.get('e')]){qtype='hood';qx.id=params.get('e');}
+if(params.get('a')&&params.get('b')&&byId[params.get('a')]&&byId[params.get('b')]){qtype='pair';qa.id=params.get('a');qb.id=params.get('b');}
+texts(); resize();
+if(qx.id||(qa.id&&qb.id)) runQuery();
+requestAnimationFrame(frame);
+window.HMMRMap={mid:i=>edgeMid(EDG[i]),select:i=>select(EDG[i]),state:()=>({mode,qtype,ck,sel:sel&&sel.i,focus:focus&&focus.type})};
+})();

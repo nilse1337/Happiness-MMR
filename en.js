@@ -2,7 +2,7 @@ window.L=window.L||{};
 L.en={
 code:'en',
 ui:{
-navTest:'Test',navLadder:'Ladder',navAbout:'Background',
+navTest:'Calibrate',navLadder:'Ladder',navAbout:'Background',
 h1:'Calibrate your Happiness MMR',
 lead:'Play 13 placement matches and find out which emotional rank you are on right now. Every rank shows how to climb and what to watch for so you don\'t derank.',
 basis:'Based on the emotional scale and the ideas of Dr. K (HealthyGamerGG) and Joe Hudson (Art of Accomplishment).',
