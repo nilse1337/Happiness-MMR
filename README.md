@@ -2,7 +2,9 @@
 
 Statische site (GitHub Pages) om je gevoel te verkennen. Nederlands eerst, Engels als tweede taal.
 
-- `index.html`: kalibreren, emotiewiel, dagboek en de cirkel (met `nl.js`, `en.js`, `wheel*.js`, `hub.js`).
+- `index.html`: kalibreren en de cirkel met inklapbare ranks.
+- `dagboek.html`: het losse emotiewiel met logboek en het zelfwaarde-dagboek.
+- Beide pagina's delen `site.css` (stijl) en `app.js` (test, cirkel, rank-pop-ups, taalkeuze), plus `nl.js`, `en.js`, `wheel*.js` en `hub.js`. De laatste testvraag op de startpagina gebruikt het wiel uit `wheel.js`.
 - `emotiekaart.html` + `kaart.js`: netwerk van emoties en hun verbanden.
 - `lichaamskaart.html` + `lichaam.js`: 3D-lichaam met klikbare lichaamsdelen (three.js staat in `vendor/`).
 - `kaart-data.js`: alle emoties, verbindingen, lichaamsdelen en bronnen voor beide kaarten. Teksten zijn in eigen woorden samengevat; elke verbinding linkt naar haar bron.
