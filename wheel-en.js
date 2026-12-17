@@ -6,6 +6,10 @@ ui:{
  wheelH:'Emotion wheel',
  wheelP:'Start at a core emotion and drill down until you find the word that fits exactly. Your body responds to the specific feeling, not the category, so the more precisely you name it, the better you know what you need. Click the centre or <b>Back</b> to go back a level.',
  all:'All emotions',back:'Back',center:'How do you feel?',
+ tpRoot:'Start with the core emotion that comes closest, then click through to the word that best fits the past two weeks.',
+ tpPick:'Does this word fit? Choose it below, or click on for a more precise word.',
+ tpDeeper:'Choose a more precise word.',
+ tpOk:'This is my emotion: {e}',
  rootH:'Where do you start?',
  rootP:'Pick the core emotion that comes closest. Unsure? Pick what you notice first; you can always go back.',
  rootTip:'Tip: fear, anger and sadness often point to a need that isn\'t met. Joy, love and surprise show what works for you; they are just as worth logging.',
@@ -69,12 +73,12 @@ C:{
 },
 shameNeeds:['worthiness','acceptance','freedom to be seen','compassion'],
 M:{
- fear:['You sense a threat and want to get yourself to safety.','Overwhelming fear; your system jumps into fight, flight or freeze.','Self-doubt: am I good enough?','Unease about what could go wrong; your mind keeps running scenarios.','Something feels so bad you don\'t want to see or live through it.'],
- anger:['Intense anger that takes over; often a sign of deep hurt or injustice.','You\'ve had enough; your patience is gone.','Small things set you off; often a sign of tiredness or a crossed boundary.','You want what someone else has, or you feel short-changed.','Something or someone goes against what you find right or healthy.'],
- sadness:['Pain that runs deep and doesn\'t just go away.','Gloom; everything feels heavier and greyer.','Something went differently than you hoped or expected.','Shame or guilt: the sense that something is wrong with you or with what you did.','You feel unseen or forgotten.','You see no way out and feel powerless.'],
- surprise:['Something is so unexpected you can\'t react for a moment.','You don\'t quite understand what is happening; things don\'t match what you thought.','Something is bigger or more beautiful than you expected.','It is too much to take in for a moment.','Something touches you deeply.'],
- joy:['Calm and satisfied with how things are.','Light and glad; things are going well.','A bright, light mood.','You are glad about what you did or who you are.','You look ahead with confidence.','You have the drive and energy to go for something.','An exuberant, high feeling of happiness.','You are completely absorbed in something.'],
- love:['You feel calm and safe, inside and out.','Gentle care for someone else or for yourself.','You feel strong attraction or desire.','You miss something or someone and want to be closer.','You feel warmth and affection for someone.']
+ fear:['You sense a threat and want to get yourself to safety.','Overwhelming fear; your system jumps into fight, flight or freeze.','Self-doubt: am I good enough?','Unease about what could go wrong; your mind keeps running scenarios.','Something feels so bad you don\'t want to see or live through it.','Something doesn\'t feel quite right; you\'re not at ease, without knowing exactly why.'],
+ anger:['Intense anger that takes over; often a sign of deep hurt or injustice.','You\'ve had enough; your patience is gone.','Small things set you off; often a sign of tiredness or a crossed boundary.','You want what someone else has, or you feel short-changed.','Something or someone goes against what you find right or healthy.','You place the cause of your pain with someone else; it brings brief relief, but also makes you depend on their behaviour.','You want someone else to feel what you felt; there is often deep hurt underneath.'],
+ sadness:['Pain that runs deep and doesn\'t just go away.','Gloom; everything feels heavier and greyer.','Something went differently than you hoped or expected.','Shame or guilt: the sense that something is wrong with you or with what you did.','You feel unseen or forgotten.','You see no way out and feel powerless.','Your body and mind are empty; there is little energy left for what is asked of you.','Nothing really draws you in; you feel little and the days blur together.'],
+ surprise:['Something is so unexpected you can\'t react for a moment.','You don\'t quite understand what is happening; things don\'t match what you thought.','Something is bigger or more beautiful than you expected.','It is too much to take in for a moment.','Something touches you deeply.','You want to know how something works; you are open and want to discover.'],
+ joy:['Calm and satisfied with how things are.','Light and glad; things are going well.','A bright, light mood.','You are glad about what you did or who you are.','You look ahead with confidence.','You have the drive and energy to go for something.','An exuberant, high feeling of happiness.','You are completely absorbed in something.','You feel you have choices and you know what to do.'],
+ love:['You feel calm and safe, inside and out.','Gentle care for someone else or for yourself.','You feel strong attraction or desire.','You miss something or someone and want to be closer.','You feel warmth and affection for someone.','You see what you receive and what is good, and it fills you.']
 },
 A:[
  {n:'The Caretaker',c:'overgiving',safe:'useful',
