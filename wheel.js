@@ -23,6 +23,10 @@ const name=(p)=>{ /* naam van het diepste niveau van pad p */
   const l=m[3][p[2]]; return lang==='en'?l[0]:l[1];
 };
 const trail=p=>p.map((_,i)=>name(p.slice(0,i+1))).join(' › ');
+const rankOf=p=>{ /* rank op de cirkel voor pad p (0 = geen) */
+  if(!p.length) return 0; const k=core(p[0]); if(p.length===1) return k.r||0;
+  const m=k.m[p[1]]; return p.length===2?m[2]:(m[3][p[2]][2]||m[2]);
+};
 const isShame=p=>p.length>1&&W.wheel[p[0]].k==='sadness'&&p[1]===3;
 const needsOf=p=>isShame(p)?T.shameNeeds:T.C[core(p[0]).k][2];
 const fmtDate=t=>new Date(t).toLocaleDateString(lang==='nl'?'nl-NL':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -38,24 +42,27 @@ function arc(r0,r1,a0,a1){
   const [x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);
   return `M${x0} ${y0}A${r1} ${r1} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${big} 0 ${x3} ${y3}Z`;
 }
-function segs(){ /* items op huidig niveau: [{label,color,target,sel}] */
+const alt=(i,n)=>n%2&&i===n-1?-.02:i%2?-.12:.08; /* buren nooit dezelfde tint */
+function segs(path){ /* items op niveau van pad: [{label,color,target,sel}] */
   if(!path.length) return W.wheel.map((k,i)=>({label:k[lang],color:k.c,to:[i]}));
   const k=core(path[0]);
-  if(path.length===1) return k.m.map((m,i)=>({label:lang==='en'?m[0]:m[1],color:shade(k.c,i%2?-.12:.08),to:[path[0],i]}));
+  if(path.length===1) return k.m.map((m,i)=>({label:lang==='en'?m[0]:m[1],color:shade(k.c,alt(i,k.m.length)),to:[path[0],i]}));
   const m=k.m[path[1]];
-  return m[3].map((l,i)=>({label:lang==='en'?l[0]:l[1],color:shade(k.c,i?-.12:.08),to:[path[0],path[1],i],sel:path[2]===i}));
+  return m[3].map((l,i)=>({label:lang==='en'?l[0]:l[1],color:shade(k.c,alt(i,m[3].length)),to:[path[0],path[1],i],sel:path[2]===i}));
 }
 function wrapLabel(s,max){ if(s.length<=max||s.indexOf(' ')<0&&s.indexOf('-')<0) return [s];
   const i=s.lastIndexOf(' ',max)>0?s.lastIndexOf(' ',max):s.indexOf('-')+1; return [s.slice(0,i).trim(),s.slice(i).trim()]; }
-function drawWheel(){
-  const S=segs(), n=S.length, R=200, r=74, gap=n>1?.012:0;
+function wheelHtml(path){
+  const S=segs(path), n=S.length, R=200, r=74, gap=n>1?.012:0;
   const k=path.length?core(path[0]):null;
   let h='';
   S.forEach((s,i)=>{
     const a0=i/n*2*Math.PI+gap, a1=(i+1)/n*2*Math.PI-gap, am=(a0+a1)/2;
     const dim=path.length===3&&!s.sel;
     const lr=n>6?142:n===2?136:138, x=lr*Math.sin(am), y=-lr*Math.cos(am);
-    const fs=n>6?14:n===2?18:16, lines=wrapLabel(s.label,n>6?11:13);
+    const lines=wrapLabel(s.label,n>6?11:13), long=Math.max(...lines.map(t=>t.length));
+    const room=n<3?240:2*lr*Math.sin(Math.PI/n)*.9; /* ruimte voor de tekst in dit segment */
+    const fs=Math.max(10,Math.min(n>6?14:n===2?18:16,Math.floor(room/(long*.62))));
     h+=`<g class="seg${s.sel?' on':''}" role="button" tabindex="0" data-p="${s.to.join(',')}" aria-label="${esc(s.label)}"${s.sel?' aria-current="true"':''}>`
       +`<path d="${n===1?'':arc(r,R,a0,a1)}" fill="${s.color}" opacity="${dim?.45:1}"/>`
       +`<text x="${x.toFixed(1)}" y="${(y-(lines.length-1)*fs*.55+fs*.35).toFixed(1)}" font-size="${fs}" text-anchor="middle">${lines.map((t,j)=>`<tspan x="${x.toFixed(1)}" dy="${j?fs*1.1:0}">${esc(t)}</tspan>`).join('')}</text></g>`;
@@ -64,13 +71,16 @@ function drawWheel(){
   h+=`<g class="hub${path.length?' up':''}" ${path.length?`role="button" tabindex="0" aria-label="${esc(U.back)}"`:''}><circle r="${r-6}" fill="${k?shade(k.c,-.55):'#1d1828'}" stroke="${k?k.c:'rgba(255,255,255,.18)'}" stroke-width="2"/>`
     +(path.length?`<text y="-24" font-size="12" text-anchor="middle" class="hubb">↑ ${esc(U.back)}</text>`:'')
     +`<text y="${path.length?(cl.length>1?-2:8):(cl.length>1?-4:6)}" font-size="${cLab.length>12?15:17}" text-anchor="middle" class="hubt">${cl.map((t,j)=>`<tspan x="0" dy="${j?19:0}">${esc(t)}</tspan>`).join('')}</text></g>`;
-  $('wsvg').innerHTML=h;
-  $('wsvg').setAttribute('aria-label',U.wheelH);
+  return h;
 }
-function crumbs(){
+function drawWheel(){ $('wsvg').innerHTML=wheelHtml(path); $('wsvg').setAttribute('aria-label',U.wheelH); }
+function crumbHtml(path){
   let h=`<button class="crumb" data-p="">${esc(U.all)}</button>`;
   path.forEach((_,i)=>{ const p=path.slice(0,i+1); h+=`<span aria-hidden="true">›</span><button class="crumb" data-p="${p.join(',')}"${i===path.length-1?' aria-current="true"':''}>${esc(name(p))}</button>`; });
-  $('wcrumbs').innerHTML=h;
+  return h;
+}
+function crumbs(){
+  $('wcrumbs').innerHTML=crumbHtml(path);
   $('wback').disabled=!path.length;
 }
 function chips(items){ return `<div class="wchips">${items.map(s=>`<button class="wchip" data-p="${s.to.join(',')}" style="--c:${s.color}"${s.sel?' aria-current="true"':''}>${esc(s.label)}</button>`).join('')}</div>`; }
@@ -78,7 +88,7 @@ function rankBtn(n){ return n?`<button class="wrank" data-e="${n}">${fill(U.rank
 function info(){
   let h='';
   if(!path.length){
-    h=`<h3>${U.rootH}</h3><p>${U.rootP}</p>`+chips(segs())+`<p class="wnote">${U.rootTip}</p>`;
+    h=`<h3>${U.rootH}</h3><p>${U.rootP}</p>`+chips(segs(path))+`<p class="wnote">${U.rootTip}</p>`;
   } else {
     const k=core(path[0]), C=T.C[k.k];
     const head=`<div class="wtag" style="--c:${k.c}">${esc(trail(path))}</div>`;
@@ -88,17 +98,17 @@ function info(){
        +`<h4>${U.needs}</h4><p class="wneeds">${needsOf(path).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`
        +`<h4>${U.body}</h4><p>${C[1]}</p>`
        +(cope.length?`<h4>${U.cope}</h4><p>${cope.map(esc).join(', ')}</p>`:'')
-       +`<h4>${U.deeper}</h4>`+chips(segs());
+       +`<h4>${U.deeper}</h4>`+chips(segs(path));
     } else {
       const m=k.m[path[1]], desc=T.M[k.k][path[1]];
       h=head+`<h3>${esc(name(path))}</h3><p>${desc}</p>`
        +`<h4>${U.needs}</h4><p class="wneeds">${needsOf(path).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`;
-      if(path.length===2) h+=`<h4>${U.deeper}</h4>`+chips(segs());
+      if(path.length===2) h+=`<h4>${U.deeper}</h4>`+chips(segs(path));
       else {
         h+=`<h4>${U.askH}</h4><ul>${U.ask.map(q=>`<li>${q}</li>`).join('')}</ul>`
           +`<div class="wacts"><button class="cta sm" id="wlog">${U.logBtn}</button><button class="ghost" id="wuse">${U.useBtn}</button></div>`;
       }
-      h+=`<p class="wnote">${rankBtn(m[2])}</p>`;
+      h+=`<p class="wnote">${rankBtn(rankOf(path))}</p>`;
     }
   }
   $('winfo').innerHTML=h;
@@ -220,12 +230,50 @@ function drawExtra(){
    +`<p class="note">${U.srcNote}</p>`;
 }
 
+/* ---------- test: laatste vraag kiest een emotie in het wiel ---------- */
+let tEl=null, tpath=[], tpicked=null;
+function drawPicker(){
+  if(!tEl) return;
+  const r=rankOf(tpath), lab=tpath.length?name(tpath):'';
+  const done=tpicked&&tpicked.join()===tpath.join();
+  const side=(tpath.length?`<div class="wtag" style="--c:${core(tpath[0]).c}">${esc(trail(tpath))}</div>`:'')
+    +`<p class="wnote tphint">${!tpath.length?U.tpRoot:r?U.tpPick:U.tpDeeper}</p>`
+    +(tpath.length<3?chips(segs(tpath)):'')
+    +(r?`<button class="cta tpok${done?' sel':''}" data-v="${r}" data-tp="${tpath.join(',')}">${esc(fill(U.tpOk,{e:lab}))}</button>`:'');
+  tEl.innerHTML=`<div class="tpick"><div class="wnav"><button class="ghost sm" data-tback${tpath.length?'':' disabled'}>← ${esc(U.back)}</button><div class="wcrumbs">${crumbHtml(tpath)}</div></div>`
+    +`<div class="tpgrid"><svg class="wsvg tpsvg" viewBox="-205 -205 410 410" role="group" aria-label="${esc(U.wheelH)}">${wheelHtml(tpath)}</svg><div class="tpside" aria-live="polite">${side}</div></div></div>`;
+}
+function tgo(p,focus){
+  tpath=p; drawPicker();
+  if(focus){ const el=tEl.querySelector(`.tpsvg .seg[data-p="${p.join(',')}"]`)||tEl.querySelector('.tpsvg .seg'); if(el) el.focus(); }
+}
+function onTPick(e){
+  if(!tEl||!e.target.closest('.tpick')) return;
+  const ok=e.target.closest('.tpok'); if(ok){ tpicked=parseP(ok.dataset.tp); return; } /* data-v: de test zelf verwerkt het antwoord */
+  if(e.target.closest('[data-tback]')) return tpath.length&&tgo(tpath.slice(0,-1));
+  const t=e.target.closest('[data-p]'); if(t) return tgo(parseP(t.dataset.p),t.closest('.tpsvg'));
+  if(e.target.closest('.hub.up')) return tgo(tpath.slice(0,-1),true);
+}
+window.HMMRW={
+  picker(el){ /* tekent de keuze in el; zonder eerdere keuze begint het wiel leeg */
+    if(tEl!==el){ tEl=el;
+      el.addEventListener('click',onTPick,true);
+      el.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.tpsvg .seg,.tpsvg .hub.up')){ e.preventDefault(); onTPick(e); } });
+    }
+    if(tpicked) tpath=tpicked.slice();
+    drawPicker();
+  },
+  reset(){ tpath=[]; tpicked=null; },
+  picked(){ return tpicked?{path:tpicked.slice(),name:name(tpicked)}:null; }
+};
+
 /* ---------- taal ---------- */
 function texts(){
   T=W[lang]; U=T.ui;
   ['navWheel','navJournal','wheelH','journalH'].forEach(k=>{ const el=$(k); if(el) el.textContent=U[k]; });
   $('wheelP').innerHTML=U.wheelP; $('journalP').textContent=U.journalP; $('wback').textContent='← '+U.back;
   drawWheel(); crumbs(); info(); drawLog(); drawJournal(); drawExtra();
+  if(tEl&&tEl.querySelector('.tpick')) drawPicker();
 }
 window.addEventListener('hmmr-lang',e=>{ if(W[e.detail]){ lang=e.detail; texts(); } });
 texts();

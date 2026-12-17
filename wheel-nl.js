@@ -6,6 +6,10 @@ ui:{
  wheelH:'Emotiewiel',
  wheelP:'Begin bij een hoofdemotie en zak dan dieper, tot je het woord vindt dat precies past. Je lijf reageert op het precieze gevoel, niet op de categorie, dus hoe preciezer je het benoemt, hoe beter je weet wat je nodig hebt. Klik op het midden of op <b>Terug</b> om een laag terug te gaan.',
  all:'Alle emoties',back:'Terug',center:'Hoe voel je je?',
+ tpRoot:'Begin bij de hoofdemotie die het dichtst in de buurt komt en klik door tot het woord dat het best past bij de afgelopen twee weken.',
+ tpPick:'Past dit woord? Kies het hieronder, of klik verder voor een preciezer woord.',
+ tpDeeper:'Kies een preciezer woord.',
+ tpOk:'Dit is mijn emotie: {e}',
  rootH:'Waar begin je?',
  rootP:'Kies de hoofdemotie die het dichtst in de buurt komt. Twijfel je? Kies wat je als eerste voelt, je kunt altijd terug.',
  rootTip:'Tip: angst, boosheid en verdriet wijzen vaak op een behoefte die niet vervuld is. Vreugde, liefde en verrassing laten zien wat voor jou werkt; die mag je net zo goed vastleggen.',
@@ -71,12 +75,12 @@ C:{
 shameNeeds:['het gevoel dat je de moeite waard bent','acceptatie','gezien mogen worden','zelfcompassie'],
 /* per tweede laag, in volgorde van W.wheel */
 M:{
- fear:['Je voelt dreiging en je wilt jezelf in veiligheid brengen.','Overweldigende angst; je systeem schiet in vecht-, vlucht- of bevriesstand.','Twijfel aan jezelf: ben ik wel goed genoeg?','Onrust over wat er mis kan gaan; je hoofd blijft scenario\'s draaien.','Iets voelt zo erg dat je het niet wilt zien of meemaken.'],
- anger:['Felle boosheid die alles overneemt; vaak een teken van diepe pijn of onrecht.','Je bent het zat; je geduld is op.','Kleine dingen raken je snel; vaak een teken van moeheid of een overschreden grens.','Je wilt wat een ander heeft, of je voelt je tekortgedaan.','Iets of iemand gaat in tegen wat jij goed of gezond vindt.'],
- sadness:['Pijn die diep zit en die je niet zomaar wegkrijgt.','Somberheid; alles voelt zwaarder en grijzer.','Iets liep anders dan je hoopte of verwachtte.','Schaamte of schuld: het gevoel dat er iets mis is met jou of met wat je deed.','Je voelt je niet gezien of vergeten.','Je ziet geen uitweg meer en voelt je machteloos.'],
- surprise:['Iets komt zo onverwacht dat je even niet kunt reageren.','Je snapt niet goed wat er gebeurt; dingen kloppen niet met wat je dacht.','Iets is groter of mooier dan je had verwacht.','Het is even te veel om te bevatten.','Iets raakt je diep vanbinnen.'],
- joy:['Rustig en tevreden met hoe het nu is.','Licht en blij; dingen gaan goed.','Een vrolijke, lichte stemming.','Je bent blij met wat je hebt gedaan of bent.','Je kijkt met vertrouwen naar wat komt.','Je hebt zin en energie om ergens voor te gaan.','Een uitbundig, hoog gevoel van geluk.','Je gaat helemaal op in iets.'],
- love:['Je voelt je kalm en veilig, van binnen en van buiten.','Zachte zorg voor een ander of voor jezelf.','Je voelt sterke aantrekking of verlangen.','Je mist iets of iemand en wilt er dichterbij zijn.','Je voelt warmte en genegenheid voor iemand.']
+ fear:['Je voelt dreiging en je wilt jezelf in veiligheid brengen.','Overweldigende angst; je systeem schiet in vecht-, vlucht- of bevriesstand.','Twijfel aan jezelf: ben ik wel goed genoeg?','Onrust over wat er mis kan gaan; je hoofd blijft scenario\'s draaien.','Iets voelt zo erg dat je het niet wilt zien of meemaken.','Iets klopt niet helemaal; je voelt je niet op je gemak, zonder dat je precies weet waarom.'],
+ anger:['Felle boosheid die alles overneemt; vaak een teken van diepe pijn of onrecht.','Je bent het zat; je geduld is op.','Kleine dingen raken je snel; vaak een teken van moeheid of een overschreden grens.','Je wilt wat een ander heeft, of je voelt je tekortgedaan.','Iets of iemand gaat in tegen wat jij goed of gezond vindt.','Je legt de oorzaak van je pijn bij een ander; dat geeft even lucht, maar maakt je ook afhankelijk van hun gedrag.','Je wilt dat een ander voelt wat jij voelde; vaak zit er diepe gekwetstheid onder.'],
+ sadness:['Pijn die diep zit en die je niet zomaar wegkrijgt.','Somberheid; alles voelt zwaarder en grijzer.','Iets liep anders dan je hoopte of verwachtte.','Schaamte of schuld: het gevoel dat er iets mis is met jou of met wat je deed.','Je voelt je niet gezien of vergeten.','Je ziet geen uitweg meer en voelt je machteloos.','Je lijf en hoofd zijn leeg; er is weinig energie over voor wat er van je gevraagd wordt.','Niets trekt echt; je voelt weinig en de dagen lijken op elkaar.'],
+ surprise:['Iets komt zo onverwacht dat je even niet kunt reageren.','Je snapt niet goed wat er gebeurt; dingen kloppen niet met wat je dacht.','Iets is groter of mooier dan je had verwacht.','Het is even te veel om te bevatten.','Iets raakt je diep vanbinnen.','Je wilt weten hoe iets zit; je bent open en wilt ontdekken.'],
+ joy:['Rustig en tevreden met hoe het nu is.','Licht en blij; dingen gaan goed.','Een vrolijke, lichte stemming.','Je bent blij met wat je hebt gedaan of bent.','Je kijkt met vertrouwen naar wat komt.','Je hebt zin en energie om ergens voor te gaan.','Een uitbundig, hoog gevoel van geluk.','Je gaat helemaal op in iets.','Je voelt dat je keuzes hebt en weet wat je te doen staat.'],
+ love:['Je voelt je kalm en veilig, van binnen en van buiten.','Zachte zorg voor een ander of voor jezelf.','Je voelt sterke aantrekking of verlangen.','Je mist iets of iemand en wilt er dichterbij zijn.','Je voelt warmte en genegenheid voor iemand.','Je ziet wat je krijgt en wat goed is, en dat vult je.']
 },
 /* archetypes in volgorde van W.arch */
 A:[
