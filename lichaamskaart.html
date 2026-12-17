@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lichaamskaart · Happiness MMR</title>
+<meta name="description" content="Een 3D-lichaamskaart: waar emoties in het lichaam voelbaar worden, samengevat uit openbare bronnen van Joe Hudson en Dr. K.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css">
+<style>
+body{overflow:hidden}
+.app{height:calc(100dvh - var(--navh));display:grid;grid-template-columns:minmax(0,1fr) min(440px,38vw);background:#000}
+body.embed{--navh:0px;background:#07060c}
+body.embed .app{grid-template-columns:minmax(0,1fr);grid-template-rows:min(46dvh,420px) minmax(0,1fr)}
+.view{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,#141128 0%,#05040a 70%,#000 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.ctl{position:absolute;z-index:3;display:flex;gap:8px;flex-wrap:wrap}
+.ctl.tl{top:14px;left:14px}
+.ctl.bc{bottom:14px;left:50%;transform:translateX(-50%)}
+.ctl .seg{background:rgba(14,12,22,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.title{position:absolute;top:16px;right:18px;z-index:2;text-align:right;pointer-events:none}
+.title h1{font-size:clamp(22px,2.4vw,32px)}
+.title p{color:var(--mute);font-size:13px;margin:4px 0 0;max-width:34ch;margin-left:auto}
+body.embed .title{display:none}
+.tip{position:absolute;z-index:4;pointer-events:none;padding:5px 10px;border-radius:10px;background:rgba(10,9,16,.9);border:1px solid rgba(255,59,79,.6);font:700 13px Manrope,sans-serif;white-space:nowrap;transform:translate(-50%,-140%);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+/* informatiepaneel */
+.info{overflow:auto;overscroll-behavior:contain;border-left:1px solid var(--edge);background:linear-gradient(180deg,#0c0a14,#07060c);padding:22px 22px 28px}
+body.embed .info{border-left:0;border-top:1px solid var(--edge);padding:16px 16px 24px}
+.info h2{font-size:26px;margin:8px 0 2px}
+.info .subt{color:var(--gold);font-family:Manrope,sans-serif;font-weight:700;margin-bottom:12px}
+.info p{color:#ddd7ea;font-size:14.5px}
+.info p.warn{border:1px dashed rgba(242,210,92,.45);border-radius:12px;padding:9px 12px;font-size:13px;color:#e9e2c4;background:rgba(242,210,92,.05)}
+.info h4{margin:18px 0 8px;font-family:Manrope,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.conns{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.conns a{display:block;text-decoration:none;color:var(--ink);padding:9px 12px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.03);font-size:13.5px}
+.conns a:hover{border-color:rgba(255,59,79,.6)}
+.conns a b{font-family:Manrope,sans-serif}
+.conns a small{display:block;color:var(--mute);font-size:12px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.parts button{display:flex;align-items:center;gap:9px;text-align:left;padding:9px 12px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.03);font-weight:600;font-size:13.5px;min-height:44px}
+.parts button:hover{border-color:rgba(255,59,79,.6)}
+.parts i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 10px var(--c);background:var(--c)}
+.back{color:var(--mute);font-size:13px;font-weight:600;padding:0;min-height:30px}
+.back:hover{color:var(--ink)}
+.note{font-size:12px;color:var(--mute);margin-top:16px}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:52dvh minmax(0,1fr)}
+ .info{border-left:0;border-top:1px solid var(--edge)}
+ .title{display:none}
+ .ctl.bc{bottom:8px}
+ .ctl .seg button{padding:4px 10px;font-size:12px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="app">
+ <section class="view" id="view">
+  <canvas id="gl" tabindex="0" aria-label="3D-lichaam"></canvas>
+  <div class="ctl tl"><div class="seg" role="group" id="types"></div></div>
+  <div class="ctl bc"><div class="seg" role="group" id="views"></div></div>
+  <div class="title"><div class="eyebrow" id="eb"></div><h1 id="h1"></h1><p id="lead"></p></div>
+  <div class="tip" id="tip"></div>
+ </section>
+ <aside class="info" id="info" aria-live="polite"></aside>
+</div>
+<script>
+if(new URLSearchParams(location.search).get('embed')==='1') document.body.classList.add('embed');
+</script>
+<script src="shell.js"></script>
+<script src="kaart-data.js"></script>
+<script type="module" src="lichaam.js"></script>
+</body>
+</html>
