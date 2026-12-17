@@ -53,7 +53,7 @@ Q:[
 ['Hoe kijk je naar de komende maanden?',['Hopeloos','Ik maak me veel zorgen','Ik weet het niet','Hoopvol','Ik heb er echt zin in']],
 ['Hoe gezien en begrepen voel je je door de mensen om je heen?',['Helemaal niet, ook niet als er mensen bij me zijn','Zelden','Soms','Meestal','Ja, bij hen kan ik echt mezelf zijn']],
 ['Wat doe je meestal als je boos bent?',['Ik ontplof of blijf er dagen in hangen','Ik slik het in tot het er ineens uit knalt','Dat wisselt','Ik merk het op en zeg meestal wat ik nodig heb','Ik voel het, zie welke grens geraakt is en kom voor mezelf op']],
-['Hoe vaak vergelijk je jezelf met anderen en voel je je daardoor minder?',['Constant','Vaak','Soms','Zelden','Bijna nooit']],
+['Als je ziet dat een ander heeft wat jij graag wilt, wat gebeurt er dan meestal?',['Ik voel me minder waard en trek me terug','Ik word bitter of kraak de ander af','Ik vergelijk me er nog lang mee','Ik gun het de ander, ook al steekt het een beetje','Ik zie wat ik zelf verlang en zet daar een stap naartoe']],
 ['Heb je het gevoel dat wat je doet ertoe doet?',['Nee, nergens','Weinig','Een beetje','Grotendeels','Ja, echt']],
 ['Kun je genieten van kleine dingen?',['Nee, niets raakt me','Moeilijk','Soms','Meestal','Ja, heel vaak']],
 ['Als er een zwaar gevoel opkomt, wat doe je ermee?',['Ik verdoof of verstop het','Ik duw het weg of praat het snel positief','Ik blijf erover piekeren: dezelfde zorgen draaien rondjes in mijn hoofd','Ik denk erover na om te begrijpen waar het vandaan komt','Ik laat het er zijn en voel het in mijn lijf, en het trekt weer weg']]
