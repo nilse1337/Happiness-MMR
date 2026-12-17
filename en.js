@@ -48,7 +48,7 @@ Q:[
 ['How do you usually wake up?',['Heavy, I don\'t want to get up','Tired and reluctant','Neutral','Fairly fresh','Fresh and looking forward to the day']],
 ['How much energy do you have during the day?',['Almost none','Little, it\'s hard to get going','It varies','Usually enough','Lots, I feel driven']],
 ['How do you talk to yourself in your head?',['Harsh and putting myself down','Often critical','It varies','Mostly kind','Kind, and when my inner critic flares up, I ask what it is trying to protect']],
-['When something goes wrong, what do you usually do?',['I give up, there\'s no point','I get angry or blame others','I feel bad and stay stuck in it','I feel bad for a bit, then pick it up again','I learn from it and move on']],
+['When something goes wrong, what do you usually do?',['I give up, there\'s no point','I get angry or blame others','I feel bad and stay stuck in it','I feel bad for a bit, then pick it up again','I accept what happened and look at what I can change']],
 ['How often do you escape into scrolling, gaming, food or something else to avoid feeling something?',['Almost always','Often','Sometimes','Rarely','Almost never']],
 ['How do you see the coming months?',['Hopeless','I worry a lot','I don\'t know','Hopeful','I\'m really looking forward to them']],
 ['How seen and understood do you feel by the people around you?',['Not at all, even when people are around','Rarely','Sometimes','Mostly','Yes, with them I can really be myself']],
