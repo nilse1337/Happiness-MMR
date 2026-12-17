@@ -56,7 +56,7 @@ Q:[
 ['How often do you compare yourself to others and feel less because of it?',['Constantly','Often','Sometimes','Rarely','Almost never']],
 ['Do you feel that what you do matters?',['No, not at all','A little','Somewhat','Mostly','Yes, really']],
 ['Can you enjoy small things?',['No, nothing touches me','With difficulty','Sometimes','Usually','Yes, very often']],
-['When a heavy feeling comes up, what do you do with it?',['I numb it or hide it','I push it away and carry on','I keep overthinking it','I let it be there a little','I feel it, and it passes']]
+['When a heavy feeling comes up, what do you do with it?',['I numb it or hide it','I push it away and carry on','I keep worrying about it: the same fears go round in circles in my head','I think it over to understand where it comes from','I let it be there and feel it in my body, and it passes']]
 ],
 R:[
 ['Joy · Knowledge · Empowerment · Freedom · Love · Appreciation','Sattva','You feel light, connected and free. Things flow, you are present and grateful without effort.',
@@ -370,6 +370,7 @@ lead:'Answer 19 short questions and find out which emotion fits you best right n
 how:[['Answer the questions','18 questions about the past two weeks, including shame and projection, plus the one emotion you recognise most.'],['See where you are','Your score from 0 to 4400 MMR gives you a place on a circle of 22 ranks, plus a shame profile.'],['Roll inward','For every rank: what helps, what to watch for, How? buttons with exercises, books and videos, and clickable emotions with explanations.']],
 testH:'Your snapshot',
 match:'Question {i} of {n}',
+qmapAria:'Jump to a question',qmapGo:'Go to question {i}',resume:'Back to question {i} ›',
 ladderH:'The circle: 22 ranks',
 ladderP:'The ranks sit on a circle that rolls inward, from Wood III on the outside to Challenger in the centre. There is no top or bottom and no one is better: you only move closer to your core. Every step inward feels lighter, even when that step goes from despair to anger. Click an <b>emotion</b> to learn what it is telling you, or <b>How?</b> for exercises, books, videos and apps.',
 up:'Inner ring',down:'Outer rings',

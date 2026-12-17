@@ -56,7 +56,7 @@ Q:[
 ['Hoe vaak vergelijk je jezelf met anderen en voel je je daardoor minder?',['Constant','Vaak','Soms','Zelden','Bijna nooit']],
 ['Heb je het gevoel dat wat je doet ertoe doet?',['Nee, nergens','Weinig','Een beetje','Grotendeels','Ja, echt']],
 ['Kun je genieten van kleine dingen?',['Nee, niets raakt me','Moeilijk','Soms','Meestal','Ja, heel vaak']],
-['Als er een zwaar gevoel opkomt, wat doe je ermee?',['Ik verdoof of verstop het','Ik duw het weg en ga door','Ik blijf erover piekeren','Ik laat het er een beetje zijn','Ik voel het, en het trekt weer weg']]
+['Als er een zwaar gevoel opkomt, wat doe je ermee?',['Ik verdoof of verstop het','Ik duw het weg en ga door','Ik blijf erover piekeren: dezelfde zorgen draaien rondjes in mijn hoofd','Ik denk erover na om te begrijpen waar het vandaan komt','Ik laat het er zijn en voel het in mijn lijf, en het trekt weer weg']]
 ],
 /* [emotie, guna, hoe het voelt, groei-tips (|onderwerp = Hoe?-knop), derank-signalen, Dr. K, Joe Hudson] */
 R:[
@@ -374,6 +374,7 @@ lead:'Beantwoord 19 korte vragen en ontdek welke emotie nu het meest bij je past
 how:[['Beantwoord de vragen','18 vragen over de afgelopen twee weken, waaronder schaamte en projectie, en één emotie die je het meest herkent.'],['Zie waar je nu bent','Je score van 0 tot 4400 MMR geeft je een plek op een cirkel van 22 ranks, plus een schaamteprofiel.'],['Rol naar binnen','Per rank: wat je kunt doen, waar je op kunt letten, Hoe?-knoppen met oefeningen, boeken en video\'s, en klikbare emoties met uitleg.']],
 testH:'Jouw momentopname',
 match:'Vraag {i} van {n}',
+qmapAria:'Spring naar een vraag',qmapGo:'Naar vraag {i}',resume:'Terug naar vraag {i} ›',
 ladderH:'De cirkel: 22 ranks',
 ladderP:'De ranks liggen op een cirkel die naar binnen rolt, van Wood III aan de buitenkant tot Challenger in het midden. Er is geen boven of onder en niemand is beter: je beweegt alleen dichter naar je kern. Elke stap naar binnen voelt lichter, ook als die stap van wanhoop naar boosheid gaat. Klik op een <b>emotie</b> voor uitleg over wat ze je vertelt, of op <b>Hoe?</b> voor oefeningen, boeken, video\'s en apps.',
 up:'Binnenste ring',down:'Buitenste ringen',
