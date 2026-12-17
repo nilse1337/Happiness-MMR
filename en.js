@@ -53,7 +53,7 @@ Q:[
 ['How do you see the coming months?',['Hopeless','I worry a lot','I don\'t know','Hopeful','I\'m really looking forward to them']],
 ['How seen and understood do you feel by the people around you?',['Not at all, even when people are around','Rarely','Sometimes','Mostly','Yes, with them I can really be myself']],
 ['What do you usually do when you are angry?',['I explode or stay stuck in it for days','I swallow it until it suddenly bursts out','It varies','I notice it and usually say what I need','I feel it, see which boundary was crossed and stand up for myself']],
-['How often do you compare yourself to others and feel less because of it?',['Constantly','Often','Sometimes','Rarely','Almost never']],
+['When you see someone has what you would love to have, what usually happens?',['I feel worth less and withdraw','I get bitter or put them down','I keep comparing myself for a long time','I am happy for them, even if it stings a little','I see what I long for myself and take a step towards it']],
 ['Do you feel that what you do matters?',['No, not at all','A little','Somewhat','Mostly','Yes, really']],
 ['Can you enjoy small things?',['No, nothing touches me','With difficulty','Sometimes','Usually','Yes, very often']],
 ['When a heavy feeling comes up, what do you do with it?',['I numb it or hide it','I push it away or quickly make it positive','I keep worrying about it: the same fears go round in circles in my head','I think it over to understand where it comes from','I let it be there and feel it in my body, and it passes']]
