@@ -10,17 +10,17 @@ const EMBED=params.get('embed')==='1';
 const T={
  nl:{title:'Lichaamskaart · Happiness MMR',eb:'Lichaamskaart',h1:'Waar voel je het?',lead:'Klik op een lichaamsdeel of spiergroep. Sleep om het lichaam te draaien.',
   types:[['m','Mannelijk'],['f','Vrouwelijk'],['n','Genderneutraal']],views:[['front','Voorkant'],['back','Achterkant'],['spin','Draaien']],
-  introH:'Kies een lichaamsdeel',introP:'Joe Hudson zegt dat het lichaam je sneller vertelt wat je voelt dan je hoofd. Wie een emotie tegenhoudt, spant een spier aan. Hier zie je per lichaamsdeel wat in openbare gesprekken van Joe Hudson en Dr. K naar voren komt.',
+  introH:'Kies een lichaamsdeel',introP:'Je lichaam vertelt je vaak sneller wat je voelt dan je hoofd. Wie een gevoel tegenhoudt, spant een spier aan. Hier zie je per lichaamsdeel welke gevoelens er vaak zitten en hoe ze samenhangen.',
   emH:'Emoties die hier leven',connH:'Verbindingen op de emotiekaart',srcH:'Bronnen',tr:'transcript',all:'← Alle lichaamsdelen',
   ck:'Chakra',none:'Nog geen verbindingen die hier direct naar verwijzen.',
-  disc:'Samengevat in eigen woorden uit openbare bronnen. Geen letterlijke transcripten en geen medisch advies: houd je klachten aan, ga dan naar een huisarts. Niet verbonden aan Joe Hudson of Dr. K.',
+  disc:'Geen medisch advies: houden klachten aan, ga dan naar een huisarts.',
   nogl:'Je browser kan het 3D-lichaam niet tonen. Kies hieronder een lichaamsdeel.'},
  en:{title:'Body map · Happiness MMR',eb:'Body map',h1:'Where do you feel it?',lead:'Click a body part or muscle group. Drag to rotate the body.',
   types:[['m','Male'],['f','Female'],['n','Gender-neutral']],views:[['front','Front'],['back','Back'],['spin','Rotate']],
-  introH:'Pick a body part',introP:'Joe Hudson says the body tells you what you feel faster than your mind. Holding back an emotion means tightening a muscle. Here you can see, per body part, what comes up in public conversations with Joe Hudson and Dr. K.',
+  introH:'Pick a body part',introP:'Your body often tells you what you feel faster than your mind. Holding back a feeling means tightening a muscle. Here you can see, per body part, which feelings often live there and how they connect.',
   emH:'Emotions that live here',connH:'Connections on the emotion map',srcH:'Sources',tr:'transcript',all:'← All body parts',
   ck:'Chakra',none:'No connections point here directly yet.',
-  disc:'Summarised in our own words from public sources. No verbatim transcripts and no medical advice: if symptoms persist, see a doctor. Not affiliated with Joe Hudson or Dr. K.',
+  disc:'No medical advice: if symptoms persist, see a doctor.',
   nogl:'Your browser cannot show the 3D body. Pick a body part below.'}
 };
 let lang=EMBED?HMMRShell.getLang():HMMRShell.mount('body',l=>{lang=l;texts();});
@@ -223,7 +223,7 @@ function texts(){
  info.innerHTML=`<button class="back" data-all="1">${L.all}</button>
   <div style="margin-top:6px"><span class="chip"><i style="background:${c.c}"></i>${L.ck}: ${esc(c[lang][0])} · ${c[lang][1]}</span></div>
   <h2>${esc(B[0])}</h2><div class="subt">${esc(B[1])}</div>
-  ${B[2].map(p=>`<p${/^(Let op|Note):/.test(p)?' class="warn"':''}>${esc(p)}</p>`).join('')}
+  ${B[2].map(p=>`<p>${esc(p)}</p>`).join('')}
   <h4>${L.emH}</h4><div class="chips">${b.e.map(id=>`<a class="chip" data-e="${id}" href="${mapHref('e='+id)}"${tgt}><i style="background:${famC(id)}"></i>${esc(nName(id))}</a>`).join('')}</div>
   <h4>${L.connH}</h4>${conns.length?`<ul class="conns">${conns.map(e=>`<li><a data-a="${e.a}" data-b="${e.b}" href="${mapHref('a='+e.a+'&b='+e.b)}"${tgt}><b>${esc(nName(e.a))} ⟷ ${esc(nName(e.b))}</b><small>${esc((e[lang]||e.nl)[0])}</small></a></li>`).join('')}</ul>`:`<p style="color:var(--mute);font-size:13px">${L.none}</p>`}
   <h4>${L.srcH}</h4><ul class="srcs">${b.s.map(srcLine).join('')}</ul>
