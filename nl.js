@@ -48,7 +48,7 @@ Q:[
 ['Hoe word je meestal wakker?',['Zwaar, ik wil niet opstaan','Moe en met tegenzin','Neutraal','Redelijk fris','Fris en met zin in de dag']],
 ['Hoeveel energie heb je overdag?',['Bijna geen','Weinig, ik kom moeilijk op gang','Wisselend','Meestal genoeg','Veel, ik voel drive']],
 ['Hoe praat je in je hoofd tegen jezelf?',['Hard en afkrakend','Vaak kritisch','Wisselend','Meestal vriendelijk','Vriendelijk, en als mijn criticus opspeelt, vraag ik wat hij wil beschermen']],
-['Als iets misgaat, wat doe je dan meestal?',['Ik geef op, het heeft toch geen zin','Ik word boos of geef anderen de schuld','Ik baal en blijf erin hangen','Ik baal even en pak het dan weer op','Ik leer ervan en ga door']],
+['Als iets misgaat, wat doe je dan meestal?',['Ik geef op, het heeft toch geen zin','Ik word boos of geef anderen de schuld','Ik baal en blijf erin hangen','Ik baal even en pak het dan weer op','Ik erken wat er gebeurd is en kijk wat ik wél kan veranderen']],
 ['Hoe vaak vlucht je in scrollen, gamen, eten of iets anders om iets niet te hoeven voelen?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit']],
 ['Hoe kijk je naar de komende maanden?',['Hopeloos','Ik maak me veel zorgen','Ik weet het niet','Hoopvol','Ik heb er echt zin in']],
 ['Hoe gezien en begrepen voel je je door de mensen om je heen?',['Helemaal niet, ook niet als er mensen bij me zijn','Zelden','Soms','Meestal','Ja, bij hen kan ik echt mezelf zijn']],
