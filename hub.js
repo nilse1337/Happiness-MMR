@@ -27,13 +27,16 @@ const T={
    ['map','emotiekaart.html','Emotion map','A floating network of 72 emotions. Ask how two emotions relate and read why they are connected.','#ff3b4f','#a978ea',1],
    ['body','lichaamskaart.html','Body map','A 3D body: click a body part and see which emotions become noticeable there.','#3fbf8a','#3bb8cc',1]]}
 };
+/* emotiewiel en dagboek staan op een eigen pagina */
+const PAGE={'#wiel':'dagboek.html#wiel','#dagboek':'dagboek.html#dagboek'};
 function draw(lang){
  const t=T[lang]||T.nl;
- $('hubE').textContent=t.hubE; $('hubH').textContent=t.hubH;
- $('hubG').innerHTML=t.tiles.map(([k,h,ti,d,c,c2,nw],i)=>`<a class="tile" href="${h}" style="--c:${c};--c2:${c2}"><span class="ic">${ICON[k]}</span><span><span class="n">0${i+1}</span><h3>${ti}${nw?` <span class="badge2">${t.isNew}</span>`:''}</h3><p>${d}</p></span></a>`).join('');
  document.querySelectorAll('[data-eb]').forEach(el=>el.textContent=t.eb[el.dataset.eb]||'');
  ['nMap','fMap'].forEach(id=>$(id)&&($(id).textContent=t.map));
  ['nBody','fBody'].forEach(id=>$(id)&&($(id).textContent=t.body));
+ if(!$('hubG')) return; /* pagina zonder modus-keuze (dagboek.html) */
+ $('hubE').textContent=t.hubE; $('hubH').textContent=t.hubH;
+ $('hubG').innerHTML=t.tiles.map(([k,h,ti,d,c,c2,nw],i)=>`<a class="tile" href="${PAGE[h]||h}" style="--c:${c};--c2:${c2}"><span class="ic">${ICON[k]}</span><span><span class="n">0${i+1}</span><h3>${ti}${nw?` <span class="badge2">${t.isNew}</span>`:''}</h3><p>${d}</p></span></a>`).join('');
  /* links naar de losse pagina's tonen de wiel-tegel en cirkel ook als de rankkaarten verborgen zijn */
  $('hubG').querySelectorAll('a[href="#ladder"]').forEach(a=>a.addEventListener('click',()=>{const l=$('ladder'); if(l) l.style.display='';}));
 }
