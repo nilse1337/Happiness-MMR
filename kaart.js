@@ -239,6 +239,11 @@ function select(e){sel=e; fillPop(); pop.classList.add('on'); placePop();}
 function hidePop(){pop.classList.remove('on'); sel=null;}
 function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':'Joe Hudson';
  return `<li><span class="who ${s.who}">${who}</span><a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>${s.tr?` · <a href="${s.tr}" target="_blank" rel="noopener">${L.tr}</a>`:''}</li>`;}
+function guideHTML(e){
+ const G=K.guide||{}, k=[e.a.id,e.b.id].find(x=>G[x]), g=(G[k||'_body']||{})[lang];
+ if(!g) return '';
+ return `<details class="guide"${k?' open':''}><summary>${esc(g.h)}</summary><ol>${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${g.stuck?`<div class="stuck">${esc(g.stuck)}</div>`:''}</details>`;
+}
 function fillPop(){
  const e=sel, d=e.d, tx=d[lang]||d.nl, [ti,body,tr]=tx;
  let route='';
@@ -253,6 +258,7 @@ function fillPop(){
  ${d.l?`<div class="lensbadges">${d.l.includes('h')?`<span class="who joe">${L.lensJ}</span>`:''}${d.l.includes('e')?`<span class="who drk">${L.lensK}</span>`:''}</div>`:''}
  <h3>${esc(ti)}</h3><p>${esc(body)}</p>
  <h4>${L.tryH}</h4><div class="try">${esc(tr)}</div>
+ ${guideHTML(e)}
  ${d.st?`<h4>${L.stimH}</h4><div class="stim">${[['up','↑'],['down','↓'],['steer','⇅']].map(([k,ic],j)=>`<div class="sr ${k}"><span class="si" title="${L.stim[j]}">${ic}</span><div>${j===2?`<b>${L.stim[j]}</b>`:''}${esc((d.st[lang]||d.st.nl)[j])}</div></div>`).join('')}</div>`:''}
  ${route}
  <h4>${L.endsH}</h4><div class="ends">${[e.a,e.b].map(n=>`<button data-n="${n.id}"><b><i style="background:${n.c}"></i>${esc(name(n))}</b>${esc(desc(n))}</button>`).join('')}</div>
