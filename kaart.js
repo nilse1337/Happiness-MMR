@@ -24,7 +24,7 @@ const T={
   sideH:'Lichaamskaart',sideFull:'Volledig openen ↗',
   lensCk:'Chakra\'s',lensEmo:'Emoties',lensSw:'Wissel tussen chakra\'s en basisemoties',
   emoHint:'Kies het woord dat het best past bij wat je voelt.',emoDeeper:'Nog preciezer:',emoFeel:'Jouw gevoel:',
-  emoMap:'Op de kaart',emoN:'verbindingen',emoN1:'verbinding',emoX:'Emotie weghalen',
+  emoMap:'Op de kaart',nConn:'Verbindingen',nNone:'Geen verbindingen in deze lens.',back:'Terug naar alle emoties',emoN:'verbindingen',emoN1:'verbinding',emoX:'Emotie weghalen',
   ckWho:{}},
  en:{title:'Emotion map · Happiness MMR',modes:[['all','General','everything'],['h','Heart','feeling'],['e','Third eye','seeing through']],
   q:[['pair','Relation'],['hood','Network']],
@@ -46,7 +46,7 @@ const T={
   sideH:'Body map',sideFull:'Open full page ↗',
   lensCk:'Chakras',lensEmo:'Emotions',lensSw:'Switch between chakras and core emotions',
   emoHint:'Pick the word that best matches how you feel.',emoDeeper:'Even more precise:',emoFeel:'Your feeling:',
-  emoMap:'On the map',emoN:'connections',emoN1:'connection',emoX:'Remove emotion',
+  emoMap:'On the map',nConn:'Connections',nNone:'No connections in this lens.',back:'Back to all emotions',emoN:'connections',emoN1:'connection',emoX:'Remove emotion',
   ckWho:{}}
 };
 let lang=HMMRShell.mount('map',l=>{lang=l;texts();});
@@ -111,7 +111,7 @@ let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ---------- toestand ---------- */
 let lensK='ck', es={c:null,m:null,l:null}, emo=null, botE=0, botT=0;
-let mode='all', qtype='pair', ck=null, focus=null, sel=null, hover=null, hoverNode=null;
+let mode='all', qtype='pair', ck=null, focus=null, sel=null, selN=null, hover=null, hoverNode=null;
 const qa={id:null}, qb={id:null}, qx={id:null};
 const params=new URLSearchParams(location.search);
 
@@ -244,8 +244,9 @@ function texts(){
  if(lensK==='emo') $('cks').innerHTML=`<div class="line" style="background:linear-gradient(var(--dir,180deg),${WH.map(w=>w.c).join(',')})"></div>`+WH.map((w,k)=>`<button class="ck" data-e="${k}" style="--c:${w.c}" aria-pressed="${es.c===k}"><i></i><span class="l">${esc(w[lang])}</span></button>`).join('');
  else $('cks').innerHTML='<div class="line"></div>'+K.chakras.map(c=>`<button class="ck" data-k="${c.k}" style="--c:${c.c}" aria-pressed="${ck===c.k}" title="${esc(c[lang][0]+' · '+c[lang][1])}"><i></i><span class="l">${esc(c[lang][0])}</span>${L.ckWho[c.k]?`<span class="who ${c.k==='heart'?'joe':'drk'}">${L.ckWho[c.k]}</span>`:''}</button>`).join('');
  $('legend').innerHTML=Object.keys(K.F).map(f=>`<span><i style="background:${K.F[f]}"></i>${L.fam[f]}</span>`).join('');
+ back.setAttribute('aria-label',L.back); back.title=L.back;
  $('sideH').textContent=L.sideH; $('sideFull').textContent=L.sideFull; $('sideX').setAttribute('aria-label',L.close);
- status(); filt(); renderEmos(); if(sel) fillPop(); resize();
+ status(); filt(); renderEmos(); if(sel||selN) fillPop(); resize();
  const sf=$('sideF'); if(sf.dataset.part) sf.contentWindow&&sf.contentWindow.postMessage({hmmr:'lang',lang},'*');
 }
 const EYE='<span class="eye" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></span>';
@@ -331,11 +332,22 @@ $('lsw').addEventListener('click',()=>{ if(lensK==='emo') toChakra(); else {lens
 
 /* ---------- informatievak ---------- */
 const pop=$('pop');
-function select(e){sel=e; fillPop(); pop.classList.add('on'); placePop();}
-function hidePop(){pop.classList.remove('on'); sel=null;}
+function selectNode(n){sel=null; selN=n; fillPop(); pop.classList.add('on'); placePop();}
+function select(e){sel=e; selN=null; fillPop(); pop.classList.add('on'); placePop();}
+function hidePop(){pop.classList.remove('on'); sel=null; selN=null;}
 function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':'Joe Hudson';
  return `<li><span class="who ${s.who}">${who}</span><a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>${s.tr?` · <a href="${s.tr}" target="_blank" rel="noopener">${L.tr}</a>`:''}</li>`;}
+function fillNode(){
+ const n=selN, es2=EDG.filter(e=>lensOk(e)&&(e.a===n||e.b===n));
+ pop.innerHTML=`<button class="x" aria-label="${L.close}">×</button>
+ <div class="pair"><span><i style="background:${n.c}"></i>${esc(L.fam[n.fam]||'')}</span></div>
+ <h3>${esc(name(n))}</h3><p>${esc(desc(n))}</p>
+ <h4>${L.nConn} (${es2.length})</h4>
+ ${es2.length?`<div class="cklist">${es2.map(e=>{const o=e.a===n?e.b:e.a; return `<button class="chip" data-ed="${e.i}"><i style="background:${o.c}"></i>${esc(name(o))}</button>`;}).join('')}</div>`:`<p class="note">${L.nNone}</p>`}`;
+ pop.scrollTop=0;
+}
 function fillPop(){
+ if(selN) return fillNode();
  const e=sel, d=e.d, tx=d[lang]||d.nl, [ti,body,tr]=tx;
  let route='';
  if(focus&&focus.type==='pair'&&focus.path.length>1){
@@ -362,16 +374,18 @@ pop.addEventListener('click',ev=>{
  const r=t.closest('[data-r]'); if(r) return select(focus.path[+r.dataset.r]);
  const c=t.closest('[data-ck]'); if(c){toChakra(); ck=c.dataset.ck; texts(); return;}
  const n=t.closest('[data-n]'); if(n){qtype='hood'; qx.id=n.dataset.n; texts(); runQuery(); return;}
+ const ed=t.closest('[data-ed]'); if(ed) return select(EDG[+ed.dataset.ed]);
  const p=t.closest('[data-p]'); if(p) openBody(p.dataset.p);
 });
 function edgeMid(e){const a=toScreen(e.a.cx,e.a.cy), b=toScreen(e.b.cx,e.b.cy); return [(a[0]+b[0])/2,(a[1]+b[1])/2];}
 let popXY=[0,0];
 function placePop(){
- if(!sel||mob()){pop.style.maxHeight='';return;}
- const [mx,my]=edgeMid(sel), w=pop.offsetWidth, full=Math.min(H*.62,560), Wv=W-inset;
+ if(!(sel||selN)||mob()){pop.style.maxHeight='';return;}
+ const [mx,my]=selN?toScreen(selN.cx,selN.cy):edgeMid(sel), w=pop.offsetWidth, full=Math.min(H*.62,560), Wv=W-inset;
  let x=mx-w/2, y, mh=full;
  const below=H-(my+22)-12, above=my-22-top0+30;
- if(below>=Math.min(full,300)){ y=my+22; mh=Math.min(full,below); }
+ if(selN){ mh=Math.min(full,H-top0-10); y=Math.max(top0-20,Math.min(H-mh-10,my-Math.min(pop.scrollHeight,mh)/2)); x=mx+44+w<Wv-10?mx+44:mx-44-w; }
+ else if(below>=Math.min(full,300)){ y=my+22; mh=Math.min(full,below); }
  else if(above>=Math.min(full,300)){ mh=Math.min(full,above); y=my-22-Math.min(pop.scrollHeight,mh); }
  else { mh=Math.min(full,H-top0-10); y=Math.max(top0-20,Math.min(H-mh-10,my-mh/2)); x=mx+30+w<Wv-10?mx+30:mx-30-w; }
  x=Math.max(10,Math.min(Wv-w-10,x));
@@ -414,8 +428,8 @@ cv.addEventListener('pointerleave',()=>{hover=null;hoverNode=null;mouse=null;});
 cv.addEventListener('click',ev=>{
  const r=cv.getBoundingClientRect(), p=pick(ev.clientX-r.left,ev.clientY-r.top);
  if(p&&p.e) select(p.e);
- else if(p&&p.n){qtype='hood'; qx.id=p.n.id; texts(); runQuery();}
- else if(sel) hidePop();
+ else if(p&&p.n){qtype='hood'; qx.id=p.n.id; texts(); runQuery(); selectNode(p.n);}
+ else if(sel||selN) hidePop();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ if(side.classList.contains('on')) $('sideX').click(); else hidePop(); }});
 
@@ -474,7 +488,7 @@ function frame(now){
   const a=Math.sin(Math.PI*s.life/s.max); ctx.globalAlpha=a; ctx.fillStyle=s.c; star(s.x,s.y,s.s*(.6+.4*Math.sin(s.life*.3)));}
  ctx.globalAlpha=1;
  /* bolletjes */
- const hot=new Set(); [sel,hover].forEach(e=>{if(e){hot.add(e.a);hot.add(e.b);}}); if(emo&&emo.node&&!focus) hot.add(emo.node);
+ const hot=new Set(); [sel,hover].forEach(e=>{if(e){hot.add(e.a);hot.add(e.b);}}); if(emo&&emo.node&&!focus) hot.add(emo.node); if(selN) hot.add(selN);
  N.forEach(n=>{
   const a=nodeAlpha(n), [x,y]=n.sxy, r=RAD(n)*(hot.has(n)||n===hoverNode?1.25:1);
   ctx.globalAlpha=a;
@@ -491,9 +505,22 @@ function frame(now){
   }
  });
  ctx.globalAlpha=1;
- placePop();
+ placePop(); placeBack();
  requestAnimationFrame(frame);
 }
+
+/* ---------- terug naar het overzicht ---------- */
+const back=$('back');
+function placeBack(){
+ const on=!!(focus||ck||emo||selN||mode!=='all');
+ if(back.hidden===on) back.hidden=!on;
+ if(!on) return;
+ const c=focus?(focus.type==='hood'?focus.x:focus.a):selN||(emo&&emo.node)||null;
+ let x,y;
+ if(c&&c.sxy){const r=RAD(c); x=c.sxy[0]-r-26; y=c.sxy[1]-r-18;} else {x=mob()?28:36; y=top0;}
+ back.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
+}
+back.addEventListener('click',()=>{mode='all'; ck=null; es={c:null,m:null,l:null}; emo=null; hideTip(); clearAll(); texts();});
 
 /* ---------- start ---------- */
 const pm=params.get('mode'); if(pm==='h'||pm==='e'){mode=pm; ck=pm==='h'?'heart':'eye';}
@@ -502,5 +529,5 @@ if(params.get('a')&&params.get('b')&&byId[params.get('a')]&&byId[params.get('b')
 texts(); resize();
 if(qx.id||(qa.id&&qb.id)) runQuery();
 requestAnimationFrame(frame);
-window.HMMRMap={mid:i=>edgeMid(EDG[i]),select:i=>select(EDG[i]),state:()=>({mode,qtype,ck,lensK,es,emo:emo&&emo.nm,sel:sel&&sel.i,focus:focus&&focus.type})};
+window.HMMRMap={mid:i=>edgeMid(EDG[i]),select:i=>select(EDG[i]),selectNode:id=>selectNode(byId[id]),state:()=>({selN:selN&&selN.id,mode,qtype,ck,lensK,es,emo:emo&&emo.nm,sel:sel&&sel.i,focus:focus&&focus.type})};
 })();
