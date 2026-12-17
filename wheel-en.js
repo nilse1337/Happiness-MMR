@@ -152,3 +152,13 @@ P:{
  presence:{n:'Presence',f:'Slowing down long enough to feel what is happening inside you.',st:'You can stay with a feeling without pushing it away.',er:'you constantly distract or numb yourself.',stay:'slowing down long enough to feel what is happening inside me.',mi:['Put your hand on your chest and breathe for ten seconds.','Sit still long enough to name what you feel.','Write one sentence about what your body is telling you.']}
 }
 };
+
+/* Text for middle-layer emotions added later (same order as in wheel-data.js). */
+W.en.M.anger.push(
+ 'You want to push back or attack; you often feel provoked or threatened and the tension looks for a way out.',
+ 'You withdraw and keep your distance; anger you don\'t voice turns cool and suspicious.',
+ 'You mostly see what is wrong; criticism can guard a boundary, but can also keep a feeling at a distance.',
+ 'You feel humiliated or not taken seriously; your dignity has been hurt.',
+ 'Something feels wrong or distasteful; you disapprove and want distance from it.');
+W.en.M.fear.push('You avoid something because it feels scary; you hesitate and postpone, while the feeling keeps waiting.');
+W.en.C.anger[0]='Anger says: a boundary has been crossed, or you sense it is about to be, or something feels unfair. It gives you energy to stand up for yourself.';

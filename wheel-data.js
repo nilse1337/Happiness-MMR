@@ -65,3 +65,28 @@ W.arch=[
  {id:'avoid',pillar:'evidence',core:'sadness'},
  {id:'numb',pillar:'presence',core:'surprise',m:3}
 ];
+
+/* Aanvulling uit het tweede emotiewiel (dec 2026). Alleen achteraan toegevoegd, zodat opgeslagen indexen blijven kloppen.
+   Woorden die al bestonden (of hetzelfde betekenen) zijn niet opnieuw toegevoegd. */
+(function(){
+ const core=k=>W.wheel.find(c=>c.k===k), mid=(k,nl)=>core(k).m.find(m=>m[1]===nl);
+ const leaves=(k,nl,ls)=>mid(k,nl)[3].push(...ls);
+ core('anger').m.push(
+  ['Aggressive','Agressief',19,[['Provoked','Uitgedaagd'],['Enraged','Razend']]],
+  ['Distant','Afstandelijk',15,[['Withdrawn','Teruggetrokken'],['Suspicious','Wantrouwig']]],
+  ['Critical','Kritisch',15,[['Skeptical','Sceptisch'],['Sarcastic','Sarcastisch'],['Judgmental','Oordelend']]],
+  ['Humiliated','Gekrenkt',18,[['Ridiculed','Belachelijk gemaakt'],['Disrespected','Niet gerespecteerd']]],
+  ['Disapproval','Afkeuring',17,[['Embarrassed','Gegeneerd'],['Aversion','Afkeer']]]);
+ leaves('anger','Walging',[['Revulsion','Afgrijzen'],['Detestable','Verfoeilijk']]);
+ core('fear').m.push(['Avoidance','Vermijding',14,[['Hesitant','Aarzelend'],['Evasive','Ontwijkend']]]);
+ leaves('fear','Onzeker',[['Weak','Zwak'],['Insignificant','Onbelangrijk']]);
+ leaves('sadness','Verwaarloosd',[['Ignored','Genegeerd'],['Victimized','Benadeeld'],['Abandoned','Verlaten'],['Excluded','Buitengesloten'],['Persecuted','Vervolgd']]);
+ leaves('sadness','Droefheid',[['Empty','Leeg']]);
+ leaves('sadness','Verveling',[['Apathetic','Apathisch'],['Indifferent','Onverschillig']]);
+ leaves('surprise','Nieuwsgierig',[['Inquisitive','Onderzoekend']]);
+ leaves('joy','Enthousiast',[['Stimulated','Gestimuleerd']]);
+ leaves('joy','Trots',[['Important','Belangrijk'],['Respected','Gerespecteerd']]);
+ leaves('joy','Krachtig',[['Courageous','Moedig'],['Provocative','Uitdagend']]);
+ leaves('joy','Optimistisch',[['Open','Open']]);
+ leaves('love','Liefdevol',[['Intimate','Intiem']]);
+})();
