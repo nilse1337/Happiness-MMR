@@ -4,44 +4,44 @@ const K=window.KAART;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
- nl:{title:'Emotiekaart · Happiness MMR',modes:[['all','Algemeen','alles'],['h','Hart','Joe Hudson'],['e','Derde oog','Dr. K']],
+ nl:{title:'Emotiekaart · Happiness MMR',modes:[['all','Algemeen','alles'],['h','Hart','voelen'],['e','Derde oog','doorzien']],
   q:[['pair','Relatie'],['hood','Netwerk']],
   pair:['Ik wil de relatie tussen','en','weten.'],hood:['Welke connecties heeft','?'],ph:'typ een emotie',
-  clear:'Wissen',lens:'Lens',
+  clear:'Wissen',lens:'Lens',filtOn:'Je kijkt door',filtN:'verbindingen',filtX:'Filter weghalen',
   stAll:'<b>{n}</b> emoties en <b>{m}</b> verbindingen. Beweeg over een lijntje en klik om het te openen, of klik op een bolletje voor het netwerk eromheen.',
-  stMode:'Lens <b>{l}</b>: {m} verbindingen uit deze bron.',
+  stMode:'Lens <b>{l}</b>: {m} verbindingen.',
   stPair:'Route van <b>{a}</b> naar <b>{b}</b>: {s}.',stDirect:'een directe verbinding',stSteps:'{k} stappen',
   stNone:'Geen route tussen <b>{a}</b> en <b>{b}</b> in deze lens. Probeer “Algemeen”.',
   stHood:'<b>{a}</b> heeft {k} verbindingen. Klik op een lijntje om te lezen waarom.',stHood1:'<b>{a}</b> heeft één verbinding. Klik op het lijntje om te lezen waarom.',
   stHoodNone:'<b>{a}</b> heeft geen verbindingen in deze lens.',
   hint:'Beweeg over een lijntje: het golft en kleurt rood. Klik om de uitleg te openen. Klik op een bolletje om alleen het netwerk eromheen te zien.',
-  fam:{shame:'Schaamte en oordeel',anger:'Woede',fear:'Angst',sad:'Verdriet',light:'Liefde en vreugde',state:'Toestanden'},
+  fam:{shame:'Schaamte en oordeel',anger:'Boosheid',fear:'Angst',sad:'Verdriet',surprise:'Verrassing',light:'Liefde en vreugde',state:'Toestanden'},
   tryH:'Probeer dit',ckH:'Chakra-lens',endsH:'De twee emoties',lensH:'Door de lens van',lensNone:'Lees deze verbinding door een chakra',lensMain:'Deze verbinding leeft vooral hier.',lensOther:'Deze verbinding zit niet vooral hier, maar je kunt haar ook zo lezen.',
-  lensNote:'De chakra-lens is een leeshulp van deze site, geen uitspraak van Joe Hudson of Dr. K.',
+
   srcH:'Bronnen',tr:'transcript',body:'Bekijk in de lichaamskaart: {p}',route:'Route',close:'Sluiten',
-  lensJ:'Hart · Joe Hudson',lensK:'Derde oog · Dr. K',
-  disc:'Samengevat in eigen woorden uit openbare bronnen. Geen letterlijke transcripten, geen diagnose of behandeling, en niet verbonden aan Joe Hudson of Dr. K.',
+  lensJ:'Hart',lensK:'Derde oog',
+
   sideH:'Lichaamskaart',sideFull:'Volledig openen ↗',
-  ckWho:{heart:'Joe',eye:'Dr. K'}},
- en:{title:'Emotion map · Happiness MMR',modes:[['all','General','everything'],['h','Heart','Joe Hudson'],['e','Third eye','Dr. K']],
+  ckWho:{}},
+ en:{title:'Emotion map · Happiness MMR',modes:[['all','General','everything'],['h','Heart','feeling'],['e','Third eye','seeing through']],
   q:[['pair','Relation'],['hood','Network']],
   pair:['I want to know the relation between','and','.'],hood:['Which connections does','have?'],ph:'type an emotion',
-  clear:'Clear',lens:'Lens',
+  clear:'Clear',lens:'Lens',filtOn:'You are looking through',filtN:'connections',filtX:'Remove filter',
   stAll:'<b>{n}</b> emotions and <b>{m}</b> connections. Hover a line and click to open it, or click a dot for the network around it.',
-  stMode:'Lens <b>{l}</b>: {m} connections from this source.',
+  stMode:'Lens <b>{l}</b>: {m} connections.',
   stPair:'Route from <b>{a}</b> to <b>{b}</b>: {s}.',stDirect:'a direct connection',stSteps:'{k} steps',
   stNone:'No route between <b>{a}</b> and <b>{b}</b> in this lens. Try “General”.',
   stHood:'<b>{a}</b> has {k} connections. Click a line to read why.',stHood1:'<b>{a}</b> has one connection. Click the line to read why.',
   stHoodNone:'<b>{a}</b> has no connections in this lens.',
   hint:'Hover a line: it waves and turns red. Click to open the explanation. Click a dot to see only the network around it.',
-  fam:{shame:'Shame and judgment',anger:'Anger',fear:'Fear',sad:'Sadness',light:'Love and joy',state:'States'},
+  fam:{shame:'Shame and judgment',anger:'Anger',fear:'Fear',sad:'Sadness',surprise:'Surprise',light:'Love and joy',state:'States'},
   tryH:'Try this',ckH:'Chakra lens',endsH:'The two emotions',lensH:'Through the lens of',lensNone:'Read this connection through a chakra',lensMain:'This connection mainly lives here.',lensOther:'This connection doesn\'t mainly live here, but you can read it this way too.',
-  lensNote:'The chakra lens is a reading aid of this site, not a statement by Joe Hudson or Dr. K.',
+
   srcH:'Sources',tr:'transcript',body:'See it on the body map: {p}',route:'Route',close:'Close',
-  lensJ:'Heart · Joe Hudson',lensK:'Third eye · Dr. K',
-  disc:'Summarised in our own words from public sources. No verbatim transcripts, no diagnosis or treatment, and not affiliated with Joe Hudson or Dr. K.',
+  lensJ:'Heart',lensK:'Third eye',
+
   sideH:'Body map',sideFull:'Open full page ↗',
-  ckWho:{heart:'Joe',eye:'Dr. K'}}
+  ckWho:{}}
 };
 let lang=HMMRShell.mount('map',l=>{lang=l;texts();});
 let L=T[lang];
@@ -111,8 +111,10 @@ const RAD=n=>(mob()?4:5)+Math.sqrt(n.deg)*(mob()?1.5:2.1);
 /* ---------- zichtbaarheid ---------- */
 const lensOk=e=>mode==='all'||e.d.l.includes(mode);
 function edgeOn(e){ if(!lensOk(e)) return false; if(focus) return focus.edges.has(e); return true; }
+const ckOn=e=>e.d.c.includes(ck);
 function nodeAlpha(n){
  if(focus) return focus.nodes.has(n)?1:.07;
+ if(ck) return EDG.some(e=>(e.a===n||e.b===n)&&lensOk(e)&&ckOn(e))?1:.08;
  return EDG.some(e=>(e.a===n||e.b===n)&&lensOk(e))?1:.16;
 }
 
@@ -172,9 +174,12 @@ function makeAC(state,onPick){
  function sync(){const n=state.id&&byId[state.id]; inp.value=n?name(n):''; inp.classList.toggle('ok',!!n); inp.placeholder=L.ph;}
  function open(){
   const v=norm(inp.value.trim());
-  items=N.filter(n=>!v||norm(n.nl).includes(v)||norm(n.en).includes(v)).sort((p,q)=>{const a=norm(name(p)).startsWith(v)?0:1,b=norm(name(q)).startsWith(v)?0:1;return a-b||name(p).localeCompare(name(q));});
+  const via=new Map();
+  items=N.filter(n=>{ if(!v||norm(n.nl).includes(v)||norm(n.en).includes(v)) return true;
+   const w=(K.alias&&K.alias[n.id]||[]).find(a=>norm(a).includes(v)); if(w){via.set(n,w); return true;} return false; })
+   .sort((p,q)=>{const r=n=>via.has(n)?(norm(via.get(n)).startsWith(v)?1:3):(norm(name(n)).startsWith(v)?0:2);return r(p)-r(q)||name(p).localeCompare(name(q));});
   act=0;
-  ul.innerHTML=items.map((n,k)=>`<li role="option" data-k="${k}" aria-selected="${k===0}"><i style="background:${n.c}"></i>${esc(name(n))}<small>${n.deg}</small></li>`).join('');
+  ul.innerHTML=items.map((n,k)=>`<li role="option" data-k="${k}" aria-selected="${k===0}"><i style="background:${n.c}"></i>${via.has(n)?`${esc(via.get(n))} <em>→ ${esc(name(n))}</em>`:esc(name(n))}<small>${n.deg}</small></li>`).join('');
   ul.hidden=!items.length; inp.setAttribute('aria-expanded',String(!ul.hidden));
  }
  function pick(n){state.id=n.id; ul.hidden=true; inp.setAttribute('aria-expanded','false'); sync(); onPick();}
@@ -211,8 +216,15 @@ function texts(){
  $('cks').innerHTML=K.chakras.map(c=>`<button class="ck" data-k="${c.k}" style="--c:${c.c}" aria-pressed="${ck===c.k}" title="${esc(c[lang][0]+' · '+c[lang][1])}"><i></i><span class="l">${esc(c[lang][0])}</span>${L.ckWho[c.k]?`<span class="who ${c.k==='heart'?'joe':'drk'}">${L.ckWho[c.k]}</span>`:''}</button>`).join('');
  $('legend').innerHTML=Object.keys(K.F).map(f=>`<span><i style="background:${K.F[f]}"></i>${L.fam[f]}</span>`).join('');
  $('sideH').textContent=L.sideH; $('sideFull').textContent=L.sideFull; $('sideX').setAttribute('aria-label',L.close);
- status(); if(sel) fillPop(); resize();
+ status(); filt(); if(sel) fillPop(); resize();
  const sf=$('sideF'); if(sf.dataset.part) sf.contentWindow&&sf.contentWindow.postMessage({hmmr:'lang',lang},'*');
+}
+function filt(){
+ const f=$('filt'); if(!ck){f.hidden=true; f.innerHTML=''; return;}
+ const c=CK[ck], m=EDG.filter(e=>lensOk(e)&&ckOn(e)).length;
+ f.hidden=false;
+ f.innerHTML=`<span class="eye" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></span><span>${L.filtOn} <b style="color:${c.c}">${esc(c[lang][0])}</b> <small>${c[lang][1]} · ${m} ${L.filtN}</small></span><button type="button" aria-label="${L.filtX}" title="${L.filtX}">×</button>`;
+ f.querySelector('button').onclick=()=>{ck=null; if(mode!=='all') mode='all'; texts(); if(focus) runQuery();};
 }
 function clearAll(){qa.id=qb.id=qx.id=null; focus=null; sel=null; hidePop(); resetTargets(); acA.sync();acB.sync();acX.sync(); status();}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; mode=b.dataset.m;
@@ -238,15 +250,14 @@ function fillPop(){
  else lens=`<p style="font-size:13px;color:var(--mute);margin:0">${L.lensNone}:</p><div class="cklist">${d.c.map(k=>`<button class="chip" data-ck="${k}"><i style="background:${CK[k].c}"></i>${esc(CK[k][lang][0])}</button>`).join('')}</div>`;
  pop.innerHTML=`<button class="x" aria-label="${L.close}">×</button>
  <div class="pair"><span><i style="background:${e.a.c}"></i>${esc(name(e.a))}</span><span class="arr">⟷</span><span><i style="background:${e.b.c}"></i>${esc(name(e.b))}</span></div>
- <div class="lensbadges">${d.l.includes('h')?`<span class="who joe">${L.lensJ}</span>`:''}${d.l.includes('e')?`<span class="who drk">${L.lensK}</span>`:''}</div>
+ ${d.l?`<div class="lensbadges">${d.l.includes('h')?`<span class="who joe">${L.lensJ}</span>`:''}${d.l.includes('e')?`<span class="who drk">${L.lensK}</span>`:''}</div>`:''}
  <h3>${esc(ti)}</h3><p>${esc(body)}</p>
  <h4>${L.tryH}</h4><div class="try">${esc(tr)}</div>
  ${route}
  <h4>${L.endsH}</h4><div class="ends">${[e.a,e.b].map(n=>`<button data-n="${n.id}"><b><i style="background:${n.c}"></i>${esc(name(n))}</b>${esc(desc(n))}</button>`).join('')}</div>
  <h4>${L.ckH}</h4>${lens}
  ${d.p?`<button class="btn gold bodylink" data-p="${d.p}">${esc(L.body.replace('{p}',bodyName(d.p)))} →</button>`:''}
- <h4>${L.srcH}</h4><ul class="srcs">${d.s.map(srcLine).join('')}</ul>
- <p class="note">${L.disc}${ck?' '+L.lensNote:''}</p>`;
+ ${d.s.length?`<h4>${L.srcH}</h4><ul class="srcs">${d.s.map(srcLine).join('')}</ul>`:''}`;
  pop.scrollTop=0;
 }
 pop.addEventListener('click',ev=>{
@@ -346,7 +357,7 @@ function frame(now){
   if(e===hover||e===sel) return;
   const on=edgeOn(e); let al=on?(focus?.75:.26):(lensOk(e)?.035:.02);
   const inLens=ck&&e.d.c.includes(ck);
-  if(ck&&!focus&&on) al=inLens?.55:.1;
+  if(ck&&!focus&&on) al=inLens?.6:.025;
   if(hoverNode&&on&&(e.a===hoverNode||e.b===hoverNode)) al=.8;
   const [ax,ay]=e.a.sxy,[bx,by]=e.b.sxy;
   const gr=ctx.createLinearGradient(ax,ay,bx,by);
