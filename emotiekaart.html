@@ -51,6 +51,9 @@ body{overflow:hidden}
 .stim .up .si{background:rgba(255,99,99,.18);color:#ff8a8a}.stim .up b{color:#ff8a8a}
 .stim .down .si{background:rgba(95,156,240,.18);color:#8db8ff}.stim .down b{color:#8db8ff}
 .stim .steer .si{background:rgba(63,191,138,.18);color:#6fdcae}.stim .steer b{color:#6fdcae}
+.hudt{display:none;align-items:center;gap:6px;flex:none;min-height:40px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--edge);font:700 13px Manrope,sans-serif;color:var(--ink)}
+.hudt[aria-expanded=true]{background:var(--ink);color:#120d18}
+.hudt.dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
 .ac li em{font-style:normal;color:var(--mute);font-size:12px;margin-left:4px}
 /* legenda */
 .legend{position:absolute;left:14px;bottom:14px;z-index:4;display:flex;flex-wrap:wrap;gap:6px 14px;max-width:min(820px,70%);font-size:12px;color:var(--mute);padding:8px 12px;border-radius:14px;background:rgba(10,9,16,.6);border:1px solid var(--edge)}
@@ -163,11 +166,31 @@ body{overflow:hidden}
  .ck{font-size:9.5px;padding:2px 0}
  .ck i{width:18px;height:18px}
  .ck .who{display:none}
- .hud{top:8px;padding:10px;border-radius:16px}
+ .hud{top:8px;padding:8px;border-radius:16px;width:calc(100% - 16px)}
+ .hrow{flex-wrap:nowrap;gap:6px}
+ .modes{flex:1 1 210px;display:flex}
+ .modes button{flex:1;padding:4px 6px}
+ .hudt{display:inline-flex}
+ .hud:not(.open) #qtype,.hud:not(.open) .ask{display:none}
+ .hud:not(.open):not(.busy) .status{display:none}
+ .hud.open .hrow{flex-wrap:wrap}
+ .hud.open #qtype{order:3;flex:1 1 100%;display:flex}
+ .hud.open #qtype button{flex:1}
+ .hud.open{box-shadow:0 20px 60px rgba(0,0,0,.75);background:rgba(14,12,22,.96)}
+ .hud.open .ask{display:flex}
+ .status{margin-top:6px;font-size:12.5px;line-height:1.4;min-height:0}
+ .filt{margin-top:6px;font-size:12px;max-width:100%}
  .ask{font-size:14px;gap:6px}
  .ac{flex:1 1 130px}
  .legend{display:none}
- .pop{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:auto;max-height:58dvh}
+ .pop{position:fixed;left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:min(72dvh,620px);border-radius:22px 22px 0 0;border-bottom:0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:45}
+ .pop::before{content:"";position:sticky;top:-10px;display:block;width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);margin:-8px auto 8px}
+ .emos{max-height:34dvh;overflow:auto;overscroll-behavior:contain}
+ .emos .eh{position:sticky;top:-8px;z-index:1;margin:-8px -10px 8px;padding:8px 10px 6px;background:rgba(14,12,22,.96)}
+ .er{flex-wrap:wrap;overflow:visible;gap:6px}
+ .er small{flex-basis:100%;margin:0 0 2px}
+ .ec{min-height:32px;padding:4px 11px;font-size:12.5px}
+ .ck span.l{font-size:9px;line-height:1.05;padding:1px 2px;-webkit-hyphens:manual;hyphens:manual}
 }
 </style>
 </head>
@@ -179,6 +202,7 @@ body{overflow:hidden}
    <div class="hrow">
     <div class="seg modes" role="group" id="modes"></div>
     <div class="seg" role="group" id="qtype"></div>
+    <button class="hudt" id="hudT" type="button" aria-expanded="false" aria-controls="ask"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="hudTl">Zoeken</span></button>
    </div>
    <div class="ask" id="ask"></div>
    <div class="status" id="status" aria-live="polite"></div>
