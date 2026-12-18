@@ -8,6 +8,7 @@ ui:{
  all:'All emotions',back:'Back',center:'How do you feel?',
  tpRoot:'Start with the core emotion that comes closest, then click through to the word that best fits the past two weeks.',
  tpPick:'Does this word fit? Choose it below, or click on for a more precise word.',
+ tpPickEnd:'Does this word fit? Choose it below. If it does not fit, click another word in the wheel.',
  tpDeeper:'Choose a more precise word.',
  tpOk:'This is my emotion: {e}',
  rootH:'Where do you start?',

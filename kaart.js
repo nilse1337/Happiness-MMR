@@ -422,9 +422,31 @@ function placePop(){
  let x=mx-w/2, y, mh=full;
  const below=H-(my+22)-12, above=my-22-top0+30;
  if(selN){ mh=Math.min(full,H-top0-10); y=Math.max(top0-20,Math.min(H-mh-10,my-Math.min(pop.scrollHeight,mh)/2)); x=mx+44+w<Wv-10?mx+44:mx-44-w; }
- else if(below>=Math.min(full,300)){ y=my+22; mh=Math.min(full,below); }
- else if(above>=Math.min(full,300)){ mh=Math.min(full,above); y=my-22-Math.min(pop.scrollHeight,mh); }
- else { mh=Math.min(full,H-top0-10); y=Math.max(top0-20,Math.min(H-mh-10,my-mh/2)); x=mx+30+w<Wv-10?mx+30:mx-30-w; }
+ else {
+  /* zoek een plek naast de verbinding: zo min mogelijk overlap met lijn en bolletjes */
+  const [ax,ay]=toScreen(sel.a.cx,sel.a.cy), [bx,by]=toScreen(sel.b.cx,sel.b.cy);
+  const hMax=Math.min(full,H-top0-10), hh=Math.min(pop.scrollHeight||hMax,hMax), g=26, yMin=top0-20;
+  const clampY=y=>Math.max(yMin,Math.min(H-hh-10,y)), clampX=x=>Math.max(10,Math.min(Wv-w-10,x));
+  const X0=Math.min(ax,bx), X1=Math.max(ax,bx), Y0=Math.min(ay,by), Y1=Math.max(ay,by), cands=[];
+  [mx+g,mx-g-w,X1+g,X0-g-w].forEach(cx=>cands.push([cx,my-hh/2,hh]));
+  [mx-w/2,mx+g,mx-g-w,X1+g,X0-g-w].forEach(cx=>{
+   [my+g,Y1+g].forEach(cy=>cands.push([cx,cy,Math.min(hh,H-10-cy)]));
+   [my-g,Y0-g].forEach(cb=>{const h=Math.min(hh,cb-yMin); cands.push([cx,cb-h,h]);});
+  });
+  let best=null;
+  cands.forEach(([cx,cy,h],k)=>{
+   if(h<Math.min(240,hh)) return;
+   const x0=clampX(cx), y0=Math.max(yMin,Math.min(H-h-10,cy)), x1=x0+w, y1=y0+h, pad=14;
+   const inR=(px,py,q)=>px>x0-q&&px<x1+q&&py>y0-q&&py<y1+q;
+   let sc=k*.05+(hh-h)*.03; for(let i=0;i<=40;i++){const t=i/40; if(inR(ax+(bx-ax)*t,ay+(by-ay)*t,pad)) sc+=10;}
+   if(inR(ax,ay,30)) sc+=200; if(inR(bx,by,30)) sc+=200;
+   sc+=Math.hypot(x0+w/2-mx,y0+h/2-my)*.02;
+   if(!best||sc<best.sc) best={sc,x:x0,y:y0,h};
+  });
+  if(!best) best={x:clampX(mx+g),y:clampY(my-hh/2),h:hh};
+  x=best.x; y=best.y; mh=best.h<hh?best.h:hMax;
+  if(y+mh>H-10) mh=H-10-y;
+ }
  x=Math.max(10,Math.min(Wv-w-10,x));
  if(Math.abs(x-popXY[0])>.5||Math.abs(y-popXY[1])>.5||popXY[2]!==mh){popXY=[x,y,mh]; pop.style.left=x+'px'; pop.style.top=y+'px'; pop.style.maxHeight=mh+'px';}
 }
@@ -453,7 +475,7 @@ function pick(x,y){
  N.forEach(n=>{ if(nodeAlpha(n)<.5) return; const [sx,sy]=n.sxy; const d=Math.hypot(x-sx,y-sy); if(d<RAD(n)*view.z**.5+(mob()?12:6)&&d<bd){bd=d;best={n};} });
  if(best) return best;
  const tol=mob()?14:9; bd=tol;
- EDG.forEach(e=>{ if(!edgeOn(e)) return; const d=segDist(x,y,e.a.sxy[0],e.a.sxy[1],e.b.sxy[0],e.b.sxy[1]); if(d<bd){bd=d;best={e};} });
+ EDG.forEach(e=>{ if(!edgeOn(e)) return; if(!focus&&ck&&!ckOn(e)) return; if(!focus&&emo&&!emoOn(e)) return; const d=segDist(x,y,e.a.sxy[0],e.a.sxy[1],e.b.sxy[0],e.b.sxy[1]); if(d<bd){bd=d;best={e};} });
  return best;
 }
 cv.addEventListener('pointermove',ev=>{
@@ -492,6 +514,7 @@ cv.addEventListener('click',ev=>{
  else if(p&&p.n){qtype='hood'; qx.id=p.n.id; texts(); runQuery(); selectNode(p.n);}
  else if(sel||selN) hidePop();
 });
+document.addEventListener('pointerdown',ev=>{ if(!(sel||selN)||mob()) return; const t=ev.target; if(t===cv||pop.contains(t)||t.closest('#side')) return; hidePop(); });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ if(side.classList.contains('on')) $('sideX').click(); else hidePop(); }});
 
 /* ---------- tekenen ---------- */

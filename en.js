@@ -409,3 +409,51 @@ L.en.MQ=[
 'Nothing is wrong with you. You are feeling something heavy, and that is okay.',
 'Today you only need to breathe and do one small thing. That is enough.'
 ];
+
+/* ===== Autism-friendly version of the test (same questions, order and answer meaning as the standard version) ===== */
+{
+const F=['Almost every day (12 to 14 of the 14 days)','Often (8 to 11 of the 14 days)','Sometimes (4 to 7 of the 14 days)','Rarely (1 to 3 of the 14 days)','Never (0 days)'];
+L.en.QA=[
+['How do you usually feel in the first hour after you wake up?',['Very tired. I can hardly get up.','Tired. Getting up takes a lot of effort.','Not tired and not fresh either.','Fairly rested.','Rested. I want to start the day.'],'Think of most mornings in the past 14 days.'],
+['How much energy do you have during the day to do things?',['Almost none. I do almost nothing.','Little. Starting something is hard.','Some days a lot, other days little.','Usually enough for what I need to do.','A lot. I want to do things.'],'After a busy day or a lot of sensory input, being tired is normal. Look at how it usually is.'],
+['When you think about yourself, how do you usually do that?',['In a mean way. For example: "I can\'t do anything."','Often critical. For example: "That should have been better."','Sometimes critical, sometimes kind.','Usually kind.','Kind. When I am critical of myself, I ask myself what I am worried about.'],'Not everyone hears a voice in their head. This is about what you think about yourself.'],
+['When something goes wrong, what do you usually do?',['I stop. I think there is no point.','I get angry, or I say it is someone else\'s fault.','I feel bad and think about it for a long time (hours or days).','I feel bad for a short time and then carry on.','I look at what happened and what I can change myself.'],'For example: a plan is cancelled, you make a mistake, or something breaks.'],
+['How often do you do something (scrolling, gaming, eating or something else) so you don\'t notice an unpleasant feeling?',F,'This is not about your hobby or interest because you enjoy it, and not about calming down after too much sensory input. It is about doing something so you don\'t have to feel a feeling.'],
+['What do you usually think when you think about the next 3 months?',['I think it will go badly and I can\'t do anything about it.','I worry a lot.','I don\'t know.','I think it can go well.','I am looking forward to it.'],'For example: work, school, housing, money or the people around you.'],
+['How often do you feel understood by the people around you?',['Never, not even when people are with me.','Almost never.','Sometimes.','Usually.','Almost always. With them I don\'t have to act differently from who I am.'],'Feeling understood means: you can say what you think or need, and the other person accepts it. This is about people who matter to you, even if that is only one person. Online contact counts too.'],
+['What do you usually do when you are angry?',['I shout, throw or hit, or I stay angry for days.','I say nothing, until it suddenly comes out loudly later.','Sometimes one, sometimes the other.','I notice I am angry and usually say what I need.','I notice I am angry, know what bothered me and say clearly what I do or don\'t want.'],'You sometimes notice anger in your body first: a hot head, tense muscles or fast breathing.'],
+['When someone else has something you would also like to have, what usually happens?',['I feel worth less and avoid other people.','I get angry, or I say bad things about that person.','I keep comparing myself to that person for a long time (hours or days).','I am happy for that person, even if I find it a bit sad for myself.','I notice what I want myself and do something to get it.'],'For example: a job, a relationship, friends, things, or something that person is good at.'],
+['How often do you think that what you do is important, for yourself or for others?',['Never.','Almost never.','Sometimes.','Usually.','Almost always.'],'For example: work, school, caring for someone or an animal, your hobby or your interest.'],
+['How often do you notice that you like something?',['Never. I feel almost nothing.','Almost never.','Sometimes.','Often.','Almost every day.'],'Small things count too: good food, music, a nice fabric, your interest, an animal or being outside.'],
+['When you feel bad, what do you usually do?',['I try not to notice it, for example by sleeping, eating or gaming.','I act as if it isn\'t there, or I tell myself it is not so bad.','I think about it again and again, and it does not get better.','I think about it to understand where it comes from.','I notice where I feel it in my body. I let it be there for a while, and then it gets less.'],'Feeling bad can also be: restless, tense, tired, empty or irritable. You don\'t need to know exactly which feeling it is.']
+];
+L.en.SQA=[
+['How often do you think something is wrong with you as a person, even when you are alone?',F,'in','This is not about one mistake you make. It is about the feeling that you yourself are not good.'],
+['When you make a mistake, what do you usually think about yourself?',['"I am worthless."','"I am stupid."','"Too bad, that didn\'t go well."','"What can I do differently next time?"','"Everyone makes mistakes. That is normal."'],'in','Choose the sentence that is closest to what you think.'],
+['How much do you think about what other people think of you?',['Almost all day. It decides what I do.','A lot. I am often afraid of what they think.','Sometimes.','A little.','Almost never.'],'out','For example: you practise a conversation beforehand, or after a conversation you think for a long time about what you said.'],
+['How often do you not say what you think, need or feel, because you are afraid the other person will no longer like you?',F,'out','This includes masking: acting differently from who you are, so that you fit in.'],
+['How often are you strongly irritated by something another person does, while you actually do it too?',F,'proj','For example: you are annoyed by someone who is often late, while you are often late too. This is not about sensory things like sound, light or smell.'],
+['When you have an argument or problems with someone, whose fault is it usually, in your opinion?',['Always the other person\'s.','Usually the other person\'s.','I don\'t know.','Both of ours.','I first look at what I did myself and what it does to me.'],'proj','For example: a discussion, someone who is angry with you, or a silence that feels unpleasant.'],
+['When someone tells you what you could do differently, or says they don\'t want something, what do you usually do?',['I feel attacked.','I immediately explain why I am right.','Sometimes one, sometimes the other.','I find it unpleasant, but I can listen.','I listen and look at what is true about it.'],'proj','For example: "Could you speak a bit more quietly?" or "I don\'t want to meet up today."']
+];
+L.en.EA=[
+[22,'Empty or very sad','I had little energy, felt little or was often sad. Things seemed pointless.'],
+[21,'Insecure or worth less','I often thought I was doing something wrong, or that I was worth less than others.'],
+[17,'Angry','I often got angry. For example: a loud voice, a tense jaw or fists, wanting to throw something.'],
+[14,'Worried','I often thought about what could go wrong. My head found it hard to stop, for example when going to sleep.'],
+[11,'Overwhelmed','There was too much at once: tasks, noise, people or changes. I didn\'t know where to start.'],
+[10,'Frustrated','Things did not go the way I wanted or had planned, and that irritated me.'],
+[8,'Bored','I had little to do that I found interesting. The days were dull.'],
+[7,'Calm and content','Things were good enough. I felt calm and didn\'t need much more.'],
+[5,'Hopeful','I thought things would go well and I had plans.'],
+[3,'Enthusiastic','I felt like doing things and had energy to start, for example on my hobby or interest.'],
+[1,'Happy and light','I often felt happy and relaxed. I enjoyed what I did.']
+];
+Object.assign(L.en.ui,{
+modeL:'Version of the test',modeStd:'Standard',modeAut:'Autism-friendly',
+modeInfo:{std:'You can switch to the autism-friendly version at any time. Your answers are kept.',
+ aut:'This version uses literal questions without figures of speech, a fixed time (the past 14 days) and an example or explanation with every question. The last question is a list of descriptions instead of the emotion wheel. You can switch back at any time; your answers are kept.'},
+emoQA:'Which description fits best with how you felt most often in the past 14 days?',
+emoHintA:'Choose what is closest. It does not have to be exact.'
+});
+}
