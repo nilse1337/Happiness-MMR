@@ -18,7 +18,7 @@ const T={
   fam:{shame:'Schaamte en oordeel',anger:'Boosheid',fear:'Angst',sad:'Verdriet',surprise:'Verrassing',light:'Liefde en vreugde',state:'Toestanden'},
   tryH:'Probeer dit',ckH:'Chakra-lens',endsH:'De twee emoties',lensH:'Door de lens van',lensNone:'Lees deze verbinding door een chakra',lensMain:'Deze verbinding leeft vooral hier.',lensOther:'Deze verbinding zit niet vooral hier, maar je kunt haar ook zo lezen.',
 
-  srcH:'Bronnen',tr:'transcript',body:'Bekijk in de lichaamskaart: {p}',route:'Route',close:'Sluiten',
+  srcH:'Bronnen',insH:'Meer inzichten',tr:'transcript',body:'Bekijk in de lichaamskaart: {p}',route:'Route',close:'Sluiten',
   lensJ:'Hart',lensK:'Derde oog',
 
   sideH:'Lichaamskaart',sideFull:'Volledig openen ↗',
@@ -40,7 +40,7 @@ const T={
   fam:{shame:'Shame and judgment',anger:'Anger',fear:'Fear',sad:'Sadness',surprise:'Surprise',light:'Love and joy',state:'States'},
   tryH:'Try this',ckH:'Chakra lens',endsH:'The two emotions',lensH:'Through the lens of',lensNone:'Read this connection through a chakra',lensMain:'This connection mainly lives here.',lensOther:'This connection doesn\'t mainly live here, but you can read it this way too.',
 
-  srcH:'Sources',tr:'transcript',body:'See it on the body map: {p}',route:'Route',close:'Close',
+  srcH:'Sources',insH:'More insights',tr:'transcript',body:'See it on the body map: {p}',route:'Route',close:'Close',
   lensJ:'Heart',lensK:'Third eye',
 
   sideH:'Body map',sideFull:'Open full page ↗',
@@ -335,17 +335,23 @@ const pop=$('pop');
 function selectNode(n){sel=null; selN=n; fillPop(); pop.classList.add('on'); placePop();}
 function select(e){sel=e; selN=null; fillPop(); pop.classList.add('on'); placePop();}
 function hidePop(){pop.classList.remove('on'); sel=null; selN=null;}
-function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':'Joe Hudson';
+function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':s.who==='teal'?'Teal Swan':'Joe Hudson';
  return `<li><span class="who ${s.who}">${who}</span><a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>${s.tr?` · <a href="${s.tr}" target="_blank" rel="noopener">${L.tr}</a>`:''}</li>`;}
 function fillNode(){
  const n=selN, es2=EDG.filter(e=>lensOk(e)&&(e.a===n||e.b===n));
  pop.innerHTML=`<button class="x" aria-label="${L.close}">×</button>
  <div class="pair"><span><i style="background:${n.c}"></i>${esc(L.fam[n.fam]||'')}</span></div>
  <h3>${esc(name(n))}</h3><p>${esc(desc(n))}</p>
+ ${insHTML(n)}
  ${guideHTML({a:n,b:n})}
  <h4>${L.nConn} (${es2.length})</h4>
  ${es2.length?`<div class="cklist">${es2.map(e=>{const o=e.a===n?e.b:e.a; return `<button class="chip" data-ed="${e.i}"><i style="background:${o.c}"></i>${esc(name(o))}</button>`;}).join('')}</div>`:`<p class="note">${L.nNone}</p>`}`;
  pop.scrollTop=0;
+}
+function insHTML(n){
+ const I=(K.ins||{})[n.id]; if(!I) return '';
+ const ks=[...new Set(I.map(x=>x[2]))].filter(k=>K.src[k]);
+ return `<h4>${L.insH}</h4><ul class="ins">${I.map(x=>`<li>${esc(lang==='en'?x[1]:x[0])}</li>`).join('')}</ul>${ks.length?`<details class="isrc"><summary>${L.srcH}</summary><ul class="srcs">${ks.map(srcLine).join('')}</ul></details>`:''}`;
 }
 function guideHTML(e){
  const G=K.guide||{}, k=[e.a.id,e.b.id].find(x=>G[x]), g=(G[k||'_body']||{})[lang];
