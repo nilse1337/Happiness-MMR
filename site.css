@@ -82,8 +82,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .qx[hidden]{display:none}
 #test.aut .opts button{font-size:17px;line-height:1.5}
 #test.aut *{transition:none!important;animation:none!important}
-.opts.emoa button{display:grid;gap:2px}
-.opts.emoa button span{color:var(--mute);font-size:15px}
+/* Uitleg per emotie (autismevriendelijk) */
+.whelp{margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(169,120,234,.1);border:1px solid rgba(169,120,234,.3);font-size:15px;line-height:1.5;text-align:left}
+.whelp dt{font-weight:700;color:var(--gold);font-size:13px;letter-spacing:.02em;margin-top:8px}
+.whelp dt:first-child{margin-top:0}
+.whelp dd{margin:2px 0 0}
+.whroot{display:grid;gap:8px;margin-top:12px}
+.opts .tpick .whroot button,.whroot button{display:block;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--edge);border-left:4px solid var(--c);background:rgba(255,255,255,.03);color:var(--ink);font-size:14px;line-height:1.45;cursor:pointer}
+.whroot b{display:block;font-size:15px;margin-bottom:2px}
 .opts{display:grid;gap:10px}
 .opts button{background:rgba(255,255,255,.04);color:var(--ink);text-align:left;padding:13px 18px;border:1px solid var(--edge);font-size:16px;line-height:1.4}
 .opts button.sel{border-color:var(--gold);background:rgba(242,210,92,.08)}

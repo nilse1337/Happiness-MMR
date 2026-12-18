@@ -136,13 +136,8 @@ function render(){
     $('q').textContent=q[0];
     o.className='opts';
     o.innerHTML=q[1].map((t,i)=>`<button data-v="${i}" class="${ans[step]===i?'sel':''}">${esc(t)}</button>`).join('');
-  } else if(aut()){
-    /* Autismevriendelijk: een lijst met concrete omschrijvingen in plaats van het wiel */
-    $('q').textContent=U.emoQA;
-    o.className='opts emoa';
-    o.innerHTML=D.EA.map(([r,t,d])=>`<button data-v="${r}" class="${ans[step]===r?'sel':''}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
   } else {
-    $('q').textContent=U.emoQ;
+    $('q').textContent=aut()?U.emoQA:U.emoQ; /* autismevriendelijk: wiel met uitleg bij elke emotie (wheel-help.js) */
     o.className='opts';
     if(window.HMMRW) HMMRW.picker(o); /* emotiewiel (wheel.js); geen emotie voorgeselecteerd */
   }

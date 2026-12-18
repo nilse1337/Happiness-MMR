@@ -90,20 +90,20 @@ function rankBtn(n){ return n?`<button class="wrank" data-e="${n}">${fill(U.rank
 function info(){
   let h='';
   if(!path.length){
-    h=`<h3>${U.rootH}</h3><p>${U.rootP}</p>`+chips(segs(path))+`<p class="wnote">${U.rootTip}</p>`;
+    h=`<h3>${U.rootH}</h3><p>${U.rootP}</p>`+chips(segs(path))+`<p class="wnote">${U.rootTip}</p>`+helpHtml(path);
   } else {
     const k=core(path[0]), C=T.C[k.k];
     const head=`<div class="wtag" style="--c:${k.c}">${esc(trail(path))}</div>`;
     if(path.length===1){
       const cope=W.arch.map((a,i)=>a.core===k.k?T.A[i].n+' ('+T.A[i].c+')':null).filter(Boolean);
-      h=head+`<h3>${esc(k[lang])}</h3><p>${C[0]}</p>`
+      h=head+`<h3>${esc(k[lang])}</h3><p>${C[0]}</p>`+helpHtml(path)
        +`<h4>${U.needs}</h4><p class="wneeds">${needsOf(path).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`
        +`<h4>${U.body}</h4><p>${C[1]}</p>`
        +(cope.length?`<h4>${U.cope}</h4><p>${cope.map(esc).join(', ')}</p>`:'')
        +`<h4>${U.deeper}</h4>`+chips(segs(path));
     } else {
       const m=k.m[path[1]], desc=T.M[k.k][path[1]];
-      h=head+`<h3>${esc(name(path))}</h3><p>${desc}</p>`
+      h=head+`<h3>${esc(name(path))}</h3><p>${desc}</p>`+helpHtml(path)
        +`<h4>${U.needs}</h4><p class="wneeds">${needsOf(path).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`;
       if(path.length===2) h+=`<h4>${U.deeper}</h4>`+chips(segs(path));
       else {
@@ -241,10 +241,18 @@ function drawPicker(){
   const deeper=tpath.length<3&&segs(tpath).length>0; /* op het diepste niveau is er niets meer om verder te klikken */
   const side=(tpath.length?`<div class="wtag" style="--c:${core(tpath[0]).c}">${esc(trail(tpath))}</div>`:'')
     +`<p class="wnote tphint">${!tpath.length?U.tpRoot:r?(deeper?U.tpPick:U.tpPickEnd):U.tpDeeper}</p>`
-    +(tpath.length<3?chips(segs(tpath)):'')
+    +helpHtml(tpath)
+    +(tpath.length<3&&(tpath.length||!(window.WH&&WH.aut()))?chips(segs(tpath)):'') /* in de wortel toont de uitleg de hoofdemoties al */
     +(r?`<button class="cta tpok${done?' sel':''}" data-v="${r}" data-tp="${tpath.join(',')}">${esc(fill(U.tpOk,{e:lab}))}</button>`:'');
   tEl.innerHTML=`<div class="tpick"><div class="wnav"><button class="ghost sm" data-tback${tpath.length?'':' disabled'}>← ${esc(U.back)}</button><div class="wcrumbs">${crumbHtml(tpath)}</div></div>`
     +`<div class="tpgrid"><svg class="wsvg tpsvg" viewBox="-205 -205 410 410" role="group" aria-label="${esc(U.wheelH)}">${wheelHtml(tpath)}</svg><div class="tpside" aria-live="polite">${side}</div></div></div>`;
+}
+/* Autismevriendelijk: vaste uitleg bij elke emotie (wheel-help.js) */
+function helpHtml(p){
+  if(!window.WH||!WH.aut()) return '';
+  if(p.length) return WH.html(WH.key(p),lang);
+  const u=WH.ui[lang]||WH.ui.nl, H=WH[lang]||WH.nl;
+  return `<p class="wnote">${u.rootHelp}</p><div class="whroot">${W.wheel.map((k,i)=>`<button data-p="${i}" style="--c:${k.c}"><b>${esc(k[lang])}</b>${H[k.k][0]} ${H[k.k][2]}</button>`).join('')}</div>`;
 }
 function tgo(p,focus){
   tpath=p; drawPicker();

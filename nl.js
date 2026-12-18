@@ -433,7 +433,7 @@ L.nl.QA=[
 ['Als iemand anders iets heeft wat jij ook graag wilt, wat doe je dan meestal?',['Ik denk dat ik minder waard ben en ga mensen uit de weg.','Ik word boos, of ik zeg slechte dingen over die persoon.','Ik vergelijk mezelf daarna nog lang (uren of dagen) met die persoon.','Ik denk: goed voor die persoon. Daarna ga ik verder met mijn eigen dingen.','Ik merk wat ik zelf wil en doe iets om dat te krijgen.'],'Bijvoorbeeld: een baan, een relatie, vrienden, spullen of iets wat die persoon goed kan.'],
 ['Hoe vaak doe je iets waarvan je weet dat het nut heeft, voor jezelf of voor anderen?',['Nooit.','Bijna nooit.','Soms.','Meestal.','Bijna elke dag.'],'Bijvoorbeeld: werk, school, zorgen voor iemand of een dier, je huishouden, je hobby of je interesse.'],
 ['Hoe vaak doe je iets omdat je het fijn vindt?',['Nooit. Er is niets wat ik graag doe.','Bijna nooit.','Soms.','Vaak.','Bijna elke dag.'],'Kleine dingen tellen ook: lekker eten, muziek, een fijne stof, je interesse, een dier of buiten zijn.'],
-['Als het niet goed met je gaat, wat doe je dan meestal?',['Ik probeer er niet aan te denken, bijvoorbeeld door te slapen, te eten of te gamen.','Ik ga door alsof er niets is, of ik zeg tegen mezelf dat het meevalt.','Ik denk er steeds opnieuw over na, en het wordt niet beter.','Ik denk erover na om te begrijpen wat de oorzaak is.','Ik neem rust, let op signalen van mijn lijf (bijvoorbeeld spanning of moeheid) en doe wat helpt. Daarna gaat het beter.'],'Dat het niet goed gaat, kun je merken aan wat je doet: slecht slapen, anders eten, sneller geïrriteerd zijn, dingen niet afkrijgen of je terugtrekken. Je hoeft niet te weten welk gevoel het is.']
+['Als het niet goed met je gaat, wat doe je dan meestal?',['Ik probeer er niet aan te denken, bijvoorbeeld door te slapen, te eten of te gamen.','Ik ga door alsof er niets is, of ik zeg tegen mezelf dat het meevalt.','Ik denk er steeds opnieuw over na, en het wordt niet beter.','Ik denk erover na om te begrijpen wat de oorzaak is.','Ik neem rust, let op signalen van mijn lijf (bijvoorbeeld spanning of moeheid) en doe wat helpt. Daarna gaat het beter.'],'Dat het niet goed gaat, kun je merken aan wat je doet: slecht slapen, anders eten, sneller geïrriteerd zijn, dingen niet afkrijgen of je terugtrekken. Welk gevoel erbij hoort, zoek je in de laatste vraag uit; daar krijg je hulp bij.']
 ];
 /* [vraag, antwoorden, dimensie, uitleg] */
 L.nl.SQA=[
@@ -445,25 +445,11 @@ L.nl.SQA=[
 ['Als je ruzie of problemen hebt met iemand, aan wie ligt het dan volgens jou meestal?',['Altijd aan de ander.','Meestal aan de ander.','Dat weet ik niet.','Aan ons allebei.','Ik kijk eerst wat ik zelf heb gedaan of gezegd.'],'proj','Bijvoorbeeld: een discussie, iemand die boos op je is, of een stilte die vervelend is.'],
 ['Als iemand zegt wat je anders kunt doen, of zegt dat die iets niet wil, wat doe je dan meestal?',['Ik denk dat de ander mij aanvalt. Ik word boos of ga weg.','Ik ga meteen uitleggen waarom ik gelijk heb.','Soms het een, soms het ander.','Ik vind het niet leuk, maar ik luister.','Ik luister en kijk wat ervan klopt.'],'proj','Bijvoorbeeld: "Wil je wat zachter praten?" of "Ik wil vandaag niet afspreken."']
 ];
-/* Laatste vraag zonder wiel: [rank, naam, omschrijving], van zwaar naar licht */
-L.nl.EA=[
-[22,'Leeg of heel verdrietig','Ik deed weinig, had nergens zin in en zag het nut van dingen niet. Soms huilde ik, of merkte ik bijna niets.'],
-[21,'Onzeker of minder waard','Ik dacht vaak dat ik iets fout deed, of dat ik minder waard was dan anderen.'],
-[17,'Boos','Ik werd vaak boos. Bijvoorbeeld: harder praten, gespannen kaken of vuisten, iets willen gooien.'],
-[14,'Bezorgd','Ik dacht vaak aan wat er mis kan gaan. Mijn hoofd stopte moeilijk, bijvoorbeeld bij het slapengaan.'],
-[11,'Overweldigd','Er was te veel tegelijk: taken, geluid, mensen of veranderingen. Ik wist niet waar ik moest beginnen.'],
-[10,'Gefrustreerd','Dingen gingen niet zoals ik wilde of had gepland, en daar ergerde ik me aan.'],
-[8,'Verveeld','Ik had weinig te doen dat ik interessant vond. De dagen waren saai.'],
-[7,'Rustig en tevreden','Het ging goed genoeg. Ik deed mijn dingen en had niet veel extra nodig.'],
-[5,'Hoopvol','Ik dacht dat dingen goed zouden gaan en ik had plannen.'],
-[3,'Enthousiast','Ik begon graag aan dingen, bijvoorbeeld aan mijn hobby of interesse.'],
-[1,'Blij en licht','Ik deed vaak dingen die ik fijn vond en lachte vaak.']
-];
 Object.assign(L.nl.ui,{
 modeL:'Versie van de test',modeStd:'Standaard',modeAut:'Autismevriendelijk',
 modeInfo:{std:'Je kunt op elk moment wisselen naar de autismevriendelijke versie. Je antwoorden blijven bewaard.',
- aut:'Deze versie vraagt naar wat je doet en denkt, niet naar wat je voelt. De vragen zijn letterlijk en zonder beeldspraak, met een vaste tijd (de afgelopen 14 dagen) en een voorbeeld of uitleg bij elke vraag. De laatste vraag is een lijst met omschrijvingen in plaats van het emotiewiel. Je kunt op elk moment terugwisselen; je antwoorden blijven bewaard.'},
-emoQA:'Welke omschrijving past het best bij jouw afgelopen 14 dagen?',
-emoHintA:'Kijk vooral naar wat je deed en dacht. Kies wat er het meest op lijkt; het hoeft niet precies te kloppen.'
+ aut:'De vragen zijn letterlijk en zonder beeldspraak, met een vaste tijd (de afgelopen 14 dagen) en een voorbeeld of uitleg bij elke vraag. Ze vragen naar wat je doet en denkt. Bij de laatste vraag kies je je gevoel in het emotiewiel, met bij elke emotie uitleg: wat je in je lijf merkt, wanneer het vaak komt en een vergelijking. Je kunt op elk moment terugwisselen; je antwoorden blijven bewaard.'},
+emoQA:'Welke emotie herken je het meest van de afgelopen 14 dagen?',
+emoHintA:'Begin bij de hoofdemotie die er het meest op lijkt en klik dan verder. Bij elke emotie staat wat je in je lijf merkt, wanneer het vaak komt en een vergelijking. Kies wat het meest klopt; het hoeft niet precies te zijn.'
 });
 }

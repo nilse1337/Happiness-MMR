@@ -426,7 +426,7 @@ L.en.QA=[
 ['When someone else has something you would also like to have, what do you usually do?',['I think I am worth less and avoid people.','I get angry, or I say bad things about that person.','I keep comparing myself to that person for a long time (hours or days).','I think: good for them. Then I carry on with my own things.','I notice what I want myself and do something to get it.'],'For example: a job, a relationship, friends, things, or something that person is good at.'],
 ['How often do you do something that you know is useful, for yourself or for others?',['Never.','Almost never.','Sometimes.','Usually.','Almost every day.'],'For example: work, school, caring for someone or an animal, your household, your hobby or your interest.'],
 ['How often do you do something because you enjoy it?',['Never. There is nothing I like doing.','Almost never.','Sometimes.','Often.','Almost every day.'],'Small things count too: good food, music, a nice fabric, your interest, an animal or being outside.'],
-['When things are not going well with you, what do you usually do?',['I try not to think about it, for example by sleeping, eating or gaming.','I carry on as if nothing is wrong, or I tell myself it is not so bad.','I think about it again and again, and it does not get better.','I think about it to understand what the cause is.','I rest, pay attention to signals from my body (for example tension or tiredness) and do what helps. Then it gets better.'],'You can notice things are not going well by what you do: sleeping badly, eating differently, getting irritated faster, not finishing things or withdrawing. You don\'t need to know which feeling it is.']
+['When things are not going well with you, what do you usually do?',['I try not to think about it, for example by sleeping, eating or gaming.','I carry on as if nothing is wrong, or I tell myself it is not so bad.','I think about it again and again, and it does not get better.','I think about it to understand what the cause is.','I rest, pay attention to signals from my body (for example tension or tiredness) and do what helps. Then it gets better.'],'You can notice things are not going well by what you do: sleeping badly, eating differently, getting irritated faster, not finishing things or withdrawing. You will find out which feeling belongs to it in the last question; you get help there.']
 ];
 L.en.SQA=[
 ['How often do you think something is wrong with you as a person, even when you are alone?',F,'in','This is not about one mistake you make. It is about the thought that you yourself are not good.'],
@@ -437,24 +437,11 @@ L.en.SQA=[
 ['When you have an argument or problems with someone, whose fault is it usually, in your opinion?',['Always the other person\'s.','Usually the other person\'s.','I don\'t know.','Both of ours.','I first look at what I did or said myself.'],'proj','For example: a discussion, someone who is angry with you, or an unpleasant silence.'],
 ['When someone tells you what you could do differently, or says they don\'t want something, what do you usually do?',['I think they are attacking me. I get angry or leave.','I immediately explain why I am right.','Sometimes one, sometimes the other.','I don\'t like it, but I listen.','I listen and look at what is true about it.'],'proj','For example: "Could you speak a bit more quietly?" or "I don\'t want to meet up today."']
 ];
-L.en.EA=[
-[22,'Empty or very sad','I did little, didn\'t feel like anything and didn\'t see the point of things. Sometimes I cried, or noticed almost nothing.'],
-[21,'Insecure or worth less','I often thought I was doing something wrong, or that I was worth less than others.'],
-[17,'Angry','I often got angry. For example: talking louder, a tense jaw or fists, wanting to throw something.'],
-[14,'Worried','I often thought about what could go wrong. My head found it hard to stop, for example when going to sleep.'],
-[11,'Overwhelmed','There was too much at once: tasks, noise, people or changes. I didn\'t know where to start.'],
-[10,'Frustrated','Things did not go the way I wanted or had planned, and that annoyed me.'],
-[8,'Bored','I had little to do that I found interesting. The days were dull.'],
-[7,'Calm and content','Things were good enough. I did my things and didn\'t need much more.'],
-[5,'Hopeful','I thought things would go well and I had plans.'],
-[3,'Enthusiastic','I liked starting things, for example my hobby or interest.'],
-[1,'Happy and light','I often did things I enjoyed and laughed often.']
-];
 Object.assign(L.en.ui,{
 modeL:'Version of the test',modeStd:'Standard',modeAut:'Autism-friendly',
 modeInfo:{std:'You can switch to the autism-friendly version at any time. Your answers are kept.',
- aut:'This version asks about what you do and think, not what you feel. The questions are literal and without figures of speech, with a fixed time (the past 14 days) and an example or explanation with every question. The last question is a list of descriptions instead of the emotion wheel. You can switch back at any time; your answers are kept.'},
-emoQA:'Which description fits your past 14 days best?',
-emoHintA:'Look mainly at what you did and thought. Choose what is closest; it does not have to be exact.'
+ aut:'The questions are literal and without figures of speech, with a fixed time (the past 14 days) and an example or explanation with every question. They ask about what you do and think. In the last question you choose your feeling in the emotion wheel, with an explanation for every emotion: what you notice in your body, when it often comes and a comparison. You can switch back at any time; your answers are kept.'},
+emoQA:'Which emotion have you recognised most over the past 14 days?',
+emoHintA:'Start with the main emotion that is closest and click further. Every emotion shows what you notice in your body, when it often comes and a comparison. Choose what fits best; it does not have to be exact.'
 });
 }
