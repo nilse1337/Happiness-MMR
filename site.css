@@ -261,7 +261,9 @@ button:disabled{opacity:.4;cursor:default}
 @media(max-width:640px){
  body{font-size:15.5px}
  nav .wrap{flex-wrap:wrap;padding:8px 16px}
- nav .links{order:3;width:100%;justify-content:flex-start;border-top:1px solid var(--edge);padding-top:2px}
+ nav .links{order:3;width:100%;justify-content:flex-start;border-top:1px solid var(--edge);padding-top:2px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:18px}
+ nav .links::-webkit-scrollbar{display:none}
+ nav .links a{flex:none;white-space:nowrap}
  nav .links a{padding:8px 4px}
  .brand{font-size:17px}
  .lang button{padding:6px 9px}

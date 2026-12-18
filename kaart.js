@@ -7,7 +7,7 @@ const T={
  nl:{title:'Emotiekaart · Happiness MMR',modes:[['all','Algemeen','alles'],['h','Hart','voelen'],['e','Derde oog','doorzien']],
   q:[['pair','Relatie'],['hood','Netwerk']],
   pair:['Ik wil de relatie tussen','en','weten.'],hood:['Welke connecties heeft','?'],ph:'typ een emotie',
-  clear:'Wissen',lens:'Lens',filtOn:'Je kijkt door',stimH:'Prikkels',stim:['Bij meer prikkels','Bij minder prikkels','Zo stuur je bij'],filtN:'verbindingen',filtX:'Filter weghalen',
+  clear:'Wissen',search:'Zoeken',lens:'Lens',filtOn:'Je kijkt door',stimH:'Prikkels',stim:['Bij meer prikkels','Bij minder prikkels','Zo stuur je bij'],filtN:'verbindingen',filtX:'Filter weghalen',
   stAll:'<b>{n}</b> emoties en <b>{m}</b> verbindingen. Beweeg over een lijntje en klik om het te openen, of klik op een bolletje voor het netwerk eromheen.',
   stMode:'Lens <b>{l}</b>: {m} verbindingen.',
   stPair:'Route van <b>{a}</b> naar <b>{b}</b>: {s}.',stDirect:'een directe verbinding',stSteps:'{k} stappen',
@@ -29,7 +29,7 @@ const T={
  en:{title:'Emotion map · Happiness MMR',modes:[['all','General','everything'],['h','Heart','feeling'],['e','Third eye','seeing through']],
   q:[['pair','Relation'],['hood','Network']],
   pair:['I want to know the relation between','and','.'],hood:['Which connections does','have?'],ph:'type an emotion',
-  clear:'Clear',lens:'Lens',filtOn:'You are looking through',stimH:'Stimulation',stim:['With more stimulation','With less stimulation','How to steer'],filtN:'connections',filtX:'Remove filter',
+  clear:'Clear',search:'Search',lens:'Lens',filtOn:'You are looking through',stimH:'Stimulation',stim:['With more stimulation','With less stimulation','How to steer'],filtN:'connections',filtX:'Remove filter',
   stAll:'<b>{n}</b> emotions and <b>{m}</b> connections. Hover a line and click to open it, or click a dot for the network around it.',
   stMode:'Lens <b>{l}</b>: {m} connections.',
   stPair:'Route from <b>{a}</b> to <b>{b}</b>: {s}.',stDirect:'a direct connection',stSteps:'{k} steps',
@@ -77,6 +77,8 @@ function emoItem(lv,c,m,l){
  const Lf=M[3][l], own=wordNode(Lf[1],Lf[0]);
  return {nm:lang==='nl'?Lf[1]:Lf[0],c:w.c,node:own||mid,txt:own?desc(own):WT.M[w.k][m]};
 }
+/* lange namen netjes afbreken in de smalle onderbalk */
+const hy=s=>esc(s).replace(/^(Zonne)(vlecht)$/,'$1&shy;$2').replace(/^(Heilig)(been)$/,'$1&shy;$2');
 const bodyName=id=>{const b=K.body.find(x=>x.id===id);return b?b[lang][0]:id;};
 
 /* ---------- layout (vaste seed, zodat de kaart altijd hetzelfde oogt) ---------- */
@@ -117,19 +119,32 @@ const params=new URLSearchParams(location.search);
 
 /* ---------- canvas ---------- */
 const cv=$('cv'), ctx=cv.getContext('2d'), stage=$('stage'), hud=$('hud');
-let W=0,H=0,DPR=1, top0=150;
+let W=0,H=0,DPR=1, top0=150, topT=150, top0Set=false;
+/* zoom en verschuiven (knijpen op mobiel, scrollen met de muis) */
+const view={z:1,x:0,y:0};
 function resize(){
  DPR=Math.min(2,window.devicePixelRatio||1); W=stage.clientWidth; H=stage.clientHeight;
  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
- top0=$('hud').offsetHeight+28;
+ if(!(mob()&&hud.classList.contains('open'))) topT=hud.offsetHeight+(mob()?18:28);
+ if(!top0Set){top0=topT; top0Set=true;}
+ clampView();
 }
 window.addEventListener('resize',()=>{resize();placePop(); if(!emos.hidden) botT=emos.offsetHeight+(mob()?16:24); hideTip();});
 const mob=()=>W<760;
 let inset=0, insetT=0;
 function toScreen(x,y){
  const padX=mob()?34:70, bot=Math.max(mob()?30:120,botE), w=W-inset;
- return [padX+(x+1)/2*(w-padX*2), top0+(y+1)/2*(H-top0-bot)];
+ return [padX+(x+1)/2*(w-padX*2), top0+(y+1)/2*(H-top0-bot)].map((v,k)=>v*view.z+(k?view.y:view.x));
 }
+function clampView(){
+ view.z=Math.max(1,Math.min(4,view.z));
+ if(view.z<=1.001){view.z=1;view.x=0;view.y=0;return;}
+ const sl=40, w=W-inset;
+ view.x=Math.min(sl,Math.max(w-w*view.z-sl,view.x));
+ view.y=Math.min(sl,Math.max(H-H*view.z-sl,view.y));
+}
+function zoomAt(px,py,z){const z0=view.z; view.z=Math.max(1,Math.min(4,z)); const f=view.z/z0; view.x=px-(px-view.x)*f; view.y=py-(py-view.y)*f; clampView();}
+function resetView(){view.z=1;view.x=0;view.y=0;}
 const RAD=n=>(mob()?4:5)+Math.sqrt(n.deg)*(mob()?1.5:2.1);
 
 /* ---------- zichtbaarheid ---------- */
@@ -165,20 +180,28 @@ function runQuery(){
   /* route netjes op een lijn leggen */
   const order=[a]; path.forEach(e=>order.push(order[order.length-1]===e.a?e.b:e.a));
   order.forEach((n,k)=>{const t=order.length>1?k/(order.length-1):.5; n.tx=-.62+t*1.24; n.ty=-.62-Math.sin(t*Math.PI)*.18;});
-  status(); select(path[0]);
+  status(); resetView(); if(mob()) hudOpen(false); select(path[0]);
  } else {
   resetTargets();
   if(!qx.id){focus=null; status(); return;}
   const x=byId[qx.id], es=EDG.filter(e=>lensOk(e)&&(e.a===x||e.b===x));
   const nodes=new Set([x]); es.forEach(e=>{nodes.add(e.a);nodes.add(e.b);});
   focus={type:'hood',x,nodes,edges:new Set(es)};
-  x.tx=0;x.ty=0;
+  x.tx=0;x.ty=0; resetView(); if(mob()) hudOpen(false);
   const nb=[...nodes].filter(n=>n!==x).sort((p,q)=>K.nodes.findIndex(z=>z[0]===p.id)-K.nodes.findIndex(z=>z[0]===q.id));
   nb.forEach((n,k)=>{const a=-Math.PI/2+k/nb.length*Math.PI*2; n.tx=Math.cos(a)*.62; n.ty=Math.sin(a)*.78;});
   status();
  }
 }
+const hudT=$('hudT');
+function hudOpen(on){
+ hud.classList.toggle('open',on); hudT.setAttribute('aria-expanded',String(on));
+ if(on){ const i=hud.querySelector('.ask input'); if(i&&!(qtype==='pair'?qa.id:qx.id)) setTimeout(()=>i.focus(),30); }
+ else resize();
+}
+hudT.addEventListener('click',()=>hudOpen(!hud.classList.contains('open')));
 function status(){
+ hud.classList.toggle('busy',!!focus); hudT.classList.toggle('dot',!!focus);
  const s=$('status'), f=(t,o)=>t.replace(/\{(\w)\}/g,(m,k)=>o[k]);
  if(focus&&focus.type==='pair'){
   s.innerHTML=focus.path.length?f(L.stPair,{a:esc(name(focus.a)),b:esc(name(focus.b)),s:focus.path.length===1?L.stDirect:f(L.stSteps,{k:focus.path.length})}):f(L.stNone,{a:esc(name(focus.a)),b:esc(name(focus.b))});
@@ -238,11 +261,11 @@ function texts(){
  else { ask.append(w(L.hood[0]),acX.el,w(L.hood[1])); }
  const c=document.createElement('button'); c.className='clear'; c.textContent=L.clear; c.onclick=clearAll; ask.append(c);
  acA.sync();acB.sync();acX.sync();
- $('ckH').textContent=L.lens;
+ $('ckH').textContent=L.lens; $('hudTl').textContent=L.search;
  const sw=$('lsw'); sw.setAttribute('aria-checked',String(lensK==='emo')); sw.setAttribute('aria-label',L.lensSw); sw.title=L.lensSw;
  $('lswA').textContent=L.lensCk; $('lswB').textContent=L.lensEmo;
  if(lensK==='emo') $('cks').innerHTML=`<div class="line" style="background:linear-gradient(var(--dir,180deg),${WH.map(w=>w.c).join(',')})"></div>`+WH.map((w,k)=>`<button class="ck" data-e="${k}" style="--c:${w.c}" aria-pressed="${es.c===k}"><i></i><span class="l">${esc(w[lang])}</span></button>`).join('');
- else $('cks').innerHTML='<div class="line"></div>'+K.chakras.map(c=>`<button class="ck" data-k="${c.k}" style="--c:${c.c}" aria-pressed="${ck===c.k}" title="${esc(c[lang][0]+' · '+c[lang][1])}"><i></i><span class="l">${esc(c[lang][0])}</span>${L.ckWho[c.k]?`<span class="who ${c.k==='heart'?'joe':'drk'}">${L.ckWho[c.k]}</span>`:''}</button>`).join('');
+ else $('cks').innerHTML='<div class="line"></div>'+K.chakras.map(c=>`<button class="ck" data-k="${c.k}" style="--c:${c.c}" aria-pressed="${ck===c.k}" title="${esc(c[lang][0]+' · '+c[lang][1])}"><i></i><span class="l">${hy(c[lang][0])}</span>${L.ckWho[c.k]?`<span class="who ${c.k==='heart'?'joe':'drk'}">${L.ckWho[c.k]}</span>`:''}</button>`).join('');
  $('legend').innerHTML=Object.keys(K.F).map(f=>`<span><i style="background:${K.F[f]}"></i>${L.fam[f]}</span>`).join('');
  back.setAttribute('aria-label',L.back); back.title=L.back;
  $('sideH').textContent=L.sideH; $('sideFull').textContent=L.sideFull; $('sideX').setAttribute('aria-label',L.close);
@@ -427,7 +450,7 @@ function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy; let t
 let mouse=null;
 function pick(x,y){
  let best=null,bd=1e9;
- N.forEach(n=>{ if(nodeAlpha(n)<.5) return; const [sx,sy]=n.sxy; const d=Math.hypot(x-sx,y-sy); if(d<RAD(n)+6&&d<bd){bd=d;best={n};} });
+ N.forEach(n=>{ if(nodeAlpha(n)<.5) return; const [sx,sy]=n.sxy; const d=Math.hypot(x-sx,y-sy); if(d<RAD(n)*view.z**.5+(mob()?12:6)&&d<bd){bd=d;best={n};} });
  if(best) return best;
  const tol=mob()?14:9; bd=tol;
  EDG.forEach(e=>{ if(!edgeOn(e)) return; const d=segDist(x,y,e.a.sxy[0],e.a.sxy[1],e.b.sxy[0],e.b.sxy[1]); if(d<bd){bd=d;best={e};} });
@@ -439,7 +462,31 @@ cv.addEventListener('pointermove',ev=>{
  cv.style.cursor=p?'pointer':'default';
 });
 cv.addEventListener('pointerleave',()=>{hover=null;hoverNode=null;mouse=null;});
+const ptr=new Map(); let pinch=null, dragged=false, panFrom=null;
+const rel=ev=>{const r=cv.getBoundingClientRect(); return [ev.clientX-r.left,ev.clientY-r.top];};
+cv.addEventListener('pointerdown',ev=>{
+ ptr.set(ev.pointerId,rel(ev)); dragged=false;
+ if(ptr.size===2){const [a,b]=[...ptr.values()]; pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:view.z,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}; dragged=true;}
+ else panFrom={p:rel(ev),x:view.x,y:view.y};
+});
+cv.addEventListener('pointermove',ev=>{
+ if(!ptr.has(ev.pointerId)) return;
+ const q=rel(ev); ptr.set(ev.pointerId,q);
+ if(pinch&&ptr.size>=2){
+  const [a,b]=[...ptr.values()], m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  zoomAt(pinch.m[0],pinch.m[1],pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d);
+  view.x+=m[0]-pinch.m[0]; view.y+=m[1]-pinch.m[1]; pinch.m=m; pinch.z=view.z; pinch.d=Math.hypot(a[0]-b[0],a[1]-b[1])||1; clampView();
+ } else if(panFrom&&view.z>1){
+  const dx=q[0]-panFrom.p[0], dy=q[1]-panFrom.p[1];
+  if(dragged||Math.hypot(dx,dy)>8){dragged=true; view.x=panFrom.x+dx; view.y=panFrom.y+dy; clampView(); hover=null;}
+ }
+});
+const ptrUp=ev=>{ptr.delete(ev.pointerId); if(ptr.size<2) pinch=null; if(!ptr.size) panFrom=null; else {const p=[...ptr.values()][0]; panFrom={p,x:view.x,y:view.y};}};
+cv.addEventListener('pointerup',ptrUp); cv.addEventListener('pointercancel',ptrUp);
+cv.addEventListener('wheel',ev=>{ev.preventDefault(); const [x,y]=rel(ev); zoomAt(x,y,view.z*Math.exp(-ev.deltaY*.0015));},{passive:false});
 cv.addEventListener('click',ev=>{
+ if(dragged){dragged=false; return;}
+ if(mob()&&hud.classList.contains('open')) hudOpen(false);
  const r=cv.getBoundingClientRect(), p=pick(ev.clientX-r.left,ev.clientY-r.top);
  if(p&&p.e) select(p.e);
  else if(p&&p.n){qtype='hood'; qx.id=p.n.id; texts(); runQuery(); selectNode(p.n);}
@@ -448,7 +495,7 @@ cv.addEventListener('click',ev=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ if(side.classList.contains('on')) $('sideX').click(); else hidePop(); }});
 
 /* ---------- tekenen ---------- */
-const sparks=[];
+const sparks=[], labs=[];
 function spark(e,n){
  const [ax,ay]=e.a.sxy,[bx,by]=e.b.sxy;
  for(let k=0;k<n;k++){const t=Math.random(), ox=(Math.random()-.5)*18, oy=(Math.random()-.5)*18;
@@ -472,6 +519,7 @@ function frame(now){
  const k=1-Math.pow(.004,dt/1000);
  inset+=(insetT-inset)*Math.min(1,k*3);
  botE+=(botT-botE)*Math.min(1,k*3);
+ top0+=(topT-top0)*Math.min(1,k*3);
  if(!mob()){ const hl=Math.round((W-inset)/2)+'px'; if(hud.style.left!==hl){ hud.style.left=hl; hud.style.width=`min(900px, ${Math.round(W-inset-24)}px)`; } }
  N.forEach(n=>{n.cx+=(n.tx-n.cx)*k*2.2; n.cy+=(n.ty-n.cy)*k*2.2;
   const [sx,sy]=toScreen(n.cx,n.cy), b=reduce?0:1;
@@ -512,12 +560,20 @@ function frame(now){
   ctx.fillStyle='rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(x-r*.3,y-r*.3,r*.35,0,7); ctx.fill();
   if(hot.has(n)){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+3,0,7);ctx.stroke();}
   const big=hot.has(n)||n===hoverNode||(focus&&focus.nodes.has(n));
-  if(a>.5||big){
-   ctx.font=`${big?700:600} ${big?(mob()?13:14):(mob()?10.5:12)}px Manrope, Inter, sans-serif`;
-   ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='rgba(0,0,0,.85)';
-   ctx.globalAlpha=a*(big?1:.78); ctx.strokeText(name(n),x,y+r+14); ctx.fillStyle=big?'#fff':'#d8d2e8'; ctx.fillText(name(n),x,y+r+14);
-  }
+  if(a>.5||big) labs.push({n,a,x,y:y+r+14,big});
  });
+ /* labels: belangrijkste eerst; op mobiel vallen labels weg die anders over elkaar liggen */
+ labs.sort((p,q)=>(q.big-p.big)||(q.n.deg-p.n.deg));
+ const taken=[], cull=mob();
+ ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='rgba(0,0,0,.85)';
+ labs.forEach(({n,a,x,y,big})=>{
+  const fs=big?(mob()?13:14):(mob()?10.5:12);
+  ctx.font=`${big?700:600} ${fs}px Manrope, Inter, sans-serif`;
+  if(cull){ const w=ctx.measureText(name(n)).width/2+2, bx=[x-w,y-fs,x+w,y+3];
+   if(taken.some(t=>bx[0]<t[2]&&bx[2]>t[0]&&bx[1]<t[3]&&bx[3]>t[1])) return; taken.push(bx); }
+  ctx.globalAlpha=a*(big?1:.78); ctx.strokeText(name(n),x,y); ctx.fillStyle=big?'#fff':'#d8d2e8'; ctx.fillText(name(n),x,y);
+ });
+ labs.length=0;
  ctx.globalAlpha=1;
  placePop(); placeBack();
  requestAnimationFrame(frame);
@@ -526,7 +582,7 @@ function frame(now){
 /* ---------- terug naar het overzicht ---------- */
 const back=$('back');
 function placeBack(){
- const on=!!(focus||ck||emo||selN||mode!=='all');
+ const on=!!(focus||ck||emo||selN||mode!=='all'||view.z>1.01);
  if(back.hidden===on) back.hidden=!on;
  if(!on) return;
  const c=focus?(focus.type==='hood'?focus.x:focus.a):selN||(emo&&emo.node)||null;
@@ -534,13 +590,14 @@ function placeBack(){
  if(c&&c.sxy){const r=RAD(c); x=c.sxy[0]-r-26; y=c.sxy[1]-r-18;} else {x=mob()?28:36; y=top0;}
  back.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
 }
-back.addEventListener('click',()=>{mode='all'; ck=null; es={c:null,m:null,l:null}; emo=null; hideTip(); clearAll(); texts();});
+back.addEventListener('click',()=>{resetView(); mode='all'; ck=null; es={c:null,m:null,l:null}; emo=null; hideTip(); clearAll(); texts();});
 
 /* ---------- start ---------- */
 const pm=params.get('mode'); if(pm==='h'||pm==='e'){mode=pm; ck=pm==='h'?'heart':'eye';}
 if(params.get('e')&&byId[params.get('e')]){qtype='hood';qx.id=params.get('e');}
 if(params.get('a')&&params.get('b')&&byId[params.get('a')]&&byId[params.get('b')]){qtype='pair';qa.id=params.get('a');qb.id=params.get('b');}
 texts(); resize();
+if(window.ResizeObserver) new ResizeObserver(()=>resize()).observe(hud);
 if(qx.id||(qa.id&&qb.id)) runQuery();
 requestAnimationFrame(frame);
 window.HMMRMap={mid:i=>edgeMid(EDG[i]),select:i=>select(EDG[i]),selectNode:id=>selectNode(byId[id]),state:()=>({selN:selN&&selN.id,mode,qtype,ck,lensK,es,emo:emo&&emo.nm,sel:sel&&sel.i,focus:focus&&focus.type})};

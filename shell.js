@@ -26,6 +26,9 @@ window.HMMRShell=(function(){
   }
   draw();
   document.body.prepend(el);
+  /* op smalle schermen: actieve pagina in beeld schuiven */
+  const nl=el.querySelector('.navlinks'), cur=nl&&nl.querySelector('[aria-current]');
+  if(cur&&nl.scrollWidth>nl.clientWidth){const r=cur.getBoundingClientRect(), n=nl.getBoundingClientRect(); nl.scrollLeft+=r.left-n.left-(n.width-r.width)/2;}
   el.addEventListener('click',e=>{
    const b=e.target.closest('.lang button'); if(!b) return;
    lang=b.dataset.l; try{localStorage.setItem('hmmr-lang',lang)}catch(_){}
