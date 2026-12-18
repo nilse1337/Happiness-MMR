@@ -17,8 +17,6 @@ body{overflow:hidden}
 /* bovenste paneel */
 .hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(900px,calc(100% - 24px));z-index:5;padding:12px 14px;border-radius:20px;background:rgba(14,12,22,.78);border:1px solid var(--edge);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .hrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
-.modes button small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:10px;opacity:.7;line-height:1}
-.modes button{line-height:1.15;padding:4px 14px}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-family:Manrope,sans-serif;font-weight:700;font-size:16px}
 .ask .w{color:#d9d3e8}
 .ac{position:relative;flex:0 1 210px}
@@ -170,9 +168,7 @@ body{overflow:hidden}
  .ck .who{display:none}
  .hud{top:8px;padding:8px;border-radius:16px;width:calc(100% - 16px)}
  .hrow{flex-wrap:nowrap;gap:6px}
- .modes{flex:1 1 210px;display:flex}
- .modes button{flex:1;padding:4px 6px}
- .hudt{display:inline-flex}
+ .hudt{display:inline-flex;flex:1;justify-content:center}
  .hud:not(.open) #qtype,.hud:not(.open) .ask{display:none}
  .hud:not(.open):not(.busy) .status{display:none}
  .hud.open .hrow{flex-wrap:wrap}
@@ -202,7 +198,6 @@ body{overflow:hidden}
   <canvas id="cv" aria-label="Emotiekaart"></canvas>
   <div class="hud" id="hud">
    <div class="hrow">
-    <div class="seg modes" role="group" id="modes"></div>
     <div class="seg" role="group" id="qtype"></div>
     <button class="hudt" id="hudT" type="button" aria-expanded="false" aria-controls="ask"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="hudTl">Zoeken</span></button>
    </div>

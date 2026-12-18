@@ -253,7 +253,6 @@ const acX=makeAC(qx,runQuery);
 /* ---------- panelen ---------- */
 function texts(){
  L=T[lang]; document.title=L.title; calcEmo();
- $('modes').innerHTML=L.modes.map(([k,t,s])=>`<button data-m="${k}" aria-pressed="${mode===k}">${t}<small>${s}</small></button>`).join('');
  $('qtype').innerHTML=L.q.map(([k,t])=>`<button data-q="${k}" aria-pressed="${qtype===k}">${t}</button>`).join('');
  const ask=$('ask'); ask.innerHTML='';
  const w=t=>{const s=document.createElement('span');s.className='w';s.textContent=t;return s;};
@@ -343,8 +342,6 @@ function filt(){
  f.querySelector('button').onclick=()=>{ck=null; if(mode!=='all') mode='all'; texts(); if(focus) runQuery();};
 }
 function clearAll(){qa.id=qb.id=qx.id=null; focus=null; sel=null; hidePop(); resetTargets(); acA.sync();acB.sync();acX.sync(); status();}
-$('modes').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; mode=b.dataset.m;
- ck=mode==='h'?'heart':mode==='e'?'eye':null; if(ck) toChakra(); texts(); if(focus) runQuery();});
 $('qtype').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; qtype=b.dataset.q;
  if(qtype==='hood'&&!qx.id&&qa.id) qx.id=qa.id; texts(); runQuery();});
 $('cks').addEventListener('click',e=>{const b=e.target.closest('.ck'); if(!b) return;
