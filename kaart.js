@@ -355,8 +355,8 @@ const pop=$('pop');
 function selectNode(n){sel=null; selN=n; fillPop(); pop.classList.add('on'); placePop();}
 function select(e){sel=e; selN=null; fillPop(); pop.classList.add('on'); placePop();}
 function hidePop(){pop.classList.remove('on'); sel=null; selN=null;}
-function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':s.who==='teal'?'Teal Swan':s.who==='brach'?'Tara Brach':'Joe Hudson';
- return `<li><span class="who ${s.who}">${who}</span><a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>${s.tr?` · <a href="${s.tr}" target="_blank" rel="noopener">${L.tr}</a>`:''}</li>`;}
+function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.by?s.by:s.who==='eigen'?(lang==='en'?'Own insight':'Eigen inzicht'):s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':s.who==='teal'?'Teal Swan':s.who==='brach'?'Tara Brach':'Joe Hudson';
+ return `<li><span class="who ${s.who}">${who}</span>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}${s.tr?` · <a href="${s.tr}" target="_blank" rel="noopener">${L.tr}</a>`:''}</li>`;}
 function fillNode(){
  const n=selN, es2=EDG.filter(e=>lensOk(e)&&(e.a===n||e.b===n));
  pop.innerHTML=`<button class="x" aria-label="${L.close}">×</button>
