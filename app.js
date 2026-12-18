@@ -136,6 +136,17 @@ function render(){
   }
   o.classList.add('fresh');
 }
+/* Vaste hoogte voor de vraagtekst: de langste vraag bepaalt de hoogte, zodat de antwoorden niet verspringen */
+function fixQ(){
+  const q=document.getElementById('q'); if(!q||!q.offsetWidth) return;
+  const m=q.cloneNode(false); m.removeAttribute('id'); const cs=getComputedStyle(q);
+  m.style.cssText=`position:absolute;visibility:hidden;left:-9999px;width:${q.clientWidth}px;min-height:0;margin:0;font:${cs.font};letter-spacing:${cs.letterSpacing}`;
+  q.parentNode.appendChild(m);
+  let h=0; [...D.Q,...D.SQ].map(x=>x[0]).concat(U.emoQ).forEach(t=>{m.textContent=t; h=Math.max(h,m.offsetHeight);});
+  m.remove(); q.style.minHeight=h+'px';
+}
+addEventListener('resize',fixQ);
+if(document.fonts) document.fonts.ready.then(fixQ);
 function score(a){
   const k=NQ(), avg=a.slice(0,k).reduce((x,y)=>x+y,0)/k;
   const mmr=Math.max(0,Math.min(4399,Math.round(0.55*(avg/4*4399)+0.45*(lo(a[k])+100))));
@@ -194,6 +205,7 @@ function texts(){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); $('last').textContent=l&&typeof l.mmr==='number'?fill(U.last,{d:l.d,m:l.mmr}):'';}catch(e){}
   render();
+  fixQ();
   spiral();
   if(last) show(score(last.a));
   if($('dlg').open) fillDlg();

@@ -70,7 +70,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .nav2 .resume[hidden]{display:none}
 .nav2 .resume{margin-left:auto;border-color:rgba(242,210,92,.5);color:var(--gold)}
 .meta{color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;font-family:"Chakra Petch"}
-#q{font-size:clamp(20px,2.8vw,28px);margin-bottom:20px}
+#q{font-size:clamp(20px,2.8vw,28px);margin-bottom:20px;display:flex;align-items:flex-end}
 .opts{display:grid;gap:10px}
 .opts button{background:rgba(255,255,255,.04);color:var(--ink);text-align:left;padding:13px 18px;border:1px solid var(--edge);font-size:16px;line-height:1.4}
 .opts button.sel{border-color:var(--gold);background:rgba(242,210,92,.08)}
