@@ -47,16 +47,16 @@ vidBy:'{w} on "{q}"',vidCh:'Searches the channel @{c}',vidAll:'General YouTube s
 Q:[
 ['How do you usually wake up?',['Heavy, I don\'t want to get up','Tired and reluctant','Neutral','Fairly fresh','Fresh and looking forward to the day']],
 ['How much energy do you have during the day?',['Almost none','Little, it\'s hard to get going','It varies','Usually enough','Lots, I feel driven']],
-['How do you talk to yourself in your head?',['Harsh and putting myself down','Often critical','It varies','Mostly kind','Warm and encouraging']],
-['When something goes wrong, what do you usually do?',['I give up, there\'s no point','I get angry or blame others','I feel bad and stay stuck in it','I feel bad for a bit, then pick it up again','I learn from it and move on']],
+['How do you talk to yourself in your head?',['Harsh and putting myself down','Often critical','It varies','Mostly kind','Kind, and when my inner critic flares up, I ask what it is trying to protect']],
+['When something goes wrong, what do you usually do?',['I give up, there\'s no point','I get angry or blame others','I feel bad and stay stuck in it','I feel bad for a bit, then pick it up again','I accept what happened and look at what I can change']],
 ['How often do you escape into scrolling, gaming, food or something else to avoid feeling something?',['Almost always','Often','Sometimes','Rarely','Almost never']],
 ['How do you see the coming months?',['Hopeless','I worry a lot','I don\'t know','Hopeful','I\'m really looking forward to them']],
-['How connected do you feel to the people around you?',['Completely alone','Often lonely','It\'s okay','Fairly connected','Very connected']],
-['How often are you irritated or angry?',['Almost constantly','Often','Sometimes','Rarely','Almost never']],
-['How often do you compare yourself to others and feel less because of it?',['Constantly','Often','Sometimes','Rarely','Almost never']],
+['How seen and understood do you feel by the people around you?',['Not at all, even when people are around','Rarely','Sometimes','Mostly','Yes, with them I can really be myself']],
+['What do you usually do when you are angry?',['I explode or stay stuck in it for days','I swallow it until it suddenly bursts out','It varies','I notice it and usually say what I need','I feel it, see which boundary was crossed and stand up for myself']],
+['When you see someone has what you would love to have, what usually happens?',['I feel worth less and withdraw','I get bitter or put them down','I keep comparing myself for a long time','I am happy for them, even if it stings a little','I see what I long for myself and take a step towards it']],
 ['Do you feel that what you do matters?',['No, not at all','A little','Somewhat','Mostly','Yes, really']],
 ['Can you enjoy small things?',['No, nothing touches me','With difficulty','Sometimes','Usually','Yes, very often']],
-['When a heavy feeling comes up, what do you do with it?',['I numb it or hide it','I push it away and carry on','I keep overthinking it','I let it be there a little','I feel it, and it passes']]
+['When a heavy feeling comes up, what do you do with it?',['I numb it or hide it','I push it away or quickly make it positive','I keep worrying about it: the same fears go round in circles in my head','I think it over to understand where it comes from','I let it be there and feel it in my body, and it passes']]
 ],
 R:[
 ['Joy · Knowledge · Empowerment · Freedom · Love · Appreciation','Sattva','You feel light, connected and free. Things flow, you are present and grateful without effort.',
@@ -321,9 +321,10 @@ L.en.SQ=[
 ['How often do you feel that something is wrong with who you are, even when no one is watching?',['Almost always','Often','Sometimes','Rarely','Almost never'],'in'],
 ['When you make a mistake, what does your inner voice usually say?',['"I\'m worthless"','"I\'m so stupid"','"Too bad, that wasn\'t smart"','"Okay, what can I learn?"','"Mistakes are part of it"'],'in'],
 ['How afraid are you of what others think of you?',['It rules my life','Very afraid','Sometimes','A little','Hardly'],'out'],
-['How often do you adapt or hide part of yourself to avoid rejection?',['Almost always','Often','Sometimes','Rarely','Almost never'],'out'],
+['How often do you swallow your opinion, need or feeling to keep things good with others?',['Almost always','Often','Sometimes','Rarely','Almost never'],'out'],
 ['How often are you strongly irritated by traits in others that, honestly, you also recognise in yourself?',['Almost always','Often','Sometimes','Rarely','Almost never'],'proj'],
-['When there is tension with someone, where do you look first?',['It\'s always the other person','Mostly at the other person','I don\'t know','At both of us','First at what it touches in me'],'proj']
+['When there is tension with someone, where do you look first?',['It\'s always the other person','Mostly at the other person','I don\'t know','At both of us','First at what it touches in me'],'proj'],
+['When someone gives you feedback or sets a boundary, how does that feel?',['Like I\'m being attacked','I often get defensive','It varies','It stings, but I can listen','I feel what it touches and look at what is true'],'proj']
 ];
 L.en.E=[
 ['An open, light state in which you feel connected to yourself and others.','This is what remains when you fight nothing. It says: this is right, this matters.','Space in your chest, relaxed shoulders, a smile that comes by itself.'],
@@ -366,10 +367,11 @@ projectie:{t:'Recognising projection',
 Object.assign(L.en.ui,{
 navLadder:'Circle',
 start:'Click here to begin',ladderBtn:'View the circle',
-lead:'Answer 19 short questions and find out which emotion fits you best right now. You also get a shame profile: shame from within, shame from outside, and projection. Every rank shows what helps and what to watch for.',
-how:[['Answer the questions','18 questions about the past two weeks, including shame and projection, plus the one emotion you recognise most.'],['See where you are','Your score from 0 to 4400 MMR gives you a place on a circle of 22 ranks, plus a shame profile.'],['Roll inward','For every rank: what helps, what to watch for, How? buttons with exercises, books and videos, and clickable emotions with explanations.']],
+lead:'Answer 20 short questions and find out which emotion fits you best right now. You also get a shame profile: shame from within, shame from outside, and projection. Every rank shows what helps and what to watch for.',
+how:[['Answer the questions','19 questions about the past two weeks, including shame and projection, plus the one emotion you recognise most.'],['See where you are','Your score from 0 to 4400 MMR gives you a place on a circle of 22 ranks, plus a shame profile.'],['Roll inward','For every rank: what helps, what to watch for, How? buttons with exercises, books and videos, and clickable emotions with explanations.']],
 testH:'Your snapshot',
 match:'Question {i} of {n}',
+qmapAria:'Jump to a question',qmapGo:'Go to question {i}',resume:'Back to question {i} ›',
 ladderH:'The circle: 22 ranks',
 ladderP:'The ranks sit on a circle that rolls inward, from Wood III on the outside to Challenger in the centre. There is no top or bottom and no one is better: you only move closer to your core. Every step inward feels lighter, even when that step goes from despair to anger. Click an <b>emotion</b> to learn what it is telling you, or <b>How?</b> for exercises, books, videos and apps.',
 up:'Inner ring',down:'Outer rings',

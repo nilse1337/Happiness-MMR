@@ -15,7 +15,7 @@ const yt=([ch,q])=>ch?`https://www.youtube.com/@${ch}/search?query=${encodeURICo
 let lang='nl';
 try{const s=localStorage.getItem('hmmr-lang'); if(s&&L[s]) lang=s;}catch(e){}
 let D=L[lang], U=D.ui;
-let step=0, ans=[], last=null, dlgMode=null, dlgKey=null, dlgRank=1;
+let step=0, here=0, jumped=false, ans=[], last=null, dlgMode=null, dlgKey=null, dlgRank=1;
 const NQ=()=>D.Q.length+D.SQ.length;
 const N=()=>NQ()+1;
 const qAt=i=>i<D.Q.length?D.Q[i]:D.SQ[i-D.Q.length];
@@ -115,6 +115,14 @@ function render(){
   $('qp').textContent=Math.round(step/n*100)+'%';
   $('qbar').style.width=(step/n*100)+'%';
   $('back').style.visibility=step?'visible':'hidden';
+  /* Vraagkaart: spring naar een beantwoorde vraag; 'here' is de vraag waar je was */
+  here=Math.max(here,step);
+  $('qmap').setAttribute('aria-label',U.qmapAria);
+  $('qmap').innerHTML=Array.from({length:n},(_,i)=>{
+    const done=ans[i]!==undefined, open=done||i<=here;
+    return `<button data-q="${i}" class="${done?'done':''}${i===step?' cur':''}${i===here&&i!==step?' here':''}"${open?'':' disabled'}${i===step?' aria-current="step"':''} title="${esc(fill(U.qmapGo,{i:i+1}))}">${i+1}</button>`;
+  }).join('');
+  const r=$('resume'); r.hidden=step>=here; r.textContent=fill(U.resume,{i:here+1});
   const o=$('opts');
   if(step<NQ()){
     const q=qAt(step);
@@ -128,6 +136,17 @@ function render(){
   }
   o.classList.add('fresh');
 }
+/* Vaste hoogte voor de vraagtekst: de langste vraag bepaalt de hoogte, zodat de antwoorden niet verspringen */
+function fixQ(){
+  const q=document.getElementById('q'); if(!q||!q.offsetWidth) return;
+  const m=q.cloneNode(false); m.removeAttribute('id'); const cs=getComputedStyle(q);
+  m.style.cssText=`position:absolute;visibility:hidden;left:-9999px;width:${q.clientWidth}px;min-height:0;margin:0;font:${cs.font};letter-spacing:${cs.letterSpacing}`;
+  q.parentNode.appendChild(m);
+  let h=0; [...D.Q,...D.SQ].map(x=>x[0]).concat(U.emoQ).forEach(t=>{m.textContent=t; h=Math.max(h,m.offsetHeight);});
+  m.remove(); q.style.minHeight=h+'px';
+}
+addEventListener('resize',fixQ);
+if(document.fonts) document.fonts.ready.then(fixQ);
 function score(a){
   const k=NQ(), avg=a.slice(0,k).reduce((x,y)=>x+y,0)/k;
   const mmr=Math.max(0,Math.min(4399,Math.round(0.55*(avg/4*4399)+0.45*(lo(a[k])+100))));
@@ -186,6 +205,7 @@ function texts(){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); $('last').textContent=l&&typeof l.mmr==='number'?fill(U.last,{d:l.d,m:l.mmr}):'';}catch(e){}
   render();
+  fixQ();
   spiral();
   if(last) show(score(last.a));
   if($('dlg').open) fillDlg();
@@ -200,7 +220,10 @@ document.querySelector('.lang').addEventListener('click',e=>{
 });
 $('opts').addEventListener('click',e=>{
   const b=e.target.closest('button[data-v]'); if(!b)return;
-  ans[step]=+b.dataset.v; step++;
+  ans[step]=+b.dataset.v;
+  /* Na een sprong ga je meteen terug naar de vraag waar je was */
+  if(jumped&&step<here){ step=here; jumped=false; } else step++;
+  if(last&&step<N()&&ans.length>=N()){ last=score(ans); show(last); } /* test al af: uitslag meteen bijwerken */
   if(step>=N()){
     last=score(ans); show(last);
     try{localStorage.setItem('hmmr',JSON.stringify({mmr:last.mmr,d:new Date().toLocaleDateString(lang==='nl'?'nl-NL':'en-GB')}))}catch(e){}
@@ -213,8 +236,13 @@ const openLadder=()=>{$('ladder').style.display='';};
 $('showAll').onclick=()=>{openLadder();$('ladder').scrollIntoView()};
 document.querySelectorAll('a[href="#ladder"]').forEach(a=>a.addEventListener('click',openLadder));
 $('back').onclick=()=>{if(step>0){step--;render()}};
+$('qmap').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-q]'); if(!b||b.disabled) return;
+  step=+b.dataset.q; jumped=step<here; render();
+});
+$('resume').onclick=()=>{step=here; jumped=false; render();};
 $('start').onclick=()=>$('test').scrollIntoView();
-$('again').onclick=()=>{ans=[];step=0;if(window.HMMRW)HMMRW.reset();render();openLadder();$('test').scrollIntoView()};
+$('again').onclick=()=>{ans=[];step=0;here=0;jumped=false;if(window.HMMRW)HMMRW.reset();render();openLadder();$('test').scrollIntoView()};
 texts();
 window.HMMR={openEmo:n=>openDlg('emo',null,n)};
 }
