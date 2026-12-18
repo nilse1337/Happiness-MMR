@@ -8,6 +8,7 @@ ui:{
  all:'Alle emoties',back:'Terug',center:'Hoe voel je je?',
  tpRoot:'Begin bij de hoofdemotie die het dichtst in de buurt komt en klik door tot het woord dat het best past bij de afgelopen twee weken.',
  tpPick:'Past dit woord? Kies het hieronder, of klik verder voor een preciezer woord.',
+ tpPickEnd:'Past dit woord? Kies het hieronder. Past het niet, klik dan in het wiel op een ander woord.',
  tpDeeper:'Kies een preciezer woord.',
  tpOk:'Dit is mijn emotie: {e}',
  rootH:'Waar begin je?',

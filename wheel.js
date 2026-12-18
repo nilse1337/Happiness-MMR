@@ -238,8 +238,9 @@ function drawPicker(){
   if(!tEl) return;
   const r=rankOf(tpath), lab=tpath.length?name(tpath):'';
   const done=tpicked&&tpicked.join()===tpath.join();
+  const deeper=tpath.length<3&&segs(tpath).length>0; /* op het diepste niveau is er niets meer om verder te klikken */
   const side=(tpath.length?`<div class="wtag" style="--c:${core(tpath[0]).c}">${esc(trail(tpath))}</div>`:'')
-    +`<p class="wnote tphint">${!tpath.length?U.tpRoot:r?U.tpPick:U.tpDeeper}</p>`
+    +`<p class="wnote tphint">${!tpath.length?U.tpRoot:r?(deeper?U.tpPick:U.tpPickEnd):U.tpDeeper}</p>`
     +(tpath.length<3?chips(segs(tpath)):'')
     +(r?`<button class="cta tpok${done?' sel':''}" data-v="${r}" data-tp="${tpath.join(',')}">${esc(fill(U.tpOk,{e:lab}))}</button>`:'');
   tEl.innerHTML=`<div class="tpick"><div class="wnav"><button class="ghost sm" data-tback${tpath.length?'':' disabled'}>← ${esc(U.back)}</button><div class="wcrumbs">${crumbHtml(tpath)}</div></div>`

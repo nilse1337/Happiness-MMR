@@ -15,10 +15,15 @@ const yt=([ch,q])=>ch?`https://www.youtube.com/@${ch}/search?query=${encodeURICo
 let lang='nl';
 try{const s=localStorage.getItem('hmmr-lang'); if(s&&L[s]) lang=s;}catch(e){}
 let D=L[lang], U=D.ui;
+/* Versie van de test: 'std' (standaard) of 'aut' (autismevriendelijk). Zelfde vragen en antwoordvolgorde, dus antwoorden blijven staan bij wisselen. */
+let mode='std';
+try{if(localStorage.getItem('hmmr-mode')==='aut') mode='aut';}catch(e){}
+const aut=()=>mode==='aut'&&!!D.QA;
 let step=0, here=0, jumped=false, ans=[], last=null, dlgMode=null, dlgKey=null, dlgRank=1;
 const NQ=()=>D.Q.length+D.SQ.length;
 const N=()=>NQ()+1;
-const qAt=i=>i<D.Q.length?D.Q[i]:D.SQ[i-D.Q.length];
+const qAt=i=>i<D.Q.length?(aut()?D.QA:D.Q)[i]:(aut()?D.SQA:D.SQ)[i-D.Q.length];
+const qHint=i=>!aut()?'':i<D.Q.length?D.QA[i][2]:i<NQ()?D.SQA[i-D.Q.length][3]:U.emoHintA;
 
 function tip(s,n){
   const [txt,id]=s.split('|');
@@ -123,12 +128,19 @@ function render(){
     return `<button data-q="${i}" class="${done?'done':''}${i===step?' cur':''}${i===here&&i!==step?' here':''}"${open?'':' disabled'}${i===step?' aria-current="step"':''} title="${esc(fill(U.qmapGo,{i:i+1}))}">${i+1}</button>`;
   }).join('');
   const r=$('resume'); r.hidden=step>=here; r.textContent=fill(U.resume,{i:here+1});
-  const o=$('opts');
+  modeUi();
+  const o=$('opts'), hx=$('qx');
+  hx.textContent=qHint(step); hx.hidden=!aut();
   if(step<NQ()){
     const q=qAt(step);
     $('q').textContent=q[0];
     o.className='opts';
     o.innerHTML=q[1].map((t,i)=>`<button data-v="${i}" class="${ans[step]===i?'sel':''}">${esc(t)}</button>`).join('');
+  } else if(aut()){
+    /* Autismevriendelijk: een lijst met concrete omschrijvingen in plaats van het wiel */
+    $('q').textContent=U.emoQA;
+    o.className='opts emoa';
+    o.innerHTML=D.EA.map(([r,t,d])=>`<button data-v="${r}" class="${ans[step]===r?'sel':''}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
   } else {
     $('q').textContent=U.emoQ;
     o.className='opts';
@@ -142,11 +154,33 @@ function fixQ(){
   const m=q.cloneNode(false); m.removeAttribute('id'); const cs=getComputedStyle(q);
   m.style.cssText=`position:absolute;visibility:hidden;left:-9999px;width:${q.clientWidth}px;min-height:0;margin:0;font:${cs.font};letter-spacing:${cs.letterSpacing}`;
   q.parentNode.appendChild(m);
-  let h=0; [...D.Q,...D.SQ].map(x=>x[0]).concat(U.emoQ).forEach(t=>{m.textContent=t; h=Math.max(h,m.offsetHeight);});
+  const A=aut(), all=A?[...D.QA,...D.SQA]:[...D.Q,...D.SQ];
+  let h=0; all.map(x=>x[0]).concat(A?U.emoQA:U.emoQ).forEach(t=>{m.textContent=t; h=Math.max(h,m.offsetHeight);});
   m.remove(); q.style.minHeight=h+'px';
+  /* Uitleg onder de vraag (alleen autismevriendelijk) krijgt ook een vaste hoogte */
+  const x=document.getElementById('qx'); if(!x) return;
+  if(!A){ x.style.minHeight=''; return; }
+  const n=x.cloneNode(false); n.removeAttribute('id'); n.hidden=false; const xs=getComputedStyle(x);
+  n.style.cssText=`position:absolute;visibility:hidden;left:-9999px;width:${q.clientWidth}px;min-height:0;margin:0;font:${xs.font};letter-spacing:${xs.letterSpacing}`;
+  q.parentNode.appendChild(n);
+  let hx=0; D.QA.map(y=>y[2]).concat(D.SQA.map(y=>y[3]),U.emoHintA).forEach(t=>{n.textContent=t; hx=Math.max(hx,n.offsetHeight);});
+  n.remove(); x.style.minHeight=hx+'px';
 }
 addEventListener('resize',fixQ);
 if(document.fonts) document.fonts.ready.then(fixQ);
+function modeUi(){
+  const g=$('mode'); g.setAttribute('aria-label',U.modeL);
+  $('modeL').textContent=U.modeL;
+  g.querySelectorAll('button[data-mode]').forEach(b=>{b.textContent=b.dataset.mode==='aut'?U.modeAut:U.modeStd; b.setAttribute('aria-pressed',b.dataset.mode===mode);});
+  $('modeInfo').textContent=U.modeInfo?U.modeInfo[mode]:'';
+  $('test').classList.toggle('aut',mode==='aut');
+}
+$('mode').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-mode]'); if(!b||b.dataset.mode===mode) return;
+  mode=b.dataset.mode;
+  try{localStorage.setItem('hmmr-mode',mode)}catch(e){}
+  render(); fixQ();
+});
 function score(a){
   const k=NQ(), avg=a.slice(0,k).reduce((x,y)=>x+y,0)/k;
   const mmr=Math.max(0,Math.min(4399,Math.round(0.55*(avg/4*4399)+0.45*(lo(a[k])+100))));
