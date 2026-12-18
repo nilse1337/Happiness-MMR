@@ -413,3 +413,57 @@ L.nl.MQ=[
 'Er is niets mis met jou. Je voelt iets zwaars, en dat mag.',
 'Vandaag hoef je alleen te ademen en één klein ding te doen. Dat is genoeg.'
 ];
+
+/* ===== Autismevriendelijke versie van de test =====
+   Zelfde vragen in dezelfde volgorde en met dezelfde betekenis per antwoord (ongezond -> gezond),
+   zodat je antwoorden blijven staan als je wisselt. Letterlijk, concreet, zonder beeldspraak,
+   met een vaste tijdsaanduiding en een voorbeeld of uitleg bij elke vraag. */
+{
+const F=['Bijna elke dag (12 tot 14 van de 14 dagen)','Vaak (8 tot 11 van de 14 dagen)','Soms (4 tot 7 van de 14 dagen)','Zelden (1 tot 3 van de 14 dagen)','Nooit (0 dagen)'];
+/* [vraag, antwoorden, uitleg] */
+L.nl.QA=[
+['Hoe voel je je meestal in het eerste uur nadat je wakker bent geworden?',['Heel moe. Opstaan lukt bijna niet.','Moe. Opstaan kost veel moeite.','Niet moe en ook niet fris.','Redelijk uitgerust.','Uitgerust. Ik wil graag aan de dag beginnen.'],'Denk aan de meeste ochtenden van de afgelopen 14 dagen.'],
+['Hoeveel energie heb je overdag om dingen te doen?',['Bijna geen. Ik doe bijna niets.','Weinig. Beginnen aan iets is moeilijk.','Op sommige dagen veel, op andere dagen weinig.','Meestal genoeg voor wat ik moet doen.','Veel. Ik wil graag dingen doen.'],'Na een drukke dag of veel prikkels is het normaal dat je moe bent. Kijk naar hoe het meestal is.'],
+['Als je over jezelf denkt, hoe doe je dat meestal?',['Gemeen. Bijvoorbeeld: "Ik kan niks."','Vaak kritisch. Bijvoorbeeld: "Dat had beter gemoeten."','Soms kritisch, soms vriendelijk.','Meestal vriendelijk.','Vriendelijk. Als ik kritisch op mezelf ben, vraag ik me af waar ik me zorgen over maak.'],'Niet iedereen hoort een stem in zijn hoofd. Het gaat om wat je over jezelf denkt.'],
+['Als iets misgaat, wat doe je dan meestal?',['Ik stop ermee. Ik denk dat het geen zin heeft.','Ik word boos, of ik zeg dat het de schuld van een ander is.','Ik voel me slecht en denk er lang (uren of dagen) aan.','Ik voel me even slecht en ga daarna verder.','Ik kijk wat er gebeurd is en wat ik zelf kan veranderen.'],'Bijvoorbeeld: een plan gaat niet door, je maakt een fout, of iets gaat kapot.'],
+['Hoe vaak doe je iets (scrollen, gamen, eten of iets anders) om een vervelend gevoel niet te merken?',F,'Dit gaat niet over je hobby of interesse omdat je die leuk vindt, en ook niet over tot rust komen na te veel prikkels. Het gaat om iets doen zodat je een gevoel niet hoeft te voelen.'],
+['Wat denk je meestal als je aan de komende 3 maanden denkt?',['Ik denk dat het slecht gaat en dat ik er niets aan kan doen.','Ik maak me veel zorgen.','Ik weet het niet.','Ik denk dat het goed kan gaan.','Ik kijk ernaar uit.'],'Bijvoorbeeld: aan werk, school, wonen, geld of de mensen om je heen.'],
+['Hoe vaak voel je je begrepen door de mensen om je heen?',['Nooit, ook niet als er mensen bij me zijn.','Bijna nooit.','Soms.','Meestal.','Bijna altijd. Bij hen hoef ik me niet anders voor te doen dan ik ben.'],'Begrepen voelen betekent: je kunt zeggen wat je denkt of nodig hebt, en de ander accepteert dat. Het gaat om mensen die jij belangrijk vindt, ook als dat er maar één is. Contact online telt ook mee.'],
+['Wat doe je meestal als je boos bent?',['Ik schreeuw, gooi of sla, of ik blijf dagenlang boos.','Ik zeg niets, tot het er later ineens hard uitkomt.','Soms het een, soms het ander.','Ik merk dat ik boos ben en zeg meestal wat ik nodig heb.','Ik merk dat ik boos ben, weet wat mij stoorde en zeg duidelijk wat ik wel of niet wil.'],'Boosheid merk je soms eerst in je lijf: een warm hoofd, gespannen spieren of snel ademen.'],
+['Als iemand anders iets heeft wat jij ook graag wilt, wat gebeurt er dan meestal?',['Ik voel me minder waard en ga anderen uit de weg.','Ik word boos, of ik zeg slechte dingen over die persoon.','Ik vergelijk mezelf daarna nog lang (uren of dagen) met die persoon.','Ik vind het fijn voor die persoon, ook al vind ik het een beetje jammer voor mezelf.','Ik merk wat ik zelf wil en doe iets om dat te krijgen.'],'Bijvoorbeeld: een baan, een relatie, vrienden, spullen of iets wat die persoon goed kan.'],
+['Hoe vaak denk je dat wat je doet belangrijk is, voor jezelf of voor anderen?',['Nooit.','Bijna nooit.','Soms.','Meestal.','Bijna altijd.'],'Bijvoorbeeld: werk, school, zorgen voor iemand of een dier, je hobby of je interesse.'],
+['Hoe vaak merk je dat je iets fijn vindt?',['Nooit. Ik voel bijna niets.','Bijna nooit.','Soms.','Vaak.','Bijna elke dag.'],'Kleine dingen tellen ook: lekker eten, muziek, een fijne stof, je interesse, een dier of buiten zijn.'],
+['Als je je slecht voelt, wat doe je dan meestal?',['Ik probeer het niet te merken, bijvoorbeeld door te slapen, te eten of te gamen.','Ik doe alsof het er niet is, of ik zeg tegen mezelf dat het meevalt.','Ik denk er steeds opnieuw over na, en het wordt niet beter.','Ik denk erover na om te begrijpen waar het vandaan komt.','Ik merk waar ik het in mijn lijf voel. Ik laat het er even zijn, en daarna wordt het minder.'],'Je slecht voelen kan ook zijn: onrustig, gespannen, moe, leeg of prikkelbaar. Je hoeft niet precies te weten welk gevoel het is.']
+];
+/* [vraag, antwoorden, dimensie, uitleg] */
+L.nl.SQA=[
+['Hoe vaak denk je dat er iets mis is met jou als persoon, ook als je alleen bent?',F,'in','Dit gaat niet over één fout die je maakt. Het gaat om het gevoel dat jij zelf niet goed bent.'],
+['Als je een fout maakt, wat denk je dan meestal over jezelf?',['"Ik ben waardeloos."','"Ik ben dom."','"Jammer, dat ging niet goed."','"Wat kan ik de volgende keer anders doen?"','"Iedereen maakt fouten. Dat is normaal."'],'in','Kies de zin die het meest lijkt op wat je denkt.'],
+['Hoeveel denk je na over wat andere mensen van jou vinden?',['Bijna de hele dag. Het bepaalt wat ik doe.','Veel. Ik ben vaak bang voor wat ze vinden.','Soms.','Een beetje.','Bijna nooit.'],'out','Bijvoorbeeld: je oefent een gesprek vooraf, of je denkt na een gesprek lang na over wat je zei.'],
+['Hoe vaak zeg je niet wat je denkt, nodig hebt of voelt, omdat je bang bent dat de ander je dan niet meer aardig vindt?',F,'out','Hier hoort ook maskeren bij: je anders voordoen dan je bent, zodat je erbij hoort.'],
+['Hoe vaak irriteer je je sterk aan iets wat een ander doet, terwijl je dat eigenlijk zelf ook doet?',F,'proj','Bijvoorbeeld: je ergert je aan iemand die vaak te laat komt, terwijl jij ook vaak te laat bent. Dit gaat niet over prikkels zoals geluid, licht of geur.'],
+['Als je ruzie of problemen hebt met iemand, aan wie ligt het dan volgens jou meestal?',['Altijd aan de ander.','Meestal aan de ander.','Dat weet ik niet.','Aan ons allebei.','Ik kijk eerst wat ik zelf heb gedaan en wat het met mij doet.'],'proj','Bijvoorbeeld: een discussie, iemand die boos op je is, of een stilte die vervelend voelt.'],
+['Als iemand zegt wat je anders kunt doen, of zegt dat die iets niet wil, wat doe je dan meestal?',['Ik voel me aangevallen.','Ik ga meteen uitleggen waarom ik gelijk heb.','Soms het een, soms het ander.','Ik vind het vervelend, maar ik kan luisteren.','Ik luister en kijk wat ervan klopt.'],'proj','Bijvoorbeeld: "Wil je wat zachter praten?" of "Ik wil vandaag niet afspreken."']
+];
+/* Laatste vraag zonder wiel: [rank, naam, omschrijving], van zwaar naar licht */
+L.nl.EA=[
+[22,'Leeg of heel verdrietig','Ik had weinig energie, voelde weinig of was vaak verdrietig. Dingen leken geen zin te hebben.'],
+[21,'Onzeker of minder waard','Ik dacht vaak dat ik iets fout deed, of dat ik minder waard was dan anderen.'],
+[17,'Boos','Ik werd vaak boos. Bijvoorbeeld: een harde stem, gespannen kaken of vuisten, iets willen gooien.'],
+[14,'Bezorgd','Ik dacht vaak aan wat er mis kan gaan. Mijn hoofd stopte moeilijk, bijvoorbeeld bij het slapengaan.'],
+[11,'Overweldigd','Er was te veel tegelijk: taken, geluid, mensen of veranderingen. Ik wist niet waar ik moest beginnen.'],
+[10,'Gefrustreerd','Dingen gingen niet zoals ik wilde of had gepland, en dat irriteerde me.'],
+[8,'Verveeld','Ik had weinig te doen dat ik interessant vond. De dagen waren saai.'],
+[7,'Rustig en tevreden','Het ging goed genoeg. Ik voelde me rustig en had niet veel extra nodig.'],
+[5,'Hoopvol','Ik dacht dat dingen goed zouden gaan en ik had plannen.'],
+[3,'Enthousiast','Ik had zin in dingen en energie om te beginnen, bijvoorbeeld aan mijn hobby of interesse.'],
+[1,'Blij en licht','Ik voelde me vaak blij en ontspannen. Ik genoot van wat ik deed.']
+];
+Object.assign(L.nl.ui,{
+modeL:'Versie van de test',modeStd:'Standaard',modeAut:'Autismevriendelijk',
+modeInfo:{std:'Je kunt op elk moment wisselen naar de autismevriendelijke versie. Je antwoorden blijven bewaard.',
+ aut:'Deze versie gebruikt letterlijke vragen zonder beeldspraak, een vaste tijd (de afgelopen 14 dagen) en een voorbeeld of uitleg bij elke vraag. De laatste vraag is een lijst met omschrijvingen in plaats van het emotiewiel. Je kunt op elk moment terugwisselen; je antwoorden blijven bewaard.'},
+emoQA:'Welke omschrijving past het best bij hoe je je de afgelopen 14 dagen het vaakst voelde?',
+emoHintA:'Kies wat er het meest op lijkt. Het hoeft niet precies te kloppen.'
+});
+}
