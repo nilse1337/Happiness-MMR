@@ -1,4 +1,4 @@
-/* Emotiekaart: zwevend netwerk van emoties, verbindingen selecteren op de lijntjes zelf. */
+/* Emotiekaart: zwevend 3D-netwerk van emoties. Slepen draait de ruimte, verbindingen selecteren op de lijntjes zelf. */
 (function(){
 const K=window.KAART;
 const $=id=>document.getElementById(id);
@@ -8,13 +8,13 @@ const T={
   q:[['pair','Relatie'],['hood','Netwerk']],
   pair:['Ik wil de relatie tussen','en','weten.'],hood:['Welke connecties heeft','?'],ph:'typ een emotie',
   clear:'Wissen',search:'Zoeken',lens:'Lens',filtOn:'Je kijkt door',stimH:'Prikkels',stim:['Bij meer prikkels','Bij minder prikkels','Zo stuur je bij'],filtN:'verbindingen',filtX:'Filter weghalen',
-  stAll:'<b>{n}</b> emoties en <b>{m}</b> verbindingen. Beweeg over een lijntje en klik om het te openen, of klik op een bolletje voor het netwerk eromheen.',
+  stAll:'<b>{n}</b> emoties en <b>{m}</b> verbindingen. Sleep om de ruimte te draaien, beweeg over een lijntje en klik om het te openen, of klik op een bolletje voor het netwerk eromheen.',
   stMode:'Lens <b>{l}</b>: {m} verbindingen.',
   stPair:'Route van <b>{a}</b> naar <b>{b}</b>: {s}.',stDirect:'een directe verbinding',stSteps:'{k} stappen',
   stNone:'Geen route tussen <b>{a}</b> en <b>{b}</b> in deze lens. Probeer “Algemeen”.',
   stHood:'<b>{a}</b> heeft {k} verbindingen. Klik op een lijntje om te lezen waarom.',stHood1:'<b>{a}</b> heeft één verbinding. Klik op het lijntje om te lezen waarom.',
   stHoodNone:'<b>{a}</b> heeft geen verbindingen in deze lens.',
-  hint:'Beweeg over een lijntje: het golft en kleurt rood. Klik om de uitleg te openen. Klik op een bolletje om alleen het netwerk eromheen te zien.',
+  hint:'Sleep om de ruimte te draaien, scroll of knijp om te zoomen. Beweeg over een lijntje en klik om de uitleg te openen. Klik op een bolletje om alleen het netwerk eromheen te zien.',
   fam:{shame:'Schaamte en oordeel',anger:'Boosheid',fear:'Angst',sad:'Verdriet',surprise:'Verrassing',light:'Liefde en vreugde',state:'Toestanden'},
   tryH:'Probeer dit',ckH:'Chakra-lens',endsH:'De twee emoties',lensH:'Door de lens van',lensNone:'Lees deze verbinding door een chakra',lensMain:'Deze verbinding leeft vooral hier.',lensOther:'Deze verbinding zit niet vooral hier, maar je kunt haar ook zo lezen.',
 
@@ -30,13 +30,13 @@ const T={
   q:[['pair','Relation'],['hood','Network']],
   pair:['I want to know the relation between','and','.'],hood:['Which connections does','have?'],ph:'type an emotion',
   clear:'Clear',search:'Search',lens:'Lens',filtOn:'You are looking through',stimH:'Stimulation',stim:['With more stimulation','With less stimulation','How to steer'],filtN:'connections',filtX:'Remove filter',
-  stAll:'<b>{n}</b> emotions and <b>{m}</b> connections. Hover a line and click to open it, or click a dot for the network around it.',
+  stAll:'<b>{n}</b> emotions and <b>{m}</b> connections. Drag to rotate the space, hover a line and click to open it, or click a dot for the network around it.',
   stMode:'Lens <b>{l}</b>: {m} connections.',
   stPair:'Route from <b>{a}</b> to <b>{b}</b>: {s}.',stDirect:'a direct connection',stSteps:'{k} steps',
   stNone:'No route between <b>{a}</b> and <b>{b}</b> in this lens. Try “General”.',
   stHood:'<b>{a}</b> has {k} connections. Click a line to read why.',stHood1:'<b>{a}</b> has one connection. Click the line to read why.',
   stHoodNone:'<b>{a}</b> has no connections in this lens.',
-  hint:'Hover a line: it waves and turns red. Click to open the explanation. Click a dot to see only the network around it.',
+  hint:'Drag to rotate the space, scroll or pinch to zoom. Hover a line and click to open the explanation. Click a dot to see only the network around it.',
   fam:{shame:'Shame and judgment',anger:'Anger',fear:'Fear',sad:'Sadness',surprise:'Surprise',light:'Love and joy',state:'States'},
   tryH:'Try this',ckH:'Chakra lens',endsH:'The two emotions',lensH:'Through the lens of',lensNone:'Read this connection through a chakra',lensMain:'This connection mainly lives here.',lensOther:'This connection doesn\'t mainly live here, but you can read it this way too.',
 
@@ -53,7 +53,7 @@ let lang=HMMRShell.mount('map',l=>{lang=l;texts();});
 let L=T[lang];
 
 /* ---------- data ---------- */
-const N=K.nodes.map((n,i)=>({i,id:n[0],nl:n[1],en:n[2],fam:n[3],dnl:n[4],den:n[5],c:K.F[n[3]],deg:0,x:0,y:0,cx:0,cy:0,tx:0,ty:0,ph:Math.random()*6.28,ph2:Math.random()*6.28,sp:.5+Math.random()*.5}));
+const N=K.nodes.map((n,i)=>({i,id:n[0],nl:n[1],en:n[2],fam:n[3],dnl:n[4],den:n[5],c:K.F[n[3]],deg:0,x:0,y:0,z:0,cx:0,cy:0,cz:0,tx:0,ty:0,tz:0,ss:1,sz:0,ph:Math.random()*6.28,ph2:Math.random()*6.28,sp:.5+Math.random()*.5}));
 const byId={};N.forEach(n=>byId[n.id]=n);
 const EDG=K.edges.map((e,i)=>({i,a:byId[e.a],b:byId[e.b],d:e}));
 EDG.forEach(e=>{e.a.deg++;e.b.deg++;});
@@ -81,34 +81,47 @@ function emoItem(lv,c,m,l){
 const hy=s=>esc(s).replace(/^(Zonne)(vlecht)$/,'$1&shy;$2').replace(/^(Heilig)(been)$/,'$1&shy;$2');
 const bodyName=id=>{const b=K.body.find(x=>x.id===id);return b?b[lang][0]:id;};
 
-/* ---------- layout (vaste seed, zodat de kaart altijd hetzelfde oogt) ---------- */
+/* ---------- 3D-layout (vaste seed, zodat de kaart altijd hetzelfde oogt) ----------
+   Elke familie krijgt een eigen plek in de ruimte: liefde en vreugde boven, toestanden onder,
+   de zwaardere families in een ring ertussen (buren delen de meeste verbindingen).
+   Binnen een familie liggen de bolletjes op een kleine bol; sterk verbonden emoties trekken naar elkaar toe. */
 let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 (function layout(){
- const fams=Object.keys(K.F);
- N.forEach(n=>{const a=fams.indexOf(n.fam)/fams.length*Math.PI*2+rnd()*.9; const r=.4+rnd()*.5; n.x=Math.cos(a)*r; n.y=Math.sin(a)*r;});
- for(let it=0;it<900;it++){
-  const t=1-it/900, F=N.map(()=>[0,0]);
+ const ring=['shame','fear','sad','surprise','anger'], AN={light:[0,-1.35,0],state:[0,1.4,0]};
+ ring.forEach((f,k)=>{const a=k/ring.length*Math.PI*2; AN[f]=[Math.cos(a)*1.45,.1,Math.sin(a)*1.45];});
+ Object.keys(K.F).forEach((f,k)=>{if(!AN[f]){const a=k*2.4; AN[f]=[Math.cos(a)*.9,0,Math.sin(a)*.9];}});
+ const grp={}; N.forEach(n=>(grp[n.fam]=grp[n.fam]||[]).push(n));
+ Object.keys(grp).forEach(f=>{
+  const g=grp[f].sort((p,q)=>q.deg-p.deg), A=AN[f], R=.2+.07*Math.sqrt(g.length);
+  g.forEach((n,k)=>{ /* fibonacci-bol rond het familiepunt */
+   const y=1-2*(k+.5)/g.length, r=Math.sqrt(1-y*y), t=k*2.39996+rnd()*.3;
+   n.x=A[0]+Math.cos(t)*r*R; n.y=A[1]+y*R; n.z=A[2]+Math.sin(t)*r*R; n.R=R; n.A=A;});
+ });
+ for(let it=0;it<500;it++){
+  const t=1-it/500, F=N.map(()=>[0,0,0]);
   for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){
-   let dx=N[i].x-N[j].x, dy=N[i].y-N[j].y, d2=dx*dx+dy*dy+1e-4, f=.0048/d2;
-   F[i][0]+=dx*f;F[i][1]+=dy*f;F[j][0]-=dx*f;F[j][1]-=dy*f;
+   const p=N[i], q=N[j], dx=p.x-q.x, dy=p.y-q.y, dz=p.z-q.z, d2=dx*dx+dy*dy+dz*dz+1e-4, f=(p.fam===q.fam?.0016:.0008)/d2;
+   F[i][0]+=dx*f;F[i][1]+=dy*f;F[i][2]+=dz*f;F[j][0]-=dx*f;F[j][1]-=dy*f;F[j][2]-=dz*f;
   }
-  EDG.forEach(e=>{const dx=e.b.x-e.a.x, dy=e.b.y-e.a.y, d=Math.hypot(dx,dy)+1e-4, f=(d-.36)*.06;
-   F[e.a.i][0]+=dx/d*f;F[e.a.i][1]+=dy/d*f;F[e.b.i][0]-=dx/d*f;F[e.b.i][1]-=dy/d*f;});
-  N.forEach((n,i)=>{F[i][0]-=n.x*.012;F[i][1]-=n.y*.012;
-   const m=Math.hypot(F[i][0],F[i][1]), lim=.03*t+.002; if(m>lim){F[i][0]*=lim/m;F[i][1]*=lim/m;}
-   n.x+=F[i][0];n.y+=F[i][1];});
+  EDG.forEach(e=>{const dx=e.b.x-e.a.x, dy=e.b.y-e.a.y, dz=e.b.z-e.a.z, d=Math.hypot(dx,dy,dz)+1e-4, f=(d-.3)*(e.a.fam===e.b.fam?.02:.004);
+   F[e.a.i][0]+=dx/d*f;F[e.a.i][1]+=dy/d*f;F[e.a.i][2]+=dz/d*f;F[e.b.i][0]-=dx/d*f;F[e.b.i][1]-=dy/d*f;F[e.b.i][2]-=dz/d*f;});
+  N.forEach((n,i)=>{ /* terug naar de eigen familie */
+   const ax=n.A[0]-n.x, ay=n.A[1]-n.y, az=n.A[2]-n.z, d=Math.hypot(ax,ay,az), pull=d>n.R?.06:.012;
+   F[i][0]+=ax*pull;F[i][1]+=ay*pull;F[i][2]+=az*pull;
+   const m=Math.hypot(...F[i]), lim=.02*t+.002; if(m>lim) F[i]=F[i].map(v=>v*lim/m);
+   n.x+=F[i][0];n.y+=F[i][1];n.z+=F[i][2];});
  }
- let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;N.forEach(n=>{x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y);});
- N.forEach(n=>{n.x=(n.x-x0)/(x1-x0)*2-1;n.y=(n.y-y0)/(y1-y0)*2-1;});
- /* botsingen: bolletjes en labels mogen niet over elkaar vallen */
- for(let it=0;it<300;it++){ let moved=false;
+ /* botsingen: bolletjes houden afstand, zodat labels leesbaar blijven */
+ for(let it=0;it<200;it++){ let moved=false;
   for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){
-   const dx=(N[i].x-N[j].x)/.2, dy=(N[i].y-N[j].y)/.15, d=Math.hypot(dx,dy);
-   if(d<1){ moved=true; const f=(1-d)*.5/(d||.01); N[i].x+=dx*f*.2*.5;N[i].y+=dy*f*.15*.5;N[j].x-=dx*f*.2*.5;N[j].y-=dy*f*.15*.5; }
+   const p=N[i], q=N[j], dx=p.x-q.x, dy=p.y-q.y, dz=p.z-q.z, d=Math.hypot(dx,dy,dz)||.01, mn=.16;
+   if(d<mn){ moved=true; const f=(mn-d)/d*.5; p.x+=dx*f;p.y+=dy*f;p.z+=dz*f;q.x-=dx*f;q.y-=dy*f;q.z-=dz*f; }
   }
-  N.forEach(n=>{n.x=Math.max(-1,Math.min(1,n.x));n.y=Math.max(-1,Math.min(1,n.y));});
   if(!moved) break; }
- N.forEach(n=>{n.bx=n.x;n.by=n.y;n.tx=n.x;n.ty=n.y;n.cx=n.x;n.cy=n.y;});
+ /* midden op 0, grootste straal 1 */
+ const c=[0,0,0]; N.forEach(n=>{c[0]+=n.x/N.length;c[1]+=n.y/N.length;c[2]+=n.z/N.length;});
+ let mx=0; N.forEach(n=>{n.x-=c[0];n.y-=c[1];n.z-=c[2]; mx=Math.max(mx,Math.hypot(n.x,n.y,n.z));});
+ N.forEach(n=>{n.x/=mx;n.y/=mx;n.z/=mx; n.bx=n.x;n.by=n.y;n.bz=n.z;n.tx=n.x;n.ty=n.y;n.tz=n.z;n.cx=n.x;n.cy=n.y;n.cz=n.z;});
 })();
 
 /* ---------- toestand ---------- */
@@ -120,8 +133,9 @@ const params=new URLSearchParams(location.search);
 /* ---------- canvas ---------- */
 const cv=$('cv'), ctx=cv.getContext('2d'), stage=$('stage'), hud=$('hud');
 let W=0,H=0,DPR=1, top0=150, topT=150, top0Set=false;
-/* zoom en verschuiven (knijpen op mobiel, scrollen met de muis) */
-const view={z:1,x:0,y:0};
+/* draaien (slepen), zoomen (knijpen op mobiel, scrollen met de muis) en verschuiven (shift+slepen of twee vingers) */
+const ROT0={yaw:.42,pitch:-.32};
+const view={z:1,x:0,y:0,yaw:ROT0.yaw,pitch:ROT0.pitch,ty:null,tp:null,vy:0,vp:0};
 function resize(){
  DPR=Math.min(2,window.devicePixelRatio||1); W=stage.clientWidth; H=stage.clientHeight;
  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -132,20 +146,33 @@ function resize(){
 window.addEventListener('resize',()=>{resize();placePop(); if(!emos.hidden) botT=emos.offsetHeight+(mob()?16:24); hideTip();});
 const mob=()=>W<760;
 let inset=0, insetT=0;
-function toScreen(x,y){
- const padX=mob()?34:70, bot=Math.max(mob()?30:120,botE), w=W-inset;
- return [padX+(x+1)/2*(w-padX*2), top0+(y+1)/2*(H-top0-bot)].map((v,k)=>v*view.z+(k?view.y:view.x));
+const CAM=4.5;
+function frameBox(){
+ const padX=mob()?26:60, bot=Math.max(mob()?30:110,botE), w=W-inset, h=H-top0-bot;
+ return {cx:w/2, cy:top0+h/2, sc:Math.max(60,Math.min(w/2-padX,h/2*1.15))};
+}
+/* wereld (x,y,z) → scherm: [x, y, schaal door perspectief, diepte -1 (achter) … 1 (voor)] */
+function toScreen(x,y,z){
+ const cy=Math.cos(view.yaw), sy=Math.sin(view.yaw), cp=Math.cos(view.pitch), sp=Math.sin(view.pitch);
+ const x1=x*cy-z*sy, z1=x*sy+z*cy, y1=y*cp-z1*sp, z2=y*sp+z1*cp;
+ const f=frameBox(), per=CAM/(CAM-z2);
+ return [f.cx+x1*per*f.sc*view.z+view.x, f.cy+y1*per*f.sc*view.z+view.y, per, z2];
+}
+/* scherm-vlak → wereld: om een route of netwerk plat naar je toe te leggen */
+function fromView(x,y){
+ const cy=Math.cos(view.yaw), sy=Math.sin(view.yaw), cp=Math.cos(view.pitch), sp=Math.sin(view.pitch);
+ const z1=-y*sp; return [x*cy+z1*sy, y*cp, -x*sy+z1*cy];
 }
 function clampView(){
- view.z=Math.max(1,Math.min(4,view.z));
+ view.z=Math.max(1,Math.min(4,view.z)); view.pitch=Math.max(-1.45,Math.min(1.45,view.pitch));
  if(view.z<=1.001){view.z=1;view.x=0;view.y=0;return;}
- const sl=40, w=W-inset;
- view.x=Math.min(sl,Math.max(w-w*view.z-sl,view.x));
- view.y=Math.min(sl,Math.max(H-H*view.z-sl,view.y));
+ const lx=(W-inset)*view.z/2, ly=H*view.z/2;
+ view.x=Math.max(-lx,Math.min(lx,view.x)); view.y=Math.max(-ly,Math.min(ly,view.y));
 }
-function zoomAt(px,py,z){const z0=view.z; view.z=Math.max(1,Math.min(4,z)); const f=view.z/z0; view.x=px-(px-view.x)*f; view.y=py-(py-view.y)*f; clampView();}
+function zoomAt(px,py,z){const f0=frameBox(), z0=view.z; view.z=Math.max(1,Math.min(4,z)); const f=view.z/z0; view.x=(px-f0.cx)-(px-f0.cx-view.x)*f; view.y=(py-f0.cy)-(py-f0.cy-view.y)*f; clampView();}
 function resetView(){view.z=1;view.x=0;view.y=0;}
-const RAD=n=>(mob()?4:5)+Math.sqrt(n.deg)*(mob()?1.5:2.1);
+function resetRot(){view.vy=view.vp=0;view.ty=ROT0.yaw;view.tp=ROT0.pitch;}
+const RAD=n=>((mob()?4:5)+Math.sqrt(n.deg)*(mob()?1.5:2.1))*n.ss;
 
 /* ---------- zichtbaarheid ---------- */
 const lensOk=e=>mode==='all'||e.d.l.includes(mode);
@@ -167,7 +194,9 @@ function bfs(a,b){
  if(!prev.has(b)) return null;
  const path=[]; let c=b; while(prev.get(c)){const p=prev.get(c); path.unshift(p.e); c=p.n;} return path;
 }
-function resetTargets(){N.forEach(n=>{n.tx=n.bx;n.ty=n.by;});}
+function resetTargets(){N.forEach(n=>{n.tx=n.bx;n.ty=n.by;n.tz=n.bz;});}
+/* doelpositie in het vlak naar je toe (zo blijft een route of netwerk leesbaar, ook na draaien) */
+function flat(n,x,y){[n.tx,n.ty,n.tz]=fromView(x,y);}
 function runQuery(){
  sel=null; hidePop();
  if(qtype==='pair'){
@@ -178,18 +207,19 @@ function runQuery(){
   const nodes=new Set([a]); path.forEach(e=>{nodes.add(e.a);nodes.add(e.b);});
   focus={type:'pair',a,b,path,nodes,edges:new Set(path)};
   /* route netjes op een lijn leggen */
+  resetView();
   const order=[a]; path.forEach(e=>order.push(order[order.length-1]===e.a?e.b:e.a));
-  order.forEach((n,k)=>{const t=order.length>1?k/(order.length-1):.5; n.tx=-.62+t*1.24; n.ty=-.62-Math.sin(t*Math.PI)*.18;});
-  status(); resetView(); if(mob()) hudOpen(false); select(path[0]);
+  order.forEach((n,k)=>{const t=order.length>1?k/(order.length-1):.5; flat(n,-.9+t*1.8,-.45-Math.sin(t*Math.PI)*.2);});
+  status(); if(mob()) hudOpen(false); select(path[0]);
  } else {
   resetTargets();
   if(!qx.id){focus=null; status(); return;}
   const x=byId[qx.id], es=EDG.filter(e=>lensOk(e)&&(e.a===x||e.b===x));
   const nodes=new Set([x]); es.forEach(e=>{nodes.add(e.a);nodes.add(e.b);});
   focus={type:'hood',x,nodes,edges:new Set(es)};
-  x.tx=0;x.ty=0; resetView(); if(mob()) hudOpen(false);
+  resetView(); flat(x,0,0); if(mob()) hudOpen(false);
   const nb=[...nodes].filter(n=>n!==x).sort((p,q)=>K.nodes.findIndex(z=>z[0]===p.id)-K.nodes.findIndex(z=>z[0]===q.id));
-  nb.forEach((n,k)=>{const a=-Math.PI/2+k/nb.length*Math.PI*2; n.tx=Math.cos(a)*.62; n.ty=Math.sin(a)*.78;});
+  nb.forEach((n,k)=>{const a=-Math.PI/2+k/nb.length*Math.PI*2; flat(n,Math.cos(a)*.95,Math.sin(a)*.85);});
   status();
  }
 }
@@ -411,17 +441,18 @@ pop.addEventListener('click',ev=>{
  const ed=t.closest('[data-ed]'); if(ed) return select(EDG[+ed.dataset.ed]);
  const p=t.closest('[data-p]'); if(p) openBody(p.dataset.p);
 });
-function edgeMid(e){const a=toScreen(e.a.cx,e.a.cy), b=toScreen(e.b.cx,e.b.cy); return [(a[0]+b[0])/2,(a[1]+b[1])/2];}
+function edgeMid(e){const a=e.a.sxy||[0,0], b=e.b.sxy||[0,0]; return [(a[0]+b[0])/2,(a[1]+b[1])/2];}
 let popXY=[0,0];
 function placePop(){
  if(!(sel||selN)||mob()){pop.style.maxHeight='';return;}
- const [mx,my]=selN?toScreen(selN.cx,selN.cy):edgeMid(sel), w=pop.offsetWidth, full=Math.min(H*.62,560), Wv=W-inset;
+ if(!(selN||sel.a).sxy) return;
+ const [mx,my]=selN?(selN.sxy||[0,0]):edgeMid(sel), w=pop.offsetWidth, full=Math.min(H*.62,560), Wv=W-inset;
  let x=mx-w/2, y, mh=full;
  const below=H-(my+22)-12, above=my-22-top0+30;
  if(selN){ mh=Math.min(full,H-top0-10); y=Math.max(top0-20,Math.min(H-mh-10,my-Math.min(pop.scrollHeight,mh)/2)); x=mx+44+w<Wv-10?mx+44:mx-44-w; }
  else {
   /* zoek een plek naast de verbinding: zo min mogelijk overlap met lijn en bolletjes */
-  const [ax,ay]=toScreen(sel.a.cx,sel.a.cy), [bx,by]=toScreen(sel.b.cx,sel.b.cy);
+  const [ax,ay]=sel.a.sxy, [bx,by]=sel.b.sxy;
   const hMax=Math.min(full,H-top0-10), hh=Math.min(pop.scrollHeight||hMax,hMax), g=26, yMin=top0-20;
   const clampY=y=>Math.max(yMin,Math.min(H-hh-10,y)), clampX=x=>Math.max(10,Math.min(Wv-w-10,x));
   const X0=Math.min(ax,bx), X1=Math.max(ax,bx), Y0=Math.min(ay,by), Y1=Math.max(ay,by), cands=[];
@@ -430,13 +461,15 @@ function placePop(){
    [my+g,Y1+g].forEach(cy=>cands.push([cx,cy,Math.min(hh,H-10-cy)]));
    [my-g,Y0-g].forEach(cb=>{const h=Math.min(hh,cb-yMin); cands.push([cx,cb-h,h]);});
   });
+  /* bij een route: ook onder het midden van de hele route proberen */
+  if(focus&&focus.nodes.size>2){const P=[...focus.nodes].map(n=>n.sxy).filter(Boolean); if(P.length){const xs=P.map(p=>p[0]), cy=Math.max(...P.map(p=>p[1]))+g+8; cands.push([(Math.min(...xs)+Math.max(...xs))/2-w/2,cy,Math.min(hh,H-10-cy)]);}}
   let best=null;
   cands.forEach(([cx,cy,h],k)=>{
    if(h<Math.min(240,hh)) return;
    const x0=clampX(cx), y0=Math.max(yMin,Math.min(H-h-10,cy)), x1=x0+w, y1=y0+h, pad=14;
    const inR=(px,py,q)=>px>x0-q&&px<x1+q&&py>y0-q&&py<y1+q;
    let sc=k*.05+(hh-h)*.03; for(let i=0;i<=40;i++){const t=i/40; if(inR(ax+(bx-ax)*t,ay+(by-ay)*t,pad)) sc+=10;}
-   if(inR(ax,ay,30)) sc+=200; if(inR(bx,by,30)) sc+=200;
+   if(inR(ax,ay,30)) sc+=200; if(inR(bx,by,30)) sc+=200; if(focus) focus.nodes.forEach(n=>{if(n.sxy&&inR(n.sxy[0],n.sxy[1],30)) sc+=120;});
    sc+=Math.hypot(x0+w/2-mx,y0+h/2-my)*.02;
    if(!best||sc<best.sc) best={sc,x:x0,y:y0,h};
   });
@@ -469,40 +502,62 @@ function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy; let t
 let mouse=null;
 function pick(x,y){
  let best=null,bd=1e9;
- N.forEach(n=>{ if(nodeAlpha(n)<.5) return; const [sx,sy]=n.sxy; const d=Math.hypot(x-sx,y-sy); if(d<RAD(n)*view.z**.5+(mob()?12:6)&&d<bd){bd=d;best={n};} });
+ /* bij overlap wint het bolletje dat het dichtst bij je is */
+ N.forEach(n=>{ if(nodeAlpha(n)<.5) return; const [sx,sy]=n.sxy; const d=Math.hypot(x-sx,y-sy); if(d<RAD(n)*view.z**.5+(mob()?12:6)){const sc=d-n.sz*12; if(sc<bd){bd=sc;best={n};}} });
  if(best) return best;
- const tol=mob()?14:9; bd=tol;
- EDG.forEach(e=>{ if(!edgeOn(e)) return; if(!focus&&ck&&!ckOn(e)) return; if(!focus&&emo&&!emoOn(e)) return; const d=segDist(x,y,e.a.sxy[0],e.a.sxy[1],e.b.sxy[0],e.b.sxy[1]); if(d<bd){bd=d;best={e};} });
+ const tol=mob()?14:9; bd=1e9;
+ EDG.forEach(e=>{ if(!edgeOn(e)) return; if(!focus&&ck&&!ckOn(e)) return; if(!focus&&emo&&!emoOn(e)) return; const d=segDist(x,y,e.a.sxy[0],e.a.sxy[1],e.b.sxy[0],e.b.sxy[1]); if(d<tol){const sc=d-(e.a.sz+e.b.sz)*1.5; if(sc<bd){bd=sc;best={e};}} });
  return best;
 }
 cv.addEventListener('pointermove',ev=>{
  const r=cv.getBoundingClientRect(); mouse=[ev.clientX-r.left,ev.clientY-r.top];
+ if(dragged&&ptr.size) return;
  const p=pick(mouse[0],mouse[1]); hover=p&&p.e||null; hoverNode=p&&p.n||null;
- cv.style.cursor=p?'pointer':'default';
+ cv.style.cursor=p?'pointer':'grab';
 });
 cv.addEventListener('pointerleave',()=>{hover=null;hoverNode=null;mouse=null;});
-const ptr=new Map(); let pinch=null, dragged=false, panFrom=null;
+const ptr=new Map(); let pinch=null, dragged=false, drag=null, lastMv=0;
 const rel=ev=>{const r=cv.getBoundingClientRect(); return [ev.clientX-r.left,ev.clientY-r.top];};
+function startDrag(p,pan){drag={p,last:p,pan,x:view.x,y:view.y};}
 cv.addEventListener('pointerdown',ev=>{
- ptr.set(ev.pointerId,rel(ev)); dragged=false;
- if(ptr.size===2){const [a,b]=[...ptr.values()]; pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:view.z,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}; dragged=true;}
- else panFrom={p:rel(ev),x:view.x,y:view.y};
+ ptr.set(ev.pointerId,rel(ev)); dragged=false; view.vy=view.vp=0; view.ty=view.tp=null;
+ try{cv.setPointerCapture(ev.pointerId);}catch(_){}
+ if(ptr.size===2){const [a,b]=[...ptr.values()]; pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:view.z,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}; dragged=true; drag=null;}
+ else startDrag(rel(ev),ev.shiftKey||ev.button===1||ev.button===2);
 });
+cv.addEventListener('contextmenu',ev=>ev.preventDefault());
 cv.addEventListener('pointermove',ev=>{
  if(!ptr.has(ev.pointerId)) return;
  const q=rel(ev); ptr.set(ev.pointerId,q);
  if(pinch&&ptr.size>=2){
+  /* twee vingers: knijpen = zoomen, samen schuiven = verplaatsen */
   const [a,b]=[...ptr.values()], m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
   zoomAt(pinch.m[0],pinch.m[1],pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d);
-  view.x+=m[0]-pinch.m[0]; view.y+=m[1]-pinch.m[1]; pinch.m=m; pinch.z=view.z; pinch.d=Math.hypot(a[0]-b[0],a[1]-b[1])||1; clampView();
- } else if(panFrom&&view.z>1){
-  const dx=q[0]-panFrom.p[0], dy=q[1]-panFrom.p[1];
-  if(dragged||Math.hypot(dx,dy)>8){dragged=true; view.x=panFrom.x+dx; view.y=panFrom.y+dy; clampView(); hover=null;}
+  if(view.z>1){view.x+=m[0]-pinch.m[0]; view.y+=m[1]-pinch.m[1];} pinch.m=m; pinch.z=view.z; pinch.d=Math.hypot(a[0]-b[0],a[1]-b[1])||1; clampView();
+ } else if(drag){
+  const dx=q[0]-drag.p[0], dy=q[1]-drag.p[1];
+  if(!dragged&&Math.hypot(dx,dy)<5) return;
+  dragged=true; hover=null; hoverNode=null; cv.style.cursor='grabbing';
+  if(drag.pan&&view.z>1){view.x=drag.x+dx; view.y=drag.y+dy; clampView();}
+  else { /* één vinger of muis: de ruimte draaien */
+   const sx=q[0]-drag.last[0], sy=q[1]-drag.last[1], k=mob()?.009:.007, now=performance.now(), dt=Math.max(8,now-lastMv);
+   view.yaw-=sx*k; view.pitch-=sy*k; clampView();
+   view.vy=-sx*k/dt; view.vp=-sy*k/dt; lastMv=now;
+  }
+  drag.last=q;
  }
 });
-const ptrUp=ev=>{ptr.delete(ev.pointerId); if(ptr.size<2) pinch=null; if(!ptr.size) panFrom=null; else {const p=[...ptr.values()][0]; panFrom={p,x:view.x,y:view.y};}};
+const ptrUp=ev=>{ptr.delete(ev.pointerId); if(ptr.size<2) pinch=null;
+ if(!ptr.size){ drag=null; if(performance.now()-lastMv>80){view.vy=view.vp=0;} cv.style.cursor='default'; }
+ else {const p=[...ptr.values()][0]; startDrag(p,false); view.vy=view.vp=0;}};
 cv.addEventListener('pointerup',ptrUp); cv.addEventListener('pointercancel',ptrUp);
 cv.addEventListener('wheel',ev=>{ev.preventDefault(); const [x,y]=rel(ev); zoomAt(x,y,view.z*Math.exp(-ev.deltaY*.0015));},{passive:false});
+/* pijltjestoetsen draaien de ruimte ook */
+document.addEventListener('keydown',e=>{
+ if(e.target.closest&&e.target.closest('input,textarea,select,button,a,.pop')) return;
+ const d={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key]; if(!d) return;
+ e.preventDefault(); view.ty=(view.ty??view.yaw)+d[0]; view.tp=Math.max(-1.45,Math.min(1.45,(view.tp??view.pitch)+d[1]));
+});
 cv.addEventListener('click',ev=>{
  if(dragged){dragged=false; return;}
  if(mob()&&hud.classList.contains('open')) hudOpen(false);
@@ -515,7 +570,8 @@ document.addEventListener('pointerdown',ev=>{ if(!(sel||selN)||mob()) return; co
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ if(side.classList.contains('on')) $('sideX').click(); else hidePop(); }});
 
 /* ---------- tekenen ---------- */
-const sparks=[], labs=[];
+const sparks=[], labs=[], ORD=N.slice(), EORD=EDG.slice();
+const STARS=[]; for(let i=0;i<160;i++){const u=rnd()*2-1, t=rnd()*6.283, r=1.6+rnd()*1.0, q=Math.sqrt(1-u*u); STARS.push([Math.cos(t)*q*r,u*r,Math.sin(t)*q*r,.3+rnd()*.7,.8+rnd()*1.4]);}
 function spark(e,n){
  const [ax,ay]=e.a.sxy,[bx,by]=e.b.sxy;
  for(let k=0;k<n;k++){const t=Math.random(), ox=(Math.random()-.5)*18, oy=(Math.random()-.5)*18;
@@ -541,12 +597,29 @@ function frame(now){
  botE+=(botT-botE)*Math.min(1,k*3);
  top0+=(topT-top0)*Math.min(1,k*3);
  if(!mob()){ const hl=Math.round((W-inset)/2)+'px'; if(hud.style.left!==hl){ hud.style.left=hl; hud.style.width=`min(900px, ${Math.round(W-inset-24)}px)`; } }
- N.forEach(n=>{n.cx+=(n.tx-n.cx)*k*2.2; n.cy+=(n.ty-n.cy)*k*2.2;
-  const [sx,sy]=toScreen(n.cx,n.cy), b=reduce?0:1;
-  n.sxy=[sx+Math.sin(tm*n.sp+n.ph)*4*b, sy+Math.cos(tm*n.sp*.8+n.ph2)*4*b];});
+ /* draaien: naijlen na loslaten, of zacht naar een doelhoek */
+ if(!ptr.size){
+  if(view.ty!=null||view.tp!=null){
+   if(view.ty!=null){view.yaw+=(view.ty-view.yaw)*Math.min(1,k*3); if(Math.abs(view.ty-view.yaw)<.001){view.yaw=view.ty;view.ty=null;}}
+   if(view.tp!=null){view.pitch+=(view.tp-view.pitch)*Math.min(1,k*3); if(Math.abs(view.tp-view.pitch)<.001){view.pitch=view.tp;view.tp=null;}}
+  } else if(Math.abs(view.vy)+Math.abs(view.vp)>1e-5&&!reduce){
+   view.yaw+=view.vy*dt; view.pitch=Math.max(-1.45,Math.min(1.45,view.pitch+view.vp*dt));
+   const fr=Math.pow(.05,dt/1000); view.vy*=fr; view.vp*=fr;
+  }
+ }
+ /* sterren in de ruimte: laten zien dat je draait */
+ STARS.forEach(st=>{const [x,y,p,z]=toScreen(st[0],st[1],st[2]); if(p<=0||p>2.4) return; ctx.globalAlpha=st[3]*(.25+.5*(z+2)/4); ctx.fillStyle='#cfc8ff'; ctx.fillRect(x,y,st[4]*p,st[4]*p);});
+ ctx.globalAlpha=1;
+ N.forEach(n=>{n.cx+=(n.tx-n.cx)*k*2.2; n.cy+=(n.ty-n.cy)*k*2.2; n.cz+=(n.tz-n.cz)*k*2.2;
+  const [sx,sy,per,z]=toScreen(n.cx,n.cy,n.cz), b=reduce?0:1;
+  n.ss=per; n.sz=z; n.df=.36+.64*Math.max(0,Math.min(1,(z+1)/2));
+  n.sxy=[sx+Math.sin(tm*n.sp+n.ph)*3*b*per, sy+Math.cos(tm*n.sp*.8+n.ph2)*3*b*per];});
+ /* achterste eerst tekenen */
+ EORD.sort((p,q)=>(p.a.sz+p.b.sz)-(q.a.sz+q.b.sz));
+ ORD.sort((p,q)=>p.sz-q.sz);
  /* lijnen */
  ctx.lineCap='round';
- EDG.forEach(e=>{
+ EORD.forEach(e=>{
   if(e===hover||e===sel) return;
   const on=edgeOn(e); let al=on?(focus?.75:.26):(lensOk(e)?.035:.02);
   const inLens=ck&&e.d.c.includes(ck);
@@ -558,7 +631,8 @@ function frame(now){
   const gr=ctx.createLinearGradient(ax,ay,bx,by);
   const ca=inLens?CK[ck].c:inEmo?emo.c:e.a.c, cb=inLens?CK[ck].c:inEmo?emo.c:e.b.c;
   gr.addColorStop(0,ca); gr.addColorStop(1,cb);
-  ctx.globalAlpha=al; ctx.strokeStyle=gr; ctx.lineWidth=focus&&on?2.2:inLens||inEmo?1.8:1.2;
+  const dep=(e.a.df+e.b.df)/2, pw=(e.a.ss+e.b.ss)/2;
+  ctx.globalAlpha=al*(al>.5?Math.max(.6,dep):dep); ctx.strokeStyle=gr; ctx.lineWidth=(focus&&on?2.2:inLens||inEmo?1.8:1.2)*pw;
   ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
  });
  ctx.globalAlpha=1;
@@ -571,8 +645,8 @@ function frame(now){
  ctx.globalAlpha=1;
  /* bolletjes */
  const hot=new Set(); [sel,hover].forEach(e=>{if(e){hot.add(e.a);hot.add(e.b);}}); if(emo&&emo.node&&!focus) hot.add(emo.node); if(selN) hot.add(selN);
- N.forEach(n=>{
-  const a=nodeAlpha(n), [x,y]=n.sxy, r=RAD(n)*(hot.has(n)||n===hoverNode?1.25:1);
+ ORD.forEach(n=>{
+  const a0=nodeAlpha(n), a=a0*(hot.has(n)||n===hoverNode?1:Math.max(a0>.5&&focus?.7:0,n.df)), [x,y]=n.sxy, r=RAD(n)*(hot.has(n)||n===hoverNode?1.25:1);
   ctx.globalAlpha=a;
   const gl=ctx.createRadialGradient(x,y,0,x,y,r*3.2); gl.addColorStop(0,n.c+'66'); gl.addColorStop(1,n.c+'00');
   ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(x,y,r*3.2,0,7); ctx.fill();
@@ -580,17 +654,17 @@ function frame(now){
   ctx.fillStyle='rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(x-r*.3,y-r*.3,r*.35,0,7); ctx.fill();
   if(hot.has(n)){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+3,0,7);ctx.stroke();}
   const big=hot.has(n)||n===hoverNode||(focus&&focus.nodes.has(n));
-  if(a>.5||big) labs.push({n,a,x,y:y+r+14,big});
+  if(a0>.5||big) labs.push({n,a,x,y:y+r+14,big});
  });
  /* labels: belangrijkste eerst; op mobiel vallen labels weg die anders over elkaar liggen */
- labs.sort((p,q)=>(q.big-p.big)||(q.n.deg-p.n.deg));
- const taken=[], cull=mob();
+ labs.sort((p,q)=>(q.big-p.big)||(q.n.sz-p.n.sz));
+ const taken=[], cull=true;
  ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='rgba(0,0,0,.85)';
  labs.forEach(({n,a,x,y,big})=>{
-  const fs=big?(mob()?13:14):(mob()?10.5:12);
+  const fs=(big?(mob()?13:14):(mob()?10.5:12))*Math.max(.85,Math.min(1.15,n.ss));
   ctx.font=`${big?700:600} ${fs}px Manrope, Inter, sans-serif`;
   if(cull){ const w=ctx.measureText(name(n)).width/2+2, bx=[x-w,y-fs,x+w,y+3];
-   if(taken.some(t=>bx[0]<t[2]&&bx[2]>t[0]&&bx[1]<t[3]&&bx[3]>t[1])) return; taken.push(bx); }
+   if(!big&&taken.some(t=>bx[0]<t[2]&&bx[2]>t[0]&&bx[1]<t[3]&&bx[3]>t[1])) return; taken.push(bx); }
   ctx.globalAlpha=a*(big?1:.78); ctx.strokeText(name(n),x,y); ctx.fillStyle=big?'#fff':'#d8d2e8'; ctx.fillText(name(n),x,y);
  });
  labs.length=0;
@@ -602,13 +676,13 @@ function frame(now){
 /* ---------- terug naar het overzicht ---------- */
 const back=$('back');
 function placeBack(){
- const on=!!(focus||ck||emo||selN||mode!=='all'||view.z>1.01);
+ const on=!!(focus||ck||emo||selN||mode!=='all'||view.z>1.01||Math.abs(view.yaw-ROT0.yaw)>.6||Math.abs(view.pitch-ROT0.pitch)>.6);
  if(back.hidden===on) back.hidden=!on;
  if(!on) return;
  const x=W-inset-(mob()?28:36), y=top0;
  back.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
 }
-back.addEventListener('click',()=>{resetView(); mode='all'; ck=null; es={c:null,m:null,l:null}; emo=null; hideTip(); clearAll(); texts();});
+back.addEventListener('click',()=>{resetView(); resetRot(); mode='all'; ck=null; es={c:null,m:null,l:null}; emo=null; hideTip(); clearAll(); texts();});
 
 /* ---------- start ---------- */
 const pm=params.get('mode'); if(pm==='h'||pm==='e'){mode=pm; ck=pm==='h'?'heart':'eye';}
