@@ -109,8 +109,7 @@ body{overflow:hidden}
 /* terug-pijltje */
 .back{position:absolute;left:0;top:0;z-index:9;width:40px;height:40px;min-height:0;padding:0;margin:-20px 0 0 -20px;display:grid;place-items:center;border-radius:50%;color:#fff}
 .back[hidden]{display:none}
-.back span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(20,17,30,.9);box-shadow:0 0 0 1.5px rgba(242,210,92,.75),0 0 16px rgba(242,210,92,.45);transition:background .2s}
-.back svg{animation:backspin 2.6s linear infinite}
+.back span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(20,17,30,.9);box-shadow:0 0 0 1.5px rgba(242,210,92,.75),0 0 16px rgba(242,210,92,.45);transition:background .2s}
 .back:hover span{background:rgba(242,210,92,.3)}
 @keyframes backspin{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.back svg{animation:none}}
@@ -212,7 +211,7 @@ body{overflow:hidden}
    <div class="filt" id="filt" hidden></div>
   </div>
   <div class="legend" id="legend"></div>
-  <button class="back" id="back" hidden><span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span></button>
+  <button class="back" id="back" hidden><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
   <div class="emos" id="emos" hidden></div>
   <div class="etip" id="etip" role="tooltip"></div>
   <div class="pop" id="pop" role="dialog" aria-live="polite"></div>

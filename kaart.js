@@ -585,9 +585,7 @@ function placeBack(){
  const on=!!(focus||ck||emo||selN||mode!=='all'||view.z>1.01);
  if(back.hidden===on) back.hidden=!on;
  if(!on) return;
- const c=focus?(focus.type==='hood'?focus.x:focus.a):selN||(emo&&emo.node)||null;
- let x,y;
- if(c&&c.sxy){const r=RAD(c); x=c.sxy[0]-r-26; y=c.sxy[1]-r-18;} else {x=mob()?28:36; y=top0;}
+ const x=W-inset-(mob()?28:36), y=top0;
  back.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
 }
 back.addEventListener('click',()=>{resetView(); mode='all'; ck=null; es={c:null,m:null,l:null}; emo=null; hideTip(); clearAll(); texts();});
