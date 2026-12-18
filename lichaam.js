@@ -13,6 +13,7 @@ const T={
   introH:'Kies een lichaamsdeel',introP:'Je lichaam vertelt je vaak sneller wat je voelt dan je hoofd. Wie een gevoel tegenhoudt, spant een spier aan. Hier zie je per lichaamsdeel welke gevoelens er vaak zitten en hoe ze samenhangen.',
   emH:'Emoties die hier leven',connH:'Verbindingen op de emotiekaart',srcH:'Bronnen',tr:'transcript',all:'← Alle lichaamsdelen',
   ck:'Chakra',none:'Nog geen verbindingen die hier direct naar verwijzen.',
+  insH:'Meer inzichten uit het lichaam',
   disc:'Geen medisch advies: houden klachten aan, ga dan naar een huisarts.',
   nogl:'Je browser kan het 3D-lichaam niet tonen. Kies hieronder een lichaamsdeel.'},
  en:{title:'Body map · Happiness MMR',eb:'Body map',h1:'Where do you feel it?',lead:'Click a body part or muscle group. Drag to rotate the body.',
@@ -20,6 +21,7 @@ const T={
   introH:'Pick a body part',introP:'Your body often tells you what you feel faster than your mind. Holding back a feeling means tightening a muscle. Here you can see, per body part, which feelings often live there and how they connect.',
   emH:'Emotions that live here',connH:'Connections on the emotion map',srcH:'Sources',tr:'transcript',all:'← All body parts',
   ck:'Chakra',none:'No connections point here directly yet.',
+  insH:'More insights from the body',
   disc:'No medical advice: if symptoms persist, see a doctor.',
   nogl:'Your browser cannot show the 3D body. Pick a body part below.'}
 };
@@ -201,8 +203,8 @@ function select(id,turn){
 }
 
 /* ---------- paneel ---------- */
-function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':s.who==='teal'?'Teal Swan':s.who==='brach'?'Tara Brach':'Joe Hudson';
- return `<li><span class="who ${s.who}">${who}</span><a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>${s.tr?` · <a href="${s.tr}" target="_blank" rel="noopener">${L.tr}</a>`:''}</li>`;}
+function srcLine(k){const s=K.src[k]; const t=lang==='en'&&s.en?s.en:s.t; const who=s.by?s.by:s.who==='eigen'?(lang==='en'?'Own insight':'Eigen inzicht'):s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':s.who==='teal'?'Teal Swan':s.who==='brach'?'Tara Brach':'Joe Hudson';
+ return `<li><span class="who ${s.who}">${who}</span>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}${s.tr?` · <a href="${s.tr}" target="_blank" rel="noopener">${L.tr}</a>`:''}</li>`;}
 const nName=id=>{const n=NODE[id]; return lang==='nl'?n[1]:n[2];};
 const famC=id=>K.F[NODE[id][3]];
 const mapHref=q=>`emotiekaart.html?${q}`;
@@ -226,6 +228,7 @@ function texts(){
   ${B[2].map(p=>`<p>${esc(p)}</p>`).join('')}
   <h4>${L.emH}</h4><div class="chips">${b.e.map(id=>`<a class="chip" data-e="${id}" href="${mapHref('e='+id)}"${tgt}><i style="background:${famC(id)}"></i>${esc(nName(id))}</a>`).join('')}</div>
   <h4>${L.connH}</h4>${conns.length?`<ul class="conns">${conns.map(e=>`<li><a data-a="${e.a}" data-b="${e.b}" href="${mapHref('a='+e.a+'&b='+e.b)}"${tgt}><b>${esc(nName(e.a))} ⟷ ${esc(nName(e.b))}</b><small>${esc((e[lang]||e.nl)[0])}</small></a></li>`).join('')}</ul>`:`<p style="color:var(--mute);font-size:13px">${L.none}</p>`}
+  ${b.ins&&b.ins.length?`<h4>${L.insH}</h4><ul class="conns ins">${b.ins.map(([n,i])=>`<li><a data-e="${n}" href="${mapHref('e='+n)}"${tgt}><b>${esc(nName(n))}</b><small>${esc(K.ins[n][i][lang==='en'?1:0])}</small></a></li>`).join('')}</ul>`:''}
   <h4>${L.srcH}</h4><ul class="srcs">${b.s.map(srcLine).join('')}</ul>
   <p class="note">${L.disc}</p>`;
  info.scrollTop=0;
