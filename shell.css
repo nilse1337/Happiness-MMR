@@ -48,5 +48,5 @@ button.chip:hover,a.chip:hover{border-color:rgba(242,210,92,.6)}
 .srcs li{font-size:13px;line-height:1.4;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--edge)}
 .srcs small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .who{display:inline-block;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;padding:1px 8px;border-radius:999px;margin-right:6px;color:#120d18;vertical-align:1px}
-.who.joe{background:#3fbf8a}.who.drk{background:#7b86ec}.who.aoa{background:#9fd8bf}.who.teal{background:#5fc8d8}
+.who.joe{background:#3fbf8a}.who.drk{background:#7b86ec}.who.aoa{background:#9fd8bf}.who.teal{background:#5fc8d8}.who.brach{background:#e0a96d}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
