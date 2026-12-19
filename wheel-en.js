@@ -163,3 +163,4 @@ W.en.M.anger.push(
  'Something feels wrong or distasteful; you disapprove and want distance from it.');
 W.en.M.fear.push('You avoid something because it feels scary; you hesitate and postpone, while the feeling keeps waiting.');
 W.en.C.anger[0]='Anger says: a boundary has been crossed, or you sense it is about to be, or something feels unfair. It gives you energy to stand up for yourself.';
+Object.assign(W.en.ui,{whatH:'What it is',recogH:'How to recognise it',mapH:'On the emotion map',mapLink:'See this emotion on the emotion map',mapLinkN:'See all {n} insights on the emotion map'});

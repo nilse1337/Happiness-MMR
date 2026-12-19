@@ -87,6 +87,18 @@ function crumbs(){
 }
 function chips(items){ return `<div class="wchips">${items.map(s=>`<button class="wchip" data-p="${s.to.join(',')}" style="--c:${s.color}"${s.sel?' aria-current="true"':''}>${esc(s.label)}</button>`).join('')}</div>`; }
 function rankBtn(n){ return n?`<button class="wrank" data-e="${n}">${fill(U.rankLink,{n})}</button>`:''; }
+/* Koppeling met de emotiekaart (kaart-data.js wordt op dagboek.html pas geladen als het wiel er staat) */
+const nn=s=>String(s).toLowerCase();
+function mapNode(p){
+  const K=window.KAART; if(!K) return null;
+  const idx=K._wIdx||(K._wIdx=(()=>{const o={}; K.nodes.forEach(n=>{o[nn(n[1])]=n;o[nn(n[2])]=n;}); for(const id in K.alias||{}){const n=K.nodes.find(x=>x[0]===id); if(n) K.alias[id].forEach(a=>{if(!o[nn(a)]) o[nn(a)]=n;});} return o;})());
+  for(let d=p.length;d>0;d--){ const q=p.slice(0,d), k=core(q[0]);
+    const nl=d===1?k.nl:d===2?k.m[q[1]][1]:k.m[q[1]][3][q[2]][1], en=d===1?k.en:d===2?k.m[q[1]][0]:k.m[q[1]][3][q[2]][0];
+    const n=idx[nn(nl)]||idx[nn(en)]; if(n) return n; }
+  return null;
+}
+if(full&&!window.KAART){ const sc=document.createElement('script'); sc.src='kaart-data.js'; sc.onload=()=>{ if(path.length) info(); }; document.head.appendChild(sc); }
+const sec=(h,body,cls)=>`<section class="wsec${cls?' '+cls:''}"><h4>${h}</h4>${body}</section>`;
 function info(){
   let h='';
   if(!path.length){
@@ -94,24 +106,27 @@ function info(){
   } else {
     const k=core(path[0]), C=T.C[k.k];
     const head=`<div class="wtag" style="--c:${k.c}">${esc(trail(path))}</div>`;
+    const desc=path.length===1?C[0]:T.M[k.k][path[1]];
+    const H=window.WH&&(WH[lang]||WH.nl)[WH.key(path)], hu=window.WH&&(WH.ui[lang]||WH.ui.nl);
+    h=head+`<h3>${esc(name(path))}</h3>`+`<div class="wsecs">`
+     +sec(U.whatH,`<p>${desc}</p>`)
+     +(H?sec(U.recogH,`<dl class="wdl"><dt>${hu.body}</dt><dd>${H[0]}</dd><dt>${hu.when}</dt><dd>${H[1]}</dd><dt>${hu.like}</dt><dd>${H[2]}</dd></dl>`)
+        :(path.length===1?sec(U.body,`<p>${C[1]}</p>`):''))
+     +sec(U.needs,`<p class="wneeds">${needsOf(path).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`);
     if(path.length===1){
       const cope=W.arch.map((a,i)=>a.core===k.k?T.A[i].n+' ('+T.A[i].c+')':null).filter(Boolean);
-      h=head+`<h3>${esc(k[lang])}</h3><p>${C[0]}</p>`+helpHtml(path)
-       +`<h4>${U.needs}</h4><p class="wneeds">${needsOf(path).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`
-       +`<h4>${U.body}</h4><p>${C[1]}</p>`
-       +(cope.length?`<h4>${U.cope}</h4><p>${cope.map(esc).join(', ')}</p>`:'')
-       +`<h4>${U.deeper}</h4>`+chips(segs(path));
-    } else {
-      const m=k.m[path[1]], desc=T.M[k.k][path[1]];
-      h=head+`<h3>${esc(name(path))}</h3><p>${desc}</p>`+helpHtml(path)
-       +`<h4>${U.needs}</h4><p class="wneeds">${needsOf(path).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`;
-      if(path.length===2) h+=`<h4>${U.deeper}</h4>`+chips(segs(path));
-      else {
-        h+=`<h4>${U.askH}</h4><ul>${U.ask.map(q=>`<li>${q}</li>`).join('')}</ul>`
-          +`<div class="wacts"><button class="cta sm" id="wlog">${U.logBtn}</button><button class="ghost" id="wuse">${U.useBtn}</button></div>`;
-      }
-      h+=`<p class="wnote">${rankBtn(rankOf(path))}</p>`;
+      if(cope.length) h+=sec(U.cope,`<p>${cope.map(esc).join(', ')}</p>`);
     }
+    const n=mapNode(path);
+    if(n){ const K=window.KAART, cnt=(K.ins[n[0]]||[]).length;
+      h+=sec(U.mapH,`<p><b>${esc(lang==='en'?n[2]:n[1])}</b>: ${esc(lang==='en'?n[5]:n[4])}</p><a class="wmap" href="emotiekaart.html?e=${n[0]}">${fill(cnt?U.mapLinkN:U.mapLink,{n:cnt})} →</a>`); }
+    if(path.length===3){
+      h+=sec(U.askH,`<ul>${U.ask.map(q=>`<li>${q}</li>`).join('')}</ul>`)
+        +`<div class="wacts"><button class="cta sm" id="wlog">${U.logBtn}</button><button class="ghost" id="wuse">${U.useBtn}</button></div>`;
+    }
+    h+=`</div>`;
+    if(path.length<3) h+=`<h4>${U.deeper}</h4>`+chips(segs(path));
+    if(path.length>1) h+=`<p class="wnote">${rankBtn(rankOf(path))}</p>`;
   }
   $('winfo').innerHTML=h;
 }

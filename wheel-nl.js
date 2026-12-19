@@ -167,3 +167,4 @@ W.nl.M.anger.push(
  'Iets voelt verkeerd of onsmakelijk; je keurt het af en wilt er afstand van.');
 W.nl.M.fear.push('Je ontwijkt iets omdat het spannend voelt; je aarzelt en stelt uit, terwijl het gevoel blijft wachten.');
 W.nl.C.anger[0]='Boosheid zegt: er is een grens overschreden, of je voelt dat dat gaat gebeuren, of iets voelt oneerlijk. Het geeft energie om voor jezelf op te komen.';
+Object.assign(W.nl.ui,{whatH:'Wat het is',recogH:'Zo herken je het',mapH:'Op de emotiekaart',mapLink:'Bekijk deze emotie op de emotiekaart',mapLinkN:'Bekijk alle {n} inzichten op de emotiekaart',cope:'Patronen die dit gevoel vaak afdekken'});
