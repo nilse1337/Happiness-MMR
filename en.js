@@ -445,3 +445,6 @@ emoQA:'Which emotion have you recognised most over the past 14 days?',
 emoHintA:'Start with the main emotion that is closest and click further. Every emotion shows what you notice in your body, when it often comes and a comparison. Choose what fits best; it does not have to be exact.'
 });
 }
+
+/* ===== Test on its own page (test.html) ===== */
+Object.assign(L.en.ui,{start:'Go to the test'});
