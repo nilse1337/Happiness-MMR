@@ -121,6 +121,7 @@ body{overflow:hidden}
 /* informatievak */
 .pop{position:absolute;z-index:12;width:min(400px,calc(100% - 24px));max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain;border-radius:20px;background:#120f1c;border:1px solid rgba(255,59,79,.45);box-shadow:0 0 0 1px rgba(255,59,79,.1),0 30px 80px rgba(0,0,0,.7),0 0 40px rgba(255,59,79,.15);padding:16px 18px 18px;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .2s,transform .2s;pointer-events:none}
 .pop.on{opacity:1;transform:none;pointer-events:auto}
+@media(hover:hover) and (min-width:761px){.pop.on:not(:hover):not(:focus-within){opacity:.38}}
 .pop .x{position:absolute;top:8px;right:8px;width:36px;min-height:36px;border-radius:50%;font-size:20px;color:var(--mute);background:rgba(255,255,255,.05)}
 .pop .x:hover{color:var(--ink)}
 .pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:Manrope,sans-serif;font-weight:800;font-size:13px;padding-right:36px}
