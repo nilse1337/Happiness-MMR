@@ -453,3 +453,19 @@ emoQA:'Welke emotie herken je het meest van de afgelopen 14 dagen?',
 emoHintA:'Begin bij de hoofdemotie die er het meest op lijkt en klik dan verder. Bij elke emotie staat wat je in je lijf merkt, wanneer het vaak komt en een vergelijking. Kies wat het meest klopt; het hoeft niet precies te zijn.'
 });
 }
+/* Schuldgevoel als eigen blokkade (blokkades.js): twee extra vragen, met autismevriendelijke tweeling */
+{
+L.nl.SQ.push(
+['Hoe vaak blijf je je schuldig voelen over iets, ook als je het al hebt goedgemaakt of als het niet jouw schuld was?',['Bijna altijd','Vaak','Soms','Zelden','Bijna nooit'],'guilt'],
+['Als je iets voor jezelf kiest (nee zeggen, rust nemen, iets leuks doen), wat gebeurt er dan meestal?',['Ik voel me zo schuldig dat ik het niet doe','Ik doe het, maar voel me er de hele tijd schuldig over','Dat wisselt','Ik voel even een steekje, en dat gaat over','Ik kan voor mezelf kiezen en tegelijk om de ander geven'],'guilt']
+);
+L.nl.SQA.push(
+['Hoe vaak denk je terug aan iets wat je fout deed of wat misschien jouw schuld was, terwijl het al is opgelost of niet aan jou lag?',['Bijna elke dag (12 tot 14 van de 14 dagen)','Vaak (8 tot 11 van de 14 dagen)','Soms (4 tot 7 van de 14 dagen)','Zelden (1 tot 3 van de 14 dagen)','Nooit (0 dagen)'],'guilt','Bijvoorbeeld: je blijft sorry zeggen, je denkt er \'s avonds nog aan, of je doet extra veel voor iemand om het goed te maken.'],
+['Als je nee zegt of iets voor jezelf doet (rust nemen, iets leuks doen), wat doe je dan meestal?',['Ik doe het niet, omdat ik denk dat het niet mag of dat ik de ander tekortdoe.','Ik doe het, maar ik blijf erover nadenken of sorry zeggen.','Dat verschilt per keer.','Ik denk er kort aan en ga daarna verder met wat ik koos.','Ik doe het en houd ook rekening met de ander. Daarna hoef ik er niet meer aan te denken.'],'guilt','Kies wat het meest lijkt op wat er de afgelopen 14 dagen gebeurde.']
+);
+Object.assign(L.nl.ui,{
+lead:'Beantwoord 22 korte vragen en ontdek welke emotie nu het meest bij je past. Je ziet ook wat je nu het meest blokkeert, zoals schaamte, schuld, verdoving of piekeren. Bij elke rank zie je wat je helpt en waar je op kunt letten.',
+how:[['Beantwoord de vragen','21 vragen over de afgelopen twee weken, waaronder schaamte, schuld en projectie, en één emotie die je het meest herkent.'],['Zie waar je nu bent','Je score van 0 tot 4400 MMR geeft je een plek op een cirkel van 22 ranks, plus wat je nu het meest blokkeert.'],['Rol naar binnen','Per rank: wat je kunt doen, welke blokkades daar vaak spelen, Hoe?-knoppen met oefeningen, boeken en video\'s, en klikbare emoties met uitleg.']],
+rMore:'Let hierop en verdieping'
+});
+}

@@ -37,9 +37,9 @@ function card(n,me){
   <div class="body"><div class="tags"><span>${rng(n)} MMR</span><span>${U.guna}: ${guna}</span><span>${n<=7?U.up:U.down}</span></div>
   <h4>${U.feel}</h4><p>${feel}</p>
   <h4>${U.grow}</h4><ul>${grow.map(g=>tip(g,n)).join('')}</ul>
-  <h4 class="down">${U.watch}</h4><ul>${watch.map(g=>`<li>${g}</li>`).join('')}</ul>
+  ${me?`<details class="rmore"><summary>${U.rMore||U.watch}</summary><div>`:''}<h4 class="down">${U.watch}</h4><ul>${watch.map(g=>`<li>${g}</li>`).join('')}</ul>
   <div class="lens">${drk} <b>– <a href="https://www.youtube.com/@HealthyGamerGG">Dr. K @healthygamergg</a></b></div>
-  <div class="lens">${joe} <b>– <a href="https://www.youtube.com/@artofaccomplishment">Joe Hudson @artofaccomplishment</a></b><a class="more" href="${yt(['artofaccomplishment',KW[n-1]])}">${fill(U.joeMore,{q:KW[n-1]})} ›</a></div></div>${me?'</article>':'</details>'}`;
+  <div class="lens">${joe} <b>– <a href="https://www.youtube.com/@artofaccomplishment">Joe Hudson @artofaccomplishment</a></b><a class="more" href="${yt(['artofaccomplishment',KW[n-1]])}">${fill(U.joeMore,{q:KW[n-1]})} ›</a></div>${me?'</div></details>':''}</div>${me?'</article>':'</details>'}`;
 }
 
 /* ---------- pop-up met uitklapbare regels ---------- */
@@ -179,17 +179,36 @@ $('mode').addEventListener('click',e=>{
 function score(a){
   const k=NQ(), avg=a.slice(0,k).reduce((x,y)=>x+y,0)/k;
   const mmr=Math.max(0,Math.min(4399,Math.round(0.55*(avg/4*4399)+0.45*(lo(a[k])+100))));
-  const dims={in:[],out:[],proj:[]};
+  const dims={in:[],out:[],proj:[],guilt:[]};
   D.SQ.forEach((q,i)=>dims[q[2]].push(a[D.Q.length+i]));
-  const sh={}; for(const d in dims) sh[d]=Math.round(100-dims[d].reduce((x,y)=>x+y,0)/dims[d].length/4*100);
+  const sh={}; for(const d in dims) if(dims[d].length) sh[d]=Math.round(100-dims[d].reduce((x,y)=>x+y,0)/dims[d].length/4*100);
   return {mmr,sh,a:a.slice()};
 }
-function shameHtml(sh){
-  const lv=p=>p<34?0:p<67?1:2;
-  const tp={in:'schaamte',out:'schaamte',proj:'projectie'};
-  return `<h3>${U.shameH}</h3><p>${U.shameP}</p>`+Object.keys(sh).map(d=>`<div class="dim"><div class="top">${U.shameDims[d]}<span>${sh[d]}% · ${U.shameLvl[lv(sh[d])]}</span></div><div class="bar"><i style="width:${Math.max(3,sh[d])}%"></i></div><p>${U.shameTxt[d][lv(sh[d])]}</p></div>`).join('')
-   +`<p class="prog">${U.shameMore} <button class="how" data-t="schaamte" data-r="21">${D.T.schaamte.t}</button> <button class="how" data-t="projectie" data-r="15">${D.T.projectie.t}</button></p>`;
+/* Blokkades (blokkades.js): de belangrijkste drie bovenaan, de rest achter een knop. Alles inklapbaar. */
+let blokAll=false;
+function blokHtml(res,n){
+  if(!window.BLOK) return '';
+  const B=BLOK[lang]||BLOK.nl, u=B.ui, lv=p=>p<34?0:p<67?1:2;
+  const list=BLOK.rank(res.a,D.Q.length,res.sh,n), TOP=3;
+  const item=b=>{const t=B[b.id], l=lv(b.score);
+    return `<details class="bl" data-b="${b.id}"><summary><span class="bl-h"><span class="bl-n">${t.n}</span>`
+     +`<span class="bl-meta"><span class="bl-lv l${l}">${u.lvl[l]}</span>${b.inRank?`<span class="bl-rk">${u.rankTag}</span>`:''}</span></span>`
+     +`<span class="bl-bar" aria-hidden="true"><i style="width:${Math.max(4,b.score)}%"></i></span></summary>`
+     +`<div><p class="bl-you"><b>${u.you}:</b> ${t.lv[l]}</p><h5>${u.what}</h5><p>${t.w}</p>`
+     +`<h5>${u.steps}</h5><ol>${t.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="bl-stuck">${t.stuck}</p>`
+     +`<div class="bl-act"><button class="how" data-t="${b.how}" data-r="${n}">${u.how}</button><a class="bl-map" href="emotiekaart.html?e=${b.node}">${u.map} ›</a></div></div></details>`;};
+  const rest=list.slice(TOP);
+  return `<details class="glass blok" id="blokBox" open><summary><h3>${u.h}</h3></summary><div><p class="bl-p">${u.p}</p>`
+   +`<div class="bl-list">${list.slice(0,TOP).map(item).join('')}</div>`
+   +`<div class="bl-list bl-rest"${blokAll?'':' hidden'}>${rest.map(item).join('')}</div>`
+   +`<button class="ghost sm bl-more" aria-expanded="${blokAll}">${blokAll?u.less:fill(u.more,{n:rest.length})}</button></div></details>`;
 }
+document.addEventListener('click',e=>{
+  const m=e.target.closest('.bl-more'); if(!m) return;
+  blokAll=!blokAll; const box=m.closest('.blok'), u=(BLOK[lang]||BLOK.nl).ui;
+  box.querySelector('.bl-rest').hidden=!blokAll; m.setAttribute('aria-expanded',blokAll);
+  m.textContent=blokAll?u.less:fill(u.more,{n:box.querySelectorAll('.bl-rest .bl').length});
+});
 function show(res){
   const mmr=res.mmr, n=Math.max(1,Math.min(22,22-Math.floor(mmr/200))), r=D.R[n-1];
   $('badge').style.background=`linear-gradient(160deg,${C[n-1]},${C[Math.max(0,n-2)]})`;
@@ -205,8 +224,13 @@ function show(res){
   $('circH').textContent=U.circleH;
   $('quote').textContent=D.MQ[n-1];
   $('circNote').textContent=n===1?U.top:small?U.circleSmall:U.circleBig;
-  $('shame').innerHTML=shameHtml(res.sh);
-  $('detail').innerHTML=(n>=16||res.sh.in>=67?`<div class="crisis">${U.crisisLow}</div>`:'')+card(n,true);
+  /* open blokkades blijven open bij een taalwissel of nieuwe uitslag */
+  const sb=document.getElementById('shame'), wasOpen=sb?[...sb.querySelectorAll('details.bl[open]')].map(d=>d.dataset.b):[], boxShut=sb&&sb.querySelector('.blok:not([open])');
+  $('shame').innerHTML=blokHtml(res,n);
+  wasOpen.forEach(id=>{const d=document.querySelector(`#shame details.bl[data-b="${id}"]`); if(d) d.open=true;});
+  if(boxShut) $('shame').querySelector('.blok').open=false;
+  $('crisisR').innerHTML=n>=16||res.sh.in>=67?`<div class="crisis">${U.crisisLow}</div>`:'';
+  $('detail').innerHTML=card(n,true);
   $('result').style.display='block';
   $('ladder').style.display='none';
   $('showAll').textContent=U.showAll;

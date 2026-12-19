@@ -339,3 +339,68 @@ footer .fnav a{color:var(--ink);text-decoration:none;font-weight:600}
 footer .fnav a:hover{color:var(--gold)}
 @media(max-width:640px){.tile{grid-template-columns:52px minmax(0,1fr);padding:14px 16px}.tile .ic{width:52px;height:52px;border-radius:14px}.tile .ic svg{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.tile{transition:none}}
+/* ---------- uitslag: blokkades (inklapbaar) en compacte opbouw ---------- */
+.rescol>div:empty{display:none}
+#shame{margin-bottom:18px}
+details.blok{border-radius:var(--rad);margin:0;background:var(--glass)}
+details.blok>summary{padding:18px 22px}
+details.blok>summary h3{margin:0}
+details.blok>div{padding:0 22px 20px}
+.bl-p{color:var(--mute);font-size:15px;margin:0 0 14px}
+.bl-list{display:grid;gap:8px}
+.bl-list[hidden]{display:none}
+.bl-rest{margin-top:8px}
+details.bl{margin:0;border-radius:14px;background:rgba(255,255,255,.03)}
+details.bl[open]{background:rgba(255,255,255,.06);border-color:rgba(242,210,92,.35)}
+details.bl>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h x" "b b";gap:8px 12px;padding:12px 14px;min-height:0;font-weight:700}
+details.bl>summary::after{grid-area:x;align-self:start}
+.bl-h{grid-area:h;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0}
+.bl-n{font-family:Manrope;font-weight:800;font-size:16px}
+.bl-meta{display:flex;flex-wrap:wrap;gap:6px}
+.bl-lv,.bl-rk{font-family:Inter,sans-serif;font-weight:600;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.bl-lv{background:rgba(255,255,255,.07);color:var(--mute)}
+.bl-lv.l1{background:rgba(169,120,234,.18);color:#d4c2f7}
+.bl-lv.l2{background:rgba(236,68,114,.2);color:#ffb3c6}
+.bl-rk{border:1px solid rgba(242,210,92,.45);color:var(--gold)}
+.bl-bar{grid-area:b;display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.bl-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#3bb8cc,#a978ea,#ec4472)}
+details.bl>div{padding:2px 14px 14px;font-size:15px}
+details.bl p{margin:0 0 8px;color:#d9d3e8}
+details.bl h5{margin:14px 0 6px;font-size:13px;font-family:Manrope;font-weight:800;color:var(--gold)}
+.bl-you{background:rgba(255,255,255,.04);border-left:3px solid var(--gold);border-radius:8px;padding:9px 12px}
+.bl-you b{color:var(--ink)}
+details.bl ol{padding-left:22px}
+details.bl li{margin-bottom:7px}
+.bl-stuck{font-size:14px;color:var(--mute)!important;margin-top:10px!important}
+.bl-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+.bl-act .how{margin:0}
+.bl-map{font-weight:600;font-size:14px}
+.bl-more{margin-top:12px;width:100%}
+details.rmore{margin:16px 0 0}
+details.rmore>summary{font-size:14px;padding:10px 14px;min-height:40px}
+details.rmore h4.down{margin-top:0}
+/* smal scherm: badge, cirkel, blokkades en rank; de knoppen pas onderaan */
+@media(max-width:860px){
+ .res{gap:16px}
+ .res>div:first-child{display:contents}
+ .res .circ{margin-top:0;order:1}
+ .res .rescol{order:2}
+ .res .nav2{order:3;margin-top:0;justify-content:center}
+}
+@media(max-width:640px){
+ .badge{padding:18px 16px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"n n" "rk mmr" "em lab";align-items:end;column-gap:12px;text-align:left}
+ .badge .n{grid-area:n}.badge .rk{grid-area:rk;font-size:28px;margin:4px 0 0}
+ .badge .mmr{grid-area:mmr;font-size:40px;text-align:right}.badge .lab{grid-area:lab;text-align:right}
+ .badge .em{grid-area:em;margin-top:4px}
+ .circ{padding:14px 16px}
+ #mycircle{max-width:220px}#mycircle.small{max-width:170px}
+ .circ blockquote{font-size:16px}
+ .res .nav2{gap:8px}
+ .res .nav2 .ghost{padding:9px 14px;font-size:14px;min-height:40px}
+ details.blok>summary{padding:14px 16px}
+ details.blok>div{padding:0 14px 16px}
+ details.bl>summary{padding:11px 12px}
+ details.bl>div{padding:2px 12px 12px}
+}
+details:not([open])>summary::after{content:"+"}
+details[open]>summary::after{content:"–"}

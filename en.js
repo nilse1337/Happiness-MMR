@@ -445,3 +445,19 @@ emoQA:'Which emotion have you recognised most over the past 14 days?',
 emoHintA:'Start with the main emotion that is closest and click further. Every emotion shows what you notice in your body, when it often comes and a comparison. Choose what fits best; it does not have to be exact.'
 });
 }
+/* Guilt as its own block (blokkades.js): two extra questions, with autism-friendly twins */
+{
+L.en.SQ.push(
+['How often do you keep feeling guilty about something, even when you have already made up for it or it was not your fault?',['Almost always','Often','Sometimes','Rarely','Almost never'],'guilt'],
+['When you choose something for yourself (saying no, resting, doing something fun), what usually happens?',['I feel so guilty that I don\'t do it','I do it, but feel guilty the whole time','It varies','I feel a small pang, and it passes','I can choose for myself and still care about the other person'],'guilt']
+);
+L.en.SQA.push(
+['How often do you think back on something you did wrong or that might have been your fault, while it has already been solved or was not down to you?',['Almost every day (12 to 14 of the 14 days)','Often (8 to 11 of the 14 days)','Sometimes (4 to 7 of the 14 days)','Rarely (1 to 3 of the 14 days)','Never (0 days)'],'guilt','For example: you keep saying sorry, you still think about it in the evening, or you do extra for someone to make up for it.'],
+['When you say no or do something for yourself (resting, doing something fun), what do you usually do?',['I don\'t do it, because I think it is not allowed or that I am shortchanging the other person.','I do it, but I keep thinking about it or saying sorry.','It differs each time.','I think about it briefly and then carry on with what I chose.','I do it and also take the other person into account. Afterwards I don\'t need to think about it anymore.'],'guilt','Choose what is closest to what happened over the past 14 days.']
+);
+Object.assign(L.en.ui,{
+lead:'Answer 22 short questions and find out which emotion fits you best right now. You also see what is blocking you most right now, such as shame, guilt, numbing or overthinking. Every rank shows what helps and what to watch for.',
+how:[['Answer the questions','21 questions about the past two weeks, including shame, guilt and projection, plus the one emotion you recognise most.'],['See where you are','Your score from 0 to 4400 MMR gives you a place on a circle of 22 ranks, plus what is blocking you most right now.'],['Roll inward','For every rank: what you can do, which blocks often play there, How? buttons with exercises, books and videos, and clickable emotions with explanations.']],
+rMore:'Watch for and go deeper'
+});
+}
