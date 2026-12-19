@@ -401,7 +401,12 @@ function fillNode(){
 function insHTML(n){
  const I=(K.ins||{})[n.id]; if(!I) return '';
  const ks=[...new Set(I.map(x=>x[2]))].filter(k=>K.src[k]);
- return `<h4>${L.insH}</h4><ul class="ins">${I.map(x=>`<li>${esc(lang==='en'?x[1]:x[0])}</li>`).join('')}</ul>${ks.length?`<details class="isrc"><summary>${L.srcH}</summary><ul class="srcs">${ks.map(srcLine).join('')}</ul></details>`:''}`;
+ const li=x=>`<li>${esc(lang==='en'?x[1]:x[0])}</li>`, gs=(K.insG||{})[n.id];
+ let body;
+ if(gs&&I.length>=10){ const by={}; I.forEach((x,i)=>{const c=K.insGL[gs[i]]?gs[i]:'b'; (by[c]=by[c]||[]).push(x);});
+  body=K.insGO.split('').filter(c=>by[c]).map(c=>`<details class="insg"><summary>${K.insGL[c][lang==='en'?1:0]}<span>${by[c].length}</span></summary><ul class="ins">${by[c].map(li).join('')}</ul></details>`).join('');
+ } else body=`<ul class="ins">${I.map(li).join('')}</ul>`;
+ return `<h4>${L.insH}</h4>${body}${ks.length?`<details class="isrc"><summary>${L.srcH}</summary><ul class="srcs">${ks.map(srcLine).join('')}</ul></details>`:''}`;
 }
 function guideHTML(e){
  const G=K.guide||{}, k=[e.a.id,e.b.id].find(x=>G[x]), g=(G[k||'_body']||{})[lang];

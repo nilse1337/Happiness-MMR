@@ -40,6 +40,13 @@ body{overflow:hidden}
 .filt button:hover{background:rgba(255,59,79,.35)}
 .ins{margin:4px 0 0;padding-left:18px;display:grid;gap:7px;font-size:14px;line-height:1.5}
 .ins li::marker{color:var(--mute)}
+.insg{margin-top:6px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.03);padding:8px 12px}
+.insg summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.insg summary span{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);background:rgba(255,255,255,.07);border-radius:999px;padding:1px 8px}
+.insg summary::-webkit-details-marker{display:none}
+.insg summary::before{content:'▸';color:var(--mute);transition:transform .15s}
+.insg[open] summary::before{transform:rotate(90deg)}
+.insg[open] summary{margin-bottom:6px}
 .isrc{margin-top:8px}.isrc summary{cursor:pointer;font-size:12.5px;color:var(--mute);margin-bottom:6px}
 .guide{margin-top:10px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.03);padding:10px 12px}
 .guide summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink)}
