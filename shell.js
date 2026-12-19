@@ -16,7 +16,7 @@ window.HMMRShell=(function(){
   let lang=getLang();
   const el=document.createElement('nav');
   el.className='topnav';
-  const links=[['test','index.html#test'],['wheel','dagboek.html#wiel'],['journal','dagboek.html#dagboek'],['circle','index.html#ladder'],['map','emotiekaart.html'],['body','lichaamskaart.html']];
+  const links=[['test','test.html'],['wheel','dagboek.html#wiel'],['journal','dagboek.html#dagboek'],['circle','index.html#ladder'],['map','emotiekaart.html'],['body','lichaamskaart.html']];
   function draw(){
    const N=NAV[lang];
    el.innerHTML=`<div class="in"><a class="brand" href="index.html"><i></i>Happiness <span>MMR</span></a>

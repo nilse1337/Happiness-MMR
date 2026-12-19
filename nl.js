@@ -453,3 +453,6 @@ emoQA:'Welke emotie herken je het meest van de afgelopen 14 dagen?',
 emoHintA:'Begin bij de hoofdemotie die er het meest op lijkt en klik dan verder. Bij elke emotie staat wat je in je lijf merkt, wanneer het vaak komt en een vergelijking. Kies wat het meest klopt; het hoeft niet precies te zijn.'
 });
 }
+
+/* ===== Test op een eigen pagina (test.html) ===== */
+Object.assign(L.nl.ui,{start:'Naar de test'});
