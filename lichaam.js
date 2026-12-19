@@ -9,7 +9,7 @@ const params=new URLSearchParams(location.search);
 const EMBED=params.get('embed')==='1';
 const T={
  nl:{title:'Lichaamskaart · Happiness MMR',eb:'Lichaamskaart',h1:'Waar voel je het?',lead:'Klik op een lichaamsdeel of spiergroep. Sleep om het lichaam te draaien.',
-  types:[['m','Mannelijk'],['f','Vrouwelijk'],['n','Genderneutraal']],views:[['front','Voorkant'],['back','Achterkant'],['spin','Draaien']],
+  views:[['front','Voorkant'],['back','Achterkant'],['spin','Draaien']],
   introH:'Kies een lichaamsdeel',introP:'Je lichaam vertelt je vaak sneller wat je voelt dan je hoofd. Wie een gevoel tegenhoudt, spant een spier aan. Hier zie je per lichaamsdeel welke gevoelens er vaak zitten en hoe ze samenhangen.',
   emH:'Emoties die hier leven',connH:'Verbindingen op de emotiekaart',srcH:'Bronnen',tr:'transcript',all:'← Alle lichaamsdelen',
   ck:'Chakra',none:'Nog geen verbindingen die hier direct naar verwijzen.',
@@ -17,7 +17,7 @@ const T={
   disc:'Geen medisch advies: houden klachten aan, ga dan naar een huisarts.',
   nogl:'Je browser kan het 3D-lichaam niet tonen. Kies hieronder een lichaamsdeel.'},
  en:{title:'Body map · Happiness MMR',eb:'Body map',h1:'Where do you feel it?',lead:'Click a body part or muscle group. Drag to rotate the body.',
-  types:[['m','Male'],['f','Female'],['n','Gender-neutral']],views:[['front','Front'],['back','Back'],['spin','Rotate']],
+  views:[['front','Front'],['back','Back'],['spin','Rotate']],
   introH:'Pick a body part',introP:'Your body often tells you what you feel faster than your mind. Holding back a feeling means tightening a muscle. Here you can see, per body part, which feelings often live there and how they connect.',
   emH:'Emotions that live here',connH:'Connections on the emotion map',srcH:'Sources',tr:'transcript',all:'← All body parts',
   ck:'Chakra',none:'No connections point here directly yet.',
@@ -30,7 +30,7 @@ let L=T[lang];
 const CK={};K.chakras.forEach(c=>CK[c.k]=c);
 const NODE={};K.nodes.forEach(n=>NODE[n[0]]=n);
 const PART={};K.body.forEach(b=>PART[b.id]=b);
-let type=localStorage.getItem('hmmr-body')||'n'; if(!['m','f','n'].includes(type)) type='n';
+const type='n';
 let selId=PART[params.get('part')]?params.get('part'):null, hovId=null, spin=false;
 
 /* ---------- three ---------- */
@@ -211,7 +211,6 @@ const mapHref=q=>`emotiekaart.html?${q}`;
 function texts(){
  L=T[lang]; document.title=L.title; document.documentElement.lang=lang;
  $('eb').textContent=L.eb; $('h1').textContent=L.h1; $('lead').textContent=L.lead;
- $('types').innerHTML=L.types.map(([k,t])=>`<button data-t="${k}" aria-pressed="${type===k}">${t}</button>`).join('');
  $('views').innerHTML=L.views.map(([k,t])=>`<button data-v="${k}" aria-pressed="${k==='spin'&&spin}">${t}</button>`).join('');
  const info=$('info');
  if(!selId){
@@ -241,7 +240,6 @@ $('info').addEventListener('click',e=>{
   const ab=e.target.closest('[data-a]'); if(ab){e.preventDefault(); parent.postMessage({hmmr:'open-map',a:ab.dataset.a,b:ab.dataset.b},'*');}
  }
 });
-$('types').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; type=b.dataset.t; try{localStorage.setItem('hmmr-body',type)}catch(_){} build(); texts();});
 $('views').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v;
  if(v==='spin'){spin=!spin;} else {spin=false; face(v==='back');} texts();});
 window.addEventListener('message',ev=>{const d=ev.data||{};
