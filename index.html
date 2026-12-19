@@ -13,7 +13,7 @@
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><i></i>Happiness <span>MMR</span></a>
-  <div class="links"><a href="#test" id="nTest">Kalibreren</a><a href="dagboek.html#wiel" id="navWheel">Emotiewiel</a><a href="dagboek.html#dagboek" id="navJournal">Dagboek</a><a href="#ladder" id="nLadder">Cirkel</a><a href="emotiekaart.html" id="nMap" class="new">Emotiekaart</a><a href="lichaamskaart.html" id="nBody" class="new">Lichaamskaart</a></div>
+  <div class="links"><a href="test.html" id="nTest">Kalibreren</a><a href="dagboek.html#wiel" id="navWheel">Emotiewiel</a><a href="dagboek.html#dagboek" id="navJournal">Dagboek</a><a href="#ladder" id="nLadder">Cirkel</a><a href="emotiekaart.html" id="nMap" class="new">Emotiekaart</a><a href="lichaamskaart.html" id="nBody" class="new">Lichaamskaart</a></div>
   <div class="lang" role="group" aria-label="Taal / Language">
     <button data-l="nl" aria-pressed="true" title="Nederlands"><svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg><span>NL</span></button>
     <button data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk1"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="uk2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk1)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#uk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
@@ -25,7 +25,7 @@
     <h1 id="h1">Kalibreer je Happiness MMR</h1>
     <p class="lead" id="lead"></p>
     <p class="basis" id="basis"></p>
-    <div class="acts"><button class="cta" id="start">Klik hier om te beginnen</button><a class="ghost" href="#ladder" id="ladderBtn">Bekijk de cirkel</a></div>
+    <div class="acts"><a class="cta" id="start" href="test.html">Naar de test</a><a class="ghost" href="#ladder" id="ladderBtn">Bekijk de cirkel</a></div>
     <div class="stats"><div><strong>22</strong><span id="sR"></span></div><div><strong>0–4400</strong><span id="sM"></span></div><div><strong id="sTv"></strong><span id="sT"></span></div></div>
     <p class="lastrun" id="last"></p>
   </div>
@@ -42,30 +42,6 @@
   <div class="eyebrow" data-eb="how"></div>
   <h2 id="howH"></h2>
   <div class="steps" id="steps"></div>
-</div></section>
-
-<section class="band" id="test"><div class="glass box">
-  <div class="eyebrow" data-eb="test"></div>
-  <h2 id="testH"></h2>
-  <p class="sub" id="testP"></p>
-  <div class="modebar"><span id="modeL"></span><div class="mode" id="mode" role="group"><button data-mode="std" aria-pressed="true"></button><button data-mode="aut" aria-pressed="false"></button></div></div>
-  <p class="modeinfo" id="modeInfo"></p>
-  <div class="meta"><span id="qn"></span><span id="qp">0%</span></div>
-  <div class="bar"><i id="qbar"></i></div>
-  <div class="qmap" id="qmap" role="group"></div>
-  <h3 id="q"></h3>
-  <p class="qx" id="qx" hidden></p>
-  <div class="opts" id="opts"></div>
-  <div class="nav2"><button class="ghost" id="back"></button><button class="ghost resume" id="resume" hidden></button></div>
-</div></section>
-
-<section class="band" id="result"><div class="res">
-  <div>
-    <div class="badge" id="badge"></div>
-    <div class="glass circ" id="circ"><h3 id="circH"></h3><svg id="mycircle" role="img"></svg><blockquote id="quote"></blockquote><p class="note" id="circNote"></p></div>
-    <div class="nav2"><button class="ghost" id="again"></button><button class="ghost" id="copy"></button><button class="ghost" id="showAll"></button></div>
-  </div>
-  <div class="rescol"><div id="crisisR"></div><div id="shame"></div><div id="detail"></div></div>
 </div></section>
 
 <section class="band" id="ladder"><div class="wrap">

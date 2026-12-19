@@ -255,6 +255,8 @@ function texts(){
   const open=[...document.querySelectorAll('#cards details[open]')].map(d=>d.id); /* opengeklapte ranks blijven open bij een taalwissel */
   $('cards').innerHTML=D.R.map((r,i)=>card(i+1,false)).join('');
   open.forEach(id=>{const d=document.getElementById(id); if(d) d.open=true;});
+  /* Startpagina: je eigen rank uit je laatste test staat gemarkeerd en open in de cirkel */
+  if(!document.getElementById('test')) try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); if(l&&typeof l.mmr==='number'){const c=document.getElementById('rank-'+Math.max(1,Math.min(22,22-Math.floor(l.mmr/200)))); if(c){c.classList.add('me'); c.open=true;}}}catch(e){}
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); $('last').textContent=l&&typeof l.mmr==='number'?fill(U.last,{d:l.d,m:l.mmr}):'';}catch(e){}
   render();
@@ -286,7 +288,8 @@ $('opts').addEventListener('click',e=>{
 });
 $('opts').addEventListener('pointermove',()=>$('opts').classList.remove('fresh'));
 const openLadder=()=>{$('ladder').style.display='';};
-$('showAll').onclick=()=>{openLadder();$('ladder').scrollIntoView()};
+/* Op de testpagina staat de cirkel niet: dan naar de cirkel op de startpagina */
+$('showAll').onclick=()=>{if(!document.getElementById('ladder')){location.href='index.html#ladder';return;} openLadder();$('ladder').scrollIntoView()};
 document.querySelectorAll('a[href="#ladder"]').forEach(a=>a.addEventListener('click',openLadder));
 $('back').onclick=()=>{if(step>0){step--;render()}};
 $('qmap').addEventListener('click',e=>{
@@ -294,7 +297,6 @@ $('qmap').addEventListener('click',e=>{
   step=+b.dataset.q; jumped=step<here; render();
 });
 $('resume').onclick=()=>{step=here; jumped=false; render();};
-$('start').onclick=()=>$('test').scrollIntoView();
 $('again').onclick=()=>{ans=[];step=0;here=0;jumped=false;if(window.HMMRW)HMMRW.reset();render();openLadder();$('test').scrollIntoView()};
 texts();
 window.HMMR={openEmo:n=>openDlg('emo',null,n)};

@@ -33,7 +33,7 @@ nav .links a:hover{color:var(--ink)}
 .lang button[aria-pressed=true]{background:var(--ink);color:#120d18}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.cta{background:linear-gradient(95deg,#f2d25c,#ff8a3d);color:#1a0f05;font-family:Manrope;font-weight:800;font-size:17px;padding:13px 26px;border-radius:999px;box-shadow:0 8px 30px rgba(255,138,61,.35)}
+.cta{display:inline-flex;align-items:center;text-decoration:none;background:linear-gradient(95deg,#f2d25c,#ff8a3d);color:#1a0f05;font-family:Manrope;font-weight:800;font-size:17px;padding:13px 26px;border-radius:999px;box-shadow:0 8px 30px rgba(255,138,61,.35)}
 .ghost{background:var(--glass2);color:var(--ink);padding:12px 22px;border:1px solid var(--edge);border-radius:999px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;max-width:1240px;margin:0 auto}
 .lead{font-size:19px;color:#d6d0e6;max-width:54ch;margin-top:20px}

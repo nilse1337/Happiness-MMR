@@ -469,3 +469,6 @@ how:[['Beantwoord de vragen','21 vragen over de afgelopen twee weken, waaronder 
 rMore:'Let hierop en verdieping'
 });
 }
+
+/* ===== Test op een eigen pagina (test.html) ===== */
+Object.assign(L.nl.ui,{start:'Naar de test'});

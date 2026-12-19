@@ -461,3 +461,6 @@ how:[['Answer the questions','21 questions about the past two weeks, including s
 rMore:'Watch for and go deeper'
 });
 }
+
+/* ===== Test on its own page (test.html) ===== */
+Object.assign(L.en.ui,{start:'Go to the test'});

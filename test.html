@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalibreren · Happiness MMR</title>
+<meta name="description" content="Beantwoord de vragen en ontdek je plek op de Happiness MMR-cirkel en wat je nu blokkeert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><i></i>Happiness <span>MMR</span></a>
+  <div class="links"><a href="test.html" id="nTest" class="on">Kalibreren</a><a href="dagboek.html#wiel" id="navWheel">Emotiewiel</a><a href="dagboek.html#dagboek" id="navJournal">Dagboek</a><a href="index.html#ladder" id="nLadder">Cirkel</a><a href="emotiekaart.html" id="nMap" class="new">Emotiekaart</a><a href="lichaamskaart.html" id="nBody" class="new">Lichaamskaart</a></div>
+  <div class="lang" role="group" aria-label="Taal / Language">
+    <button data-l="nl" aria-pressed="true" title="Nederlands"><svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg><span>NL</span></button>
+    <button data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk1"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="uk2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk1)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#uk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
+  </div>
+</div></nav>
+
+
+<section class="band" id="test" style="padding-top:clamp(24px,3vw,48px)"><div class="glass box">
+  <div class="eyebrow" data-eb="test"></div>
+  <h2 id="testH"></h2>
+  <p class="sub" id="testP"></p>
+  <div class="modebar"><span id="modeL"></span><div class="mode" id="mode" role="group"><button data-mode="std" aria-pressed="true"></button><button data-mode="aut" aria-pressed="false"></button></div></div>
+  <p class="modeinfo" id="modeInfo"></p>
+  <div class="meta"><span id="qn"></span><span id="qp">0%</span></div>
+  <div class="bar"><i id="qbar"></i></div>
+  <div class="qmap" id="qmap" role="group"></div>
+  <h3 id="q"></h3>
+  <p class="qx" id="qx" hidden></p>
+  <div class="opts" id="opts"></div>
+  <div class="nav2"><button class="ghost" id="back"></button><button class="ghost resume" id="resume" hidden></button></div>
+</div></section>
+
+<section class="band" id="result"><div class="res">
+  <div>
+    <div class="badge" id="badge"></div>
+    <div class="glass circ" id="circ"><h3 id="circH"></h3><svg id="mycircle" role="img"></svg><blockquote id="quote"></blockquote><p class="note" id="circNote"></p></div>
+    <div class="nav2"><button class="ghost" id="again"></button><button class="ghost" id="copy"></button><button class="ghost" id="showAll"></button></div>
+  </div>
+  <div class="rescol"><div id="crisisR"></div><div id="shame"></div><div id="detail"></div></div>
+</div></section>
+
+<footer><nav class="fnav"><a href="index.html" id="fHome">Happiness MMR</a><a href="index.html#bronnen" id="nAbout">Achtergrond</a><a href="emotiekaart.html" id="fMap">Emotiekaart</a><a href="lichaamskaart.html" id="fBody">Lichaamskaart</a></nav><div id="foot"></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh" id="dhead"><h3 id="dt"></h3><button id="dx">×</button></div>
+  <div class="db" id="dbody"></div>
+</dialog>
+
+<script src="nl.js"></script>
+<script src="en.js"></script>
+<script src="wheel-data.js"></script>
+<script src="wheel-nl.js"></script>
+<script src="wheel-en.js"></script>
+<script src="blokkades.js"></script>
+<script src="app.js"></script>
+<script src="wheel-help.js"></script>
+<script src="wheel.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
