@@ -404,3 +404,37 @@ details.rmore h4.down{margin-top:0}
 }
 details:not([open])>summary::after{content:"+"}
 details[open]>summary::after{content:"–"}
+
+/* emotie aanklikken: keuze + info uit de emotiekaart */
+.emoch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.emoc{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer;min-height:0}
+.emoc:hover{border-color:var(--gold)}
+.emoc b{font-family:Manrope,sans-serif;font-size:16px;color:var(--gold)}
+.emoc small{color:var(--mute);font-size:13.5px;line-height:1.45;font-weight:400}
+.emoc.sm{display:inline-flex;padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600}
+.emorows{display:grid;gap:8px;margin-top:6px}
+.emor{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;border:1px solid var(--edge);background:var(--glass)}
+.emor span{display:flex;gap:8px;flex-wrap:wrap}
+.emoback{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:0;min-height:0;margin-bottom:10px;cursor:pointer}
+.emofam{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.emofam i{width:10px;height:10px;border-radius:50%}
+.emodesc{margin:8px 0 4px}
+.emoh{margin:18px 0 6px;font-size:15px}
+.emogo{display:inline-block;margin-top:16px;text-decoration:none}
+#dlg .ins{margin:4px 0 0;padding-left:18px;display:grid;gap:7px;font-size:14px;line-height:1.5}
+#dlg .ins li::marker{color:var(--mute)}
+#dlg .insg{margin-top:6px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.03);padding:8px 12px}
+#dlg .insg summary{cursor:pointer;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+#dlg .insg summary span{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);background:rgba(255,255,255,.07);border-radius:999px;padding:1px 8px}
+#dlg .insg[open] summary{margin-bottom:6px}
+#dlg .isrc{margin-top:10px}#dlg .isrc summary{cursor:pointer;font-size:12.5px;color:var(--mute);margin-bottom:6px}
+#dlg .guide{margin-top:12px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.03);padding:10px 12px}
+#dlg .guide summary{cursor:pointer;font-weight:700;font-size:14px}
+#dlg .guide ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}
+#dlg .guide .stuck{margin-top:10px;padding:9px 11px;border-radius:10px;background:rgba(63,191,138,.08);border-left:3px solid #3fbf8a;font-size:13.5px;line-height:1.5}
+#dlg .srcs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#dlg .srcs li{font-size:13px;line-height:1.4;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--edge)}
+#dlg .who{display:inline-block;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;padding:1px 8px;border-radius:999px;margin-right:6px;color:#120d18;vertical-align:1px}
+#dlg .who.joe{background:#3fbf8a}#dlg .who.drk{background:#7b86ec}#dlg .who.aoa{background:#9fd8bf}#dlg .who.teal{background:#5fc8d8}#dlg .who.brach{background:#e0a96d}#dlg .who.eigen{background:#c9a0dc}#dlg .who.other{background:#b8c2cc}
+@media (max-width:560px){.emoch{grid-template-columns:1fr}}
+.db>p.emodesc{color:var(--ink);font-size:15px}

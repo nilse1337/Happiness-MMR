@@ -464,3 +464,12 @@ rMore:'Watch for and go deeper'
 
 /* ===== Test on its own page (test.html) ===== */
 Object.assign(L.en.ui,{start:'Go to the test'});
+
+/* ===== Clicking an emotion in a rank: choose between emotion map and info ===== */
+Object.assign(L.en.ui,{emoPick:'What would you like to do?',emoPickN:'This rank holds several emotions. Pick one.',
+emoMap:'Go to the emotion map',emoMapS:'See how this emotion connects to other feelings.',
+emoInfo:'Info about this emotion',emoInfoS:'Read what it is, what you can do and what is known about it.',
+emoBack:'Back',emoIns:'Insights',emoSrc:'Sources',emoOwn:'Own insight',emoMapGo:'View in the emotion map',
+emoLoad:'Loading…',emoErr:'The info could not be loaded. Try again or open the emotion map.',
+emoFam:{shame:'Shame and judgment',anger:'Anger',fear:'Fear',sad:'Sadness',surprise:'Surprise',light:'Love and joy',state:'States'}});
+Object.assign(L.en.ui,{emoInfoSh:'Info',emoMapSh:'Emotion map',emoOnMap:'On the emotion map:'});
