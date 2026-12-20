@@ -472,3 +472,12 @@ rMore:'Let hierop en verdieping'
 
 /* ===== Test op een eigen pagina (test.html) ===== */
 Object.assign(L.nl.ui,{start:'Naar de test'});
+
+/* ===== Emotie in een rank aanklikken: kiezen tussen emotiekaart en info ===== */
+Object.assign(L.nl.ui,{emoPick:'Wat wil je doen?',emoPickN:'In deze rank zitten meerdere emoties. Kies er een.',
+emoMap:'Naar de emotiekaart',emoMapS:'Zie hoe deze emotie samenhangt met andere gevoelens.',
+emoInfo:'Info over deze emotie',emoInfoS:'Lees wat ze is, wat je kunt doen en wat er over bekend is.',
+emoBack:'Terug',emoIns:'Inzichten',emoSrc:'Bronnen',emoOwn:'Eigen inzicht',emoMapGo:'Bekijk in de emotiekaart',
+emoLoad:'Even laden…',emoErr:'De info kon niet geladen worden. Probeer het opnieuw of open de emotiekaart.',
+emoFam:{shame:'Schaamte en oordeel',anger:'Boosheid',fear:'Angst',sad:'Verdriet',surprise:'Verrassing',light:'Liefde en vreugde',state:'Toestanden'}});
+Object.assign(L.nl.ui,{emoInfoSh:'Info',emoMapSh:'Emotiekaart',emoOnMap:'Op de emotiekaart:'});

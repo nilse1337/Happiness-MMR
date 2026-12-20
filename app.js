@@ -64,12 +64,74 @@ function emoBody(n){
    +sec(U.emoSec[3],`<ol>${D.T.voelen.s.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note">${U.emoNote} <button class="how" data-t="voelen" data-r="${n}">${U.howBtn}</button></p>`)
    +sec(U.emoSec[4],vids([['artofaccomplishment',k],['artofaccomplishment','feeling '+k],['HealthyGamerGG',k]]));
 }
+/* ---------- emotie aanklikken: kiezen tussen de emotiekaart en info uit de emotiekaart ---------- */
+/* Per rank de knopen in kaart-data.js, in dezelfde volgorde als de woorden in de ranknaam (gescheiden door ' · ') */
+const EMAP=[['vreugde','helderheid','kracht','vrijheid','liefde','dankbaarheid'],['verlangen'],['opwinding'],['hoop','hoop'],['hoop'],['hoop'],['tevreden'],['verveling'],['hopeloos'],['frustratie','irritatie','frustratie'],['overweldiging'],['teleurstelling'],['twijfel'],['onrust'],['verwijt'],['hopeloos'],['boosheid'],['wraak'],['woede','woede'],['jaloezie'],['onzeker','schuld','onzeker'],['angst','verdriet','somberheid','machteloos']];
+/* woorden die naar dezelfde knoop wijzen samenvoegen: [[label,id],…] */
+function emoParts(n){
+  const w=D.R[n-1][0].split(' · '), ids=EMAP[n-1], out=[];
+  ids.forEach((id,i)=>{const o=out.find(x=>x[1]===id); const t=(w[i]||'').replace(/\s*\(.*\)/,''); if(o) o[0]+=' · '+t; else out.push([t,id]);});
+  return out;
+}
+const mapUrl=id=>`emotiekaart.html?e=${id}`;
+function emoChoice(n){
+  const P=emoParts(n);
+  if(P.length===1) return `<p>${U.emoPick}</p><div class="emoch"><a class="emoc" href="${mapUrl(P[0][1])}"><b>${U.emoMap} ›</b><small>${U.emoMapS}</small></a><button class="emoc" data-node="${P[0][1]}"><b>${U.emoInfo} ›</b><small>${U.emoInfoS}</small></button></div>`;
+  return `<p>${U.emoPickN}</p><div class="emorows">${P.map(([t,id])=>`<div class="emor"><b>${esc(t)}</b><span><button class="emoc sm" data-node="${id}">${U.emoInfoSh}</button><a class="emoc sm" href="${mapUrl(id)}">${U.emoMapSh} ›</a></span></div>`).join('')}</div>`;
+}
+/* kaart-data.js is groot: pas laden als iemand info opvraagt */
+let kaartP=null;
+function kaart(){
+  if(window.KAART) return Promise.resolve(window.KAART);
+  return kaartP||(kaartP=new Promise((ok,no)=>{
+    let sc=document.querySelector('script[src="kaart-data.js"]');
+    if(!sc){ sc=document.createElement('script'); sc.src='kaart-data.js'; document.head.appendChild(sc); }
+    sc.addEventListener('load',()=>ok(window.KAART)); sc.addEventListener('error',()=>{kaartP=null; no();});
+  }));
+}
+function kSrc(K,k){
+  const s=K.src[k], t=lang==='en'&&s.en?s.en:s.t;
+  const who=s.by?s.by:s.who==='eigen'?U.emoOwn:s.who==='drk'?'Dr. K':s.who==='aoa'?'AoA':s.who==='teal'?'Teal Swan':s.who==='brach'?'Tara Brach':'Joe Hudson';
+  return `<li><span class="who ${s.who}">${esc(who)}</span>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</li>`;
+}
+function nodeBody(K,id,n){
+  const nd=K.nodes.find(x=>x[0]===id); if(!nd) return '';
+  const en=lang==='en', I=(K.ins||{})[id]||[], gs=(K.insG||{})[id], g=((K.guide||{})[id]||{})[lang];
+  const li=x=>`<li>${esc(en?x[1]:x[0])}</li>`;
+  let ins='';
+  if(I.length){
+    if(gs&&I.length>=10){ const by={}; I.forEach((x,i)=>{const c=K.insGL[gs[i]]?gs[i]:'b'; (by[c]=by[c]||[]).push(x);});
+      ins=K.insGO.split('').filter(c=>by[c]).map(c=>`<details class="insg"><summary>${K.insGL[c][en?1:0]}<span>${by[c].length}</span></summary><ul class="ins">${by[c].map(li).join('')}</ul></details>`).join('');
+    } else ins=`<ul class="ins">${I.map(li).join('')}</ul>`;
+  }
+  const ks=[...new Set(I.map(x=>x[2]))].filter(k=>K.src[k]);
+  const back=emoParts(n).length>1?`<button class="emoback" data-back="1">‹ ${U.emoBack}</button>`:'';
+  return back+`<div class="emofam"><i style="background:${K.F[nd[3]]}"></i>${esc((U.emoFam||{})[nd[3]]||'')}</div><p class="emodesc">${esc(en?nd[5]:nd[4])}</p>`
+    +(g?`<details class="guide" open><summary>${esc(g.h)}</summary><ol>${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${g.stuck?`<div class="stuck">${esc(g.stuck)}</div>`:''}</details>`:'')
+    +(ins?`<h4 class="emoh">${U.emoIns} (${I.length})</h4>${ins}`:'')
+    +(ks.length?`<details class="isrc"><summary>${U.emoSrc}</summary><ul class="srcs">${ks.map(k=>kSrc(K,k)).join('')}</ul></details>`:'')
+    +`<a class="cta emogo" href="${mapUrl(id)}">${U.emoMapGo} ›</a>`;
+}
+function fillNode(n,id){
+  const label=(emoParts(n).find(x=>x[1]===id)||[D.R[n-1][0]])[0];
+  $('dt').innerHTML=`${esc(label)}<small>${U.emoLab} · Rank #${n} ${NAMES[n-1]}</small>`;
+  const K=window.KAART;
+  if(K){
+    const nd=K.nodes.find(x=>x[0]===id), nm=nd?(lang==='en'?nd[2]:nd[1]):label;
+    if(nm.toLowerCase()!==label.toLowerCase()) $('dt').innerHTML=`${esc(label)}<small>${U.emoOnMap} ${esc(nm)} · Rank #${n} ${NAMES[n-1]}</small>`;
+    $('dbody').innerHTML=nodeBody(K,id,n); return;
+  }
+  $('dbody').innerHTML=`<p class="note">${U.emoLoad}</p>`;
+  kaart().then(()=>{ if(dlgMode==='node'&&dlgKey===id&&dlgRank===n) fillNode(n,id); })
+    .catch(()=>{ $('dbody').innerHTML=`<p class="note">${U.emoErr}</p><a class="cta emogo" href="${mapUrl(id)}">${U.emoMapGo} ›</a>`; });
+}
 function fillDlg(){
   const n=dlgRank;
   $('dhead').style.background=`linear-gradient(120deg,${C[n-1]},${C[Math.min(21,n)]})`;
   $('dx').setAttribute('aria-label',U.close);
   if(dlgMode==='how'){ $('dt').innerHTML=`${D.T[dlgKey].t}<small>Rank #${n} ${NAMES[n-1]}</small>`; $('dbody').innerHTML=howBody(dlgKey); }
-  else { $('dt').innerHTML=`${D.R[n-1][0]}<small>${U.emoLab} · Rank #${n} ${NAMES[n-1]}</small>`; $('dbody').innerHTML=emoBody(n); }
+  else if(dlgMode==='node') fillNode(n,dlgKey);
+  else { $('dt').innerHTML=`${D.R[n-1][0]}<small>${U.emoLab} · Rank #${n} ${NAMES[n-1]}</small>`; $('dbody').innerHTML=emoChoice(n); }
   $('dlg').scrollTop=0;
 }
 function openDlg(mode,key,n){
@@ -81,6 +143,8 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('click',e=>{
   const h=e.target.closest('.how'); if(h) return openDlg('how',h.dataset.t,+h.dataset.r);
   const m=e.target.closest('.emob'); if(m){ e.preventDefault(); return openDlg('emo',null,+m.dataset.e); } /* niet ook de rank in- of uitklappen */
+  const nb=e.target.closest('[data-node]'); if(nb&&nb.closest('#dlg')) return openDlg('node',nb.dataset.node,dlgRank);
+  const bk=e.target.closest('[data-back]'); if(bk&&bk.closest('#dlg')) return openDlg('emo',null,dlgRank);
 });
 
 /* Cirkel die naar binnen rolt: ranks[0] ligt buiten, de laatste in het midden */
