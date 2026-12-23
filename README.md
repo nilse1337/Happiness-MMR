@@ -9,3 +9,4 @@ Statische site (GitHub Pages) om je gevoel te verkennen. Nederlands eerst, Engel
 - `lichaamskaart.html` + `lichaam.js`: 3D-lichaam met klikbare lichaamsdelen (three.js staat in `vendor/`).
 - `kaart-data.js`: alle emoties, verbindingen, lichaamsdelen en bronnen voor beide kaarten. Teksten zijn in eigen woorden samengevat; elke verbinding linkt naar haar bron.
 - `shell.css` / `shell.js`: gedeelde topbalk en stijl voor de losse pagina's.
+- `update.js`: staat op elke pagina en haalt na een publicatie vanzelf de nieuwe versie op, ook op mobiel. Zet het script ook op nieuwe pagina's; een versienummer ophogen is niet nodig.
