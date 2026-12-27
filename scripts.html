@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Scripts · Happiness MMR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="scripts.css">
+<script src="update.js" defer></script>
+</head>
+<body>
+<main>
+ <header class="top">
+  <div class="eyebrow">YouTube</div>
+  <h1>Scripts</h1>
+  <p id="intro"></p>
+ </header>
+
+ <details class="trends" id="trends">
+  <summary><span>Wat is er trending?</span><small>TikTok, YouTube en Instagram</small></summary>
+  <div class="tin">
+   <div class="seg" role="group" aria-label="Platform" id="tseg"></div>
+   <div id="tbody"></div>
+  </div>
+ </details>
+
+ <section class="tools" aria-label="Zoeken en filteren">
+  <div class="find"><input id="q" type="search" placeholder="Zoek op emotie, bijvoorbeeld jaloers" aria-label="Zoek een script" autocomplete="off" enterkeyhint="search"></div>
+  <select id="emo" aria-label="Kies een emotie"></select>
+  <select id="soort" aria-label="Soort script"><option value="">Alle soorten</option><option value="1">Alleen emoties</option><option value="2">Alleen verbindingen</option></select>
+  <select id="sort" aria-label="Volgorde"><option value="v">Meest bekeken eerst</option><option value="a">Op alfabet</option></select>
+ </section>
+ <div class="bar">
+  <div class="seg" role="group" aria-label="Status" id="stat"></div>
+  <p id="count" role="status"></p>
+ </div>
+ <div id="list"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dT"><div class="box" id="box"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="shell.js"></script>
+<script src="scripts-data.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
