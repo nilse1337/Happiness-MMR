@@ -1,7 +1,42 @@
 /* Scripts-pagina: zoeken, filteren, pop-up en "gebruikt". De pagina staat bewust nergens gelinkt. */
 (function(){
- const D=window.SCRIPTS, KEY='hmmr-scripts-gebruikt', $=id=>document.getElementById(id);
- HMMRShell.mount('scripts'); document.documentElement.lang='nl';
+const $=id=>document.getElementById(id);
+HMMRShell.mount('scripts'); document.documentElement.lang='nl';
+
+/* Slot: scripts-data.js is versleuteld (AES-256-GCM, sleutel uit het wachtwoord via PBKDF2).
+   Zonder wachtwoord is de inhoud niet te lezen, ook niet in de broncode. */
+(function(){
+ const X=window.SLOT, KS='hmmr-scripts-sleutel', b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const lees=()=>{for(const o of ['sessionStorage','localStorage']) try{const v=window[o].getItem(KS); if(v) return v}catch(e){} return null};
+ const wis=()=>{for(const o of ['sessionStorage','localStorage']) try{window[o].removeItem(KS)}catch(e){}};
+ const net=s=>s.normalize('NFC').toLowerCase().trim().replace(/[\s-]+/g,'-');
+ async function sleutel(w){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(net(w)),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(X.salt),iterations:X.n},k,256));
+ }
+ async function ontsleutel(r){
+  const k=await crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']);
+  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(X.iv)},k,b64(X.data));
+  return JSON.parse(new TextDecoder().decode(d));
+ }
+ function open(D){$('slot').hidden=true; $('pagina').hidden=false; start(D)}
+ $('slotF').onsubmit=async e=>{
+  e.preventDefault(); const b=$('slotB'), f=$('slotE'); f.textContent=''; b.disabled=true; b.textContent='Even geduld…';
+  try{
+   const r=await sleutel($('ww').value), D=await ontsleutel(r), v=btoa(String.fromCharCode(...r));
+   try{($('onthoud').checked?localStorage:sessionStorage).setItem(KS,v)}catch(e){}
+   $('ww').value=''; open(D);
+  }catch(e){f.textContent='Dit wachtwoord klopt niet.'; $('ww').select()}
+  b.disabled=false; b.textContent='Openen';
+ };
+ $('toon').onclick=()=>{const p=$('ww'), z=p.type==='password'; p.type=z?'text':'password'; $('toon').textContent=z?'Verberg':'Toon'; p.focus()};
+ $('dicht').onclick=()=>{wis(); location.reload()};
+ const v=lees(), vraag=()=>{$('slot').hidden=false; if(matchMedia('(hover:hover)').matches) $('ww').focus()};
+ if(v) ontsleutel(b64(v)).then(open,()=>{wis(); vraag()}); else vraag();
+})();
+
+function start(D){
+ const KEY='hmmr-scripts-gebruikt';
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const kort=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',').replace(',0','')+' miljoen':Math.round(n/1e3)+' duizend';
@@ -10,47 +45,10 @@
  const naam=s=>s.n.map(x=>D.emo[x].nl).join(' en ');
  const by=Object.fromEntries(D.list.map(s=>[s.k,s]));
 
- /* trends die bij een script horen */
- const BZ='https://buzzabout.ai/trends/nervous-system-regulation-tiktok', RT='https://www.risingtrends.co/trends/mental-health-trends-2026', PV='https://preveal.life/reports/emotional-awareness-2026.html',
-  FC='https://www.fastcompany.com/91485280/everyone-on-tiktok-is-regulating-their-nervous-system', CBS='https://www.cbs.nl/-/media/_pdf/2026/31/mentale-gezondheid-jongeren.pdf', NJI='https://www.nji.nl/databanken/cijfers/cijfers-over-eenzaamheid',
-  NEI='https://newengen.com/insights/instagram-trends/', NET='https://newengen.com/insights/tiktok-trends/', SB='https://socialbee.com/blog/latest-instagram-trends/', TV='https://tryvolume.app/trends/2026-12';
- const T={
-  buzz:['TikTok: ongeveer 280 duizend video\'s over je zenuwstelsel kalmeren, samen 140 miljoen keer bekeken in een jaar.','Buzzabout, oktober 2026',BZ],
-  fc:['TikTok: 178.500 video\'s met de hashtag nervoussystemhealing.','Fast Company, februari 2026',FC],
-  cbs:['Nederland: 52 procent van de 18- tot 30-jarigen was in 2025 mentaal ongezond.','CBS, 2026',CBS],
-  nji:['Nederland: 8,5 procent van de 15- tot 25-jarigen voelde zich in 2025 sterk eenzaam.','Nederlands Jeugdinstituut',NJI],
-  rum:['Google: "rumination" (piekeren in rondjes) krijgt 246 duizend zoekopdrachten per maand, 41 procent meer dan eerst.','Rising Trends, oktober 2026',RT],
-  rsd:['Google: "rejection sensitive dysphoria" (heftige pijn bij afwijzing) krijgt 246 duizend zoekopdrachten per maand, 49 procent meer dan eerst.','Rising Trends, oktober 2026',RT],
-  doom:['Google: "doomscrolling" krijgt 74 duizend zoekopdrachten per maand, 29 procent meer dan eerst.','Rising Trends, oktober 2026',RT],
-  anh:['Google: "anhedonia" (geen plezier kunnen voelen) krijgt 550 duizend zoekopdrachten per maand, ruim twee keer zoveel als eerst.','Rising Trends, oktober 2026',RT],
-  cop:['Google: zoeken naar manieren om met angst om te gaan steeg met 1.200 procent tussen mei 2025 en mei 2026.','Preveal, 2026',PV],
-  pan:['Google: zoeken naar lichaamssignalen van een paniekaanval steeg met 500 procent tussen mei 2025 en mei 2026.','Preveal, 2026',PV],
-  soc:['Google: zoeken naar sociale angst steeg met 60 procent tussen mei 2025 en mei 2026.','Preveal, 2026',PV],
-  perf:['Google: zoeken naar faalangst en podiumangst steeg met 350 procent tussen mei 2025 en mei 2026.','Preveal, 2026',PV],
-  ig:['Instagram: past bij de trend "Things I\'m leaving behind in 2026", met als voorbeeld "ja zeggen als ik nee bedoel".','New Engen, december 2026',NEI],
-  mel:['YouTube: past bij het idee "Let Them" van Mel Robbins: laat een ander, en kijk wat jij doet.','Mel Robbins','https://www.youtube.com/watch?v=Cb8WkHbuMRE']
- };
- /* rouw heeft een eigen Instagram-cijfer, "moed" en "wrok" horen bij de trend hierboven */
- const trend=(c,s)=>c==='ig'&&s.k==='rouw'?['Instagram: 1,3 miljoen berichten met de hashtag griefjourney.','IQ Hashtags, juli 2025','']:T[c];
+ /* trends die bij een script horen; rouw heeft een eigen Instagram-cijfer */
+ const {T,P}=D.trends, trend=(c,s)=>c==='ig'&&s.k==='rouw'?T.rouw:T[c];
  const bron=t=>t[2]?`<a href="${t[2]}" target="_blank" rel="noopener noreferrer">${esc(t[1])}</a>`:esc(t[1]);
 
- const P={
-  TikTok:{note:'Cijfers van bureaus die TikTok volgen. De datum staat erbij, want trends wisselen snel.',l:[
-   ['Je zenuwstelsel kalmeren','Ongeveer 280 duizend video\'s en 140 miljoen weergaven in een jaar. Vlogs en berichten met meerdere foto\'s krijgen de meeste reacties.','Buzzabout, oktober 2026',BZ,['veiligheid','onrust','overweldiging+veiligheid']],
-   ['Collectieve uitputting','"The Great Exhaustion": mensen zijn op en zoeken rust in hun lijf in plaats van nog een tip voor meer productiviteit.','Fast Company, februari 2026',FC,['moe','stress','moe+overweldiging']],
-   ['Gewoon in de camera praten','Iets meer dan de helft (52 procent) van de berichten die er in december uit sprongen is iemand die recht in de camera praat. Dat past precies bij deze scripts.','Volume, december 2026',TV,['kwetsbaar','ongemak']],
-   ['Openen met "je vindt die persoon eigenlijk niet leuk"','De opening "POV: you don\'t actually like him" deed het in december opvallend goed. Je kunt hem gebruiken voor verlangen naar iemand die niet beschikbaar is.','Volume, december 2026',TV,['hunkering','liefde','onrust+verlatenheid']],
-   ['"A random day in..."','Een gewone dag uit het afgelopen jaar laten zien in plaats van alleen de hoogtepunten.','New Engen, 25 december 2026',NET,['tevreden','dankbaarheid','verwondering']]
-  ]},
-  YouTube:{note:`Zelf gemeten op ${D.gemeten}: video\'s van de afgelopen twaalf maanden die bij een script horen, met de meeste weergaven bovenaan.`,l:null},
-  Instagram:{note:'Instagram geeft zelf geen openbare trendcijfers. Dit komt van bureaus die de trends bijhouden.',l:[
-   ['"Things I\'m leaving behind in 2026"','Een lijstje van wat je achterlaat in het oude jaar. Het voorbeeld in de trend is "ja zeggen als ik nee bedoel".','New Engen, 25 december 2026',NEI,['zorg','grenzen','wrok+grenzen','schuld']],
-   ['"Things I\'d tell my younger self"','Wat je tegen je jongere zelf zou zeggen.','SocialBee, 14 oktober 2026',SB,['tederheid','schaamte','onzeker+schaamte']],
-   ['"My latest flops"','Je mislukkingen laten zien, met humor.','SocialBee, 18 september 2026',SB,['teleurstelling','onzeker','zelfkritiek+angst']],
-   ['"My next relationship filter"','Waar je in een volgende relatie op let.','SocialBee, 17 december 2026',SB,['liefde','intimiteit','hunkering+rouw']],
-   ['"Vision board vs. reality"','Wat je je had voorgesteld naast hoe het echt liep.','New Engen, 25 december 2026',NEI,['tevreden','teleurstelling','leegte']]
-  ]}
- };
  const top=[...D.list].sort((a,b)=>b.yt[1]-a.yt[1]).slice(0,12);
  const chips=ks=>`<div class="rel">${ks.filter(k=>by[k]).map(k=>`<button class="chip" data-open="${k}"><i style="background:${D.F[D.emo[by[k].n[0]].f]}"></i>${esc(naam(by[k]))}</button>`).join('')}</div>`;
  let plat='TikTok';
@@ -186,4 +184,5 @@
  const v=D.list.filter(s=>s.n[1]).length;
  $('intro').textContent=`${D.list.length-v} scripts voor een emotie en ${v} voor een verbinding tussen twee emoties. Klik op een script om het te lezen.`;
  drawT(); draw();
+}
 })();
