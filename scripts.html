@@ -14,7 +14,17 @@
 <script src="update.js" defer></script>
 </head>
 <body>
-<main>
+<section class="slot" id="slot" hidden>
+ <form id="slotF">
+  <h1>Scripts</h1>
+  <label for="ww">Wachtwoord</label>
+  <div class="wwr"><input id="ww" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="btn ghost" id="toon">Toon</button></div>
+  <label class="vink"><input type="checkbox" id="onthoud"> Onthouden op dit apparaat</label>
+  <p id="slotE" role="alert"></p>
+  <button class="btn gold" id="slotB">Openen</button>
+ </form>
+</section>
+<main id="pagina" hidden>
  <header class="top">
   <div class="eyebrow">YouTube</div>
   <h1>Scripts</h1>
@@ -40,6 +50,7 @@
   <p id="count" role="status"></p>
  </div>
  <div id="list"></div>
+ <p class="einde"><button class="btn ghost" id="dicht">Vergrendelen</button></p>
 </main>
 
 <dialog id="dlg" aria-labelledby="dT"><div class="box" id="box"></div></dialog>
