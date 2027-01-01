@@ -11,19 +11,19 @@ const ICON={
 };
 const T={
  nl:{hubE:'Kies je modus',hubH:'Zes manieren om naar je gevoel te kijken',map:'Emotiekaart',body:'Lichaamskaart',isNew:'NIEUW',
-  eb:{how:'',test:'Modus 01 · Kalibreren',wheel:'Modus 02 · Emotiewiel',journal:'Modus 03 · Dagboek',circle:'Modus 04 · Cirkel',about:'Achtergrond'},
-  tiles:[['test','test.html','Kalibreren','Beantwoord een korte reeks vragen en ontdek je plek op de cirkel en wat je nu blokkeert.','#f2d25c','#ff8a3d'],
+  eb:{how:'',test:'Modus 01 · Kalibreren',wheel:'Modus 02 · Emotiewiel',journal:'Modus 03 · Dagboek',circle:'Modus 04 · Spiraal',about:'Achtergrond'},
+  tiles:[['test','test.html','Kalibreren','Beantwoord een korte reeks vragen en ontdek je plek op de spiraal en wat je nu blokkeert.','#f2d25c','#ff8a3d'],
    ['wheel','#wiel','Emotiewiel','Klik door van zes kernemoties naar het woord dat precies past, en houd een logboek bij.','#ec4472','#a978ea'],
    ['journal','#dagboek','Dagboek','Een zelfwaarde-dagboek in stappen: van wat je voelt naar wat je nodig hebt.','#3bb8cc','#4a8fe8'],
-   ['circle','#ladder','Cirkel','Alle 22 ranks op een cirkel die naar binnen rolt, met tips per rank.','#a978ea','#4a8fe8'],
+   ['circle','#ladder','Spiraal','Alle 22 ranks op één lijn die naar binnen buigt, met tips per rank.','#a978ea','#4a8fe8'],
    ['map','emotiekaart.html','Emotiekaart','Een zwevend netwerk van 77 emoties. Vraag naar de relatie tussen twee emoties en lees waarom ze verbonden zijn.','#ff3b4f','#a978ea',1],
    ['body','lichaamskaart.html','Lichaamskaart','Een 3D-lichaam: klik op een lichaamsdeel en zie welke emoties daar voelbaar worden.','#3fbf8a','#3bb8cc',1]]},
  en:{hubE:'Choose your mode',hubH:'Six ways to look at how you feel',map:'Emotion map',body:'Body map',isNew:'NEW',
-  eb:{how:'',test:'Mode 01 · Calibrate',wheel:'Mode 02 · Emotion wheel',journal:'Mode 03 · Journal',circle:'Mode 04 · Circle',about:'Background'},
-  tiles:[['test','test.html','Calibrate','Answer a short set of questions and find your place on the circle and what is blocking you now.','#f2d25c','#ff8a3d'],
+  eb:{how:'',test:'Mode 01 · Calibrate',wheel:'Mode 02 · Emotion wheel',journal:'Mode 03 · Journal',circle:'Mode 04 · Spiral',about:'Background'},
+  tiles:[['test','test.html','Calibrate','Answer a short set of questions and find your place on the spiral and what is blocking you now.','#f2d25c','#ff8a3d'],
    ['wheel','#wiel','Emotion wheel','Click through from six core emotions to the word that fits exactly, and keep a log.','#ec4472','#a978ea'],
    ['journal','#dagboek','Journal','A step-by-step self-worth journal: from what you feel to what you need.','#3bb8cc','#4a8fe8'],
-   ['circle','#ladder','Circle','All 22 ranks on a circle that rolls inward, with tips for each rank.','#a978ea','#4a8fe8'],
+   ['circle','#ladder','Spiral','All 22 ranks on one line that curves inward, with tips for each rank.','#a978ea','#4a8fe8'],
    ['map','emotiekaart.html','Emotion map','A floating network of 77 emotions. Ask how two emotions relate and read why they are connected.','#ff3b4f','#a978ea',1],
    ['body','lichaamskaart.html','Body map','A 3D body: click a body part and see which emotions become noticeable there.','#3fbf8a','#3bb8cc',1]]}
 };
@@ -37,7 +37,7 @@ function draw(lang){
  if(!$('hubG')) return; /* pagina zonder modus-keuze (dagboek.html) */
  $('hubE').textContent=t.hubE; $('hubH').textContent=t.hubH;
  $('hubG').innerHTML=t.tiles.map(([k,h,ti,d,c,c2,nw],i)=>`<a class="tile" href="${PAGE[h]||h}" style="--c:${c};--c2:${c2}"><span class="ic">${ICON[k]}</span><span><span class="n">0${i+1}</span><h3>${ti}${nw?` <span class="badge2">${t.isNew}</span>`:''}</h3><p>${d}</p></span></a>`).join('');
- /* links naar de losse pagina's tonen de wiel-tegel en cirkel ook als de rankkaarten verborgen zijn */
+ /* links naar de losse pagina's tonen de wiel-tegel en spiraal ook als de rankkaarten verborgen zijn */
  $('hubG').querySelectorAll('a[href="#ladder"]').forEach(a=>a.addEventListener('click',()=>{const l=$('ladder'); if(l) l.style.display='';}));
 }
 let lang='nl'; try{const s=localStorage.getItem('hmmr-lang'); if(s==='en') lang='en';}catch(e){}

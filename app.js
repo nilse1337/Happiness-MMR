@@ -1,4 +1,4 @@
-/* Kalibreren, cirkel, rank-pop-ups en taalkeuze. Werkt op elke pagina: ontbrekende onderdelen worden overgeslagen. */
+/* Kalibreren, spiraal, rank-pop-ups en taalkeuze. Werkt op elke pagina: ontbrekende onderdelen worden overgeslagen. */
 {
 const C=['#efe46e','#f7b733','#f79232','#f56a2f','#f2504b','#ec4472','#d24fb0','#a978ea','#b46ee0','#d45fc8','#e0559e','#9a7ae8','#7b86ec','#5d8ff0','#4a8fe8','#4c9fe0','#47aeda','#3bb8cc','#38b4bd','#33a3ad','#2d8f9c','#4f6b84'];
 const NAMES=['Challenger','Grandmaster','Master','Diamond I','Diamond II','Platinum I','Platinum II','Gold I','Gold II','Gold III','Silver I','Silver II','Silver III','Bronze I','Bronze II','Bronze III','Iron I','Iron II','Iron III','Wood I','Wood II','Wood III'];
@@ -8,6 +8,7 @@ const AOA='https://www.youtube.com/@artofaccomplishment/videos';
 /* Onderdelen die op deze pagina ontbreken krijgen een los element, zodat de rest gewoon werkt */
 const $=id=>document.getElementById(id)||document.createElement('div');
 const lo=n=>(22-n)*200, rng=n=>n===1?'4200+':lo(n)+'–'+(lo(n)+199);
+const rankOf=mmr=>Math.max(1,Math.min(22,22-Math.floor(mmr/200)));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fill=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]);
 const yt=([ch,q])=>ch?`https://www.youtube.com/@${ch}/search?query=${encodeURIComponent(q)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
@@ -19,7 +20,7 @@ let D=L[lang], U=D.ui;
 let mode='std';
 try{if(localStorage.getItem('hmmr-mode')==='aut') mode='aut';}catch(e){}
 const aut=()=>mode==='aut'&&!!D.QA;
-let step=0, here=0, jumped=false, ans=[], last=null, dlgMode=null, dlgKey=null, dlgRank=1;
+let step=0, here=0, jumped=false, ans=[], last=null, prevRank=0, dlgMode=null, dlgKey=null, dlgRank=1;
 const NQ=()=>D.Q.length+D.SQ.length;
 const N=()=>NQ()+1;
 const qAt=i=>i<D.Q.length?(aut()?D.QA:D.Q)[i]:(aut()?D.SQA:D.SQ)[i-D.Q.length];
@@ -29,7 +30,7 @@ function tip(s,n){
   const [txt,id]=s.split('|');
   return `<li>${txt}${id&&D.T[id]?` <button class="how" data-t="${id}" data-r="${n}" aria-haspopup="dialog">${U.howBtn}</button>`:''}</li>`;
 }
-/* card(n,true): eigen rank op de uitslag; card(n,false): inklapbare rank in de cirkel-lijst */
+/* card(n,true): eigen rank op de uitslag; card(n,false): inklapbare rank in de spiraal-lijst */
 function card(n,me){
   const [emo,guna,feel,grow,watch,drk,joe]=D.R[n-1];
   const head=`<header style="background:linear-gradient(120deg,${C[n-1]},${C[Math.min(21,n)]})"><span class="num">${n}</span><div><span class="rk">${NAMES[n-1]}</span><button class="emob" data-e="${n}" aria-haspopup="dialog">${emo}</button></div>${me?'':`<span class="fold" aria-hidden="true"></span>`}</header>`;
@@ -147,35 +148,12 @@ document.addEventListener('click',e=>{
   const bk=e.target.closest('[data-back]'); if(bk&&bk.closest('#dlg')) return openDlg('emo',null,dlgRank);
 });
 
-/* Cirkel die naar binnen rolt: ranks[0] ligt buiten, de laatste in het midden */
-function circleSvg(ranks,o){
-  const {R=290,r0=72,turns=1.75,labels=true,me=0,w=16,fs=15,mfs=20}=o||{};
-  const T=turns*2*Math.PI, at=t=>{const rr=R-(R-r0)*t/T, a=Math.PI/2+t; return [rr*Math.cos(a),rr*Math.sin(a),a]};
-  const dense=[],len=[0]; const K=600;
-  for(let k=0;k<=K;k++){const p=at(T*k/K);dense.push(p); if(k) len.push(len[k-1]+Math.hypot(p[0]-dense[k-1][0],p[1]-dense[k-1][1]));}
-  const m=ranks.length, tot=len[K], idx=[];
-  for(let i=0;i<m;i++){const L0=m>1?tot*i/(m-1):0; let k=0; while(k<K&&len[k]<L0)k++; idx.push(k);}
-  const f=v=>v.toFixed(1);
-  let h='';
-  for(let i=0;i<m-1;i++){
-    const seg=dense.slice(idx[i],idx[i+1]+1).map(p=>f(p[0])+','+f(p[1])).join(' ');
-    h+=`<polyline points="${seg}" fill="none" stroke="${C[ranks[i]-1]}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  }
-  idx.forEach((k,i)=>{
-    const [x,y,a]=dense[k], n=ranks[i], isMe=me===n, c=Math.cos(a), sn=Math.sin(a);
-    h+=`<circle cx="${f(x)}" cy="${f(y)}" r="${isMe?w*.95:w*.55}" fill="${C[n-1]}" stroke="${isMe?'#fff':'#0b0a12'}" stroke-width="${isMe?4:3}"><title>${isMe?U.you:'#'+n+' '+NAMES[n-1]}</title></circle>`;
-    if(labels||isMe){
-      const d=isMe?w+12:w*.55+9, tx=x+c*d, ty=y+sn*d+5, anc=Math.abs(c)<.35?'middle':c<0?'end':'start';
-      const dy=Math.abs(c)<.35?(sn>0?10:-4):0;
-      h+=`<text x="${f(tx)}" y="${f(ty+dy)}" font-size="${isMe?mfs:fs}" font-family="Chakra Petch,sans-serif" font-weight="${isMe?700:600}" fill="${isMe?'#fff':'#cfc8e0'}" text-anchor="${anc}" paint-order="stroke" stroke="#0b0a12" stroke-width="4">${labels?NAMES[n-1]:''}${isMe?(labels?' · ':'')+U.you:''}</text>`;
-    }
-  });
-  return h;
-}
+/* De tekening zelf staat in spiraal.js */
 function spiral(){
-  const all=[];for(let n=22;n>=1;n--)all.push(n);
-  $('spiral').innerHTML=circleSvg(all,{})+`<text x="0" y="6" text-anchor="middle" font-size="15" fill="#efe46e" font-family="Chakra Petch,sans-serif" font-weight="700">${U.upward}</text>`;
+  if(!document.getElementById('spiral')) return;
+  $('spiral').innerHTML=SPIR.home(lang,C);
   $('spiral').setAttribute('aria-label',U.spiralAria);
+  $('spiralCap').innerHTML=`<p>${U.spiralCap}</p><ul><li><i class="k-out"></i>${U.spiralKey[0]}</li><li><i class="k-same"></i>${U.spiralKey[1]}</li><li><i class="k-in"></i>${U.spiralKey[2]}</li></ul>`;
 }
 
 function render(){
@@ -246,7 +224,7 @@ function score(a){
   const dims={in:[],out:[],proj:[],guilt:[]};
   D.SQ.forEach((q,i)=>dims[q[2]].push(a[D.Q.length+i]));
   const sh={}; for(const d in dims) if(dims[d].length) sh[d]=Math.round(100-dims[d].reduce((x,y)=>x+y,0)/dims[d].length/4*100);
-  return {mmr,sh,a:a.slice()};
+  return {mmr,sh,sec:SPIR.section(a),a:a.slice()};
 }
 /* Blokkades (blokkades.js): de belangrijkste drie bovenaan, de rest achter een knop. Alles inklapbaar. */
 let blokAll=false;
@@ -274,20 +252,20 @@ document.addEventListener('click',e=>{
   m.textContent=blokAll?u.less:fill(u.more,{n:box.querySelectorAll('.bl-rest .bl').length});
 });
 function show(res){
-  const mmr=res.mmr, n=Math.max(1,Math.min(22,22-Math.floor(mmr/200))), r=D.R[n-1];
+  const mmr=res.mmr, n=rankOf(mmr), r=D.R[n-1];
   $('badge').style.background=`linear-gradient(160deg,${C[n-1]},${C[Math.max(0,n-2)]})`;
   $('badge').innerHTML=`<div class="n">${U.rankOf}</div><div class="rk">${NAMES[n-1]}</div><div class="mmr">${mmr}</div><div class="lab">${U.mmrLab}</div><div class="em">${r[0]}</div>`;
-  /* Kleine cirkel voor wie een groot beeld niet helpt: buitenste ranks of veel schaamte/projectie */
-  const small=n>=14||res.sh.in>=67||res.sh.proj>=67;
-  const ranks=[]; if(small){for(let k=n;k>=Math.max(1,n-3);k--)ranks.push(k);} else for(let k=22;k>=1;k--)ranks.push(k);
-  const mc=$('mycircle');
-  mc.setAttribute('viewBox',small?'-210 -200 420 450':'-330 -330 660 680');
-  mc.classList.toggle('small',small);
-  mc.innerHTML=circleSvg(ranks,small?{R:150,r0:40,turns:.8,labels:false,me:n,w:20,mfs:36}:{labels:false,me:n,mfs:38});
-  mc.setAttribute('aria-label',U.circleH);
-  $('circH').textContent=U.circleH;
+  /* Alleen de ronde van je eigen rank: andere ranks komen hier bewust niet in beeld */
+  const P=SPIR.info(lang,n,res.sec), mc=$('mycircle');
+  mc.innerHTML=SPIR.mine(lang,C,n,res.sec,U.you);
+  mc.setAttribute('aria-label',fill(U.circleAria,{r:NAMES[n-1],v:P.name}));
+  $('circH').textContent=fill(U.circleH,{r:NAMES[n-1]});
   $('quote').textContent=D.MQ[n-1];
-  $('circNote').textContent=n===1?U.top:small?U.circleSmall:U.circleBig;
+  $('spot').style.setProperty('--sc',P.c);
+  $('spot').innerHTML=`<p class="sp-at">${fill(U.spotAt,{v:P.name})}</p><h4>${U.spotTheme}</h4><p class="sp-th">${P.theme}</p>`
+   +`<div class="sp-step"><h4>${U.spotStep}</h4><p>${P.step}</p><button class="how" data-t="${P.how}" data-r="${n}" aria-haspopup="dialog">${U.howBtn}</button></div>`
+   +`<p>${fill(n===1?U.spotCore:P.wrap?U.spotWrap:U.spotNext,{v:P.next})} ${P.later?fill(U.spotLater,{v:P.name,t:P.later}):''}</p>`
+   +`<p class="note">${prevRank&&n>prevRank?U.spotSame:U.spotFwd}</p>`;
   /* open blokkades blijven open bij een taalwissel of nieuwe uitslag */
   const sb=document.getElementById('shame'), wasOpen=sb?[...sb.querySelectorAll('details.bl[open]')].map(d=>d.dataset.b):[], boxShut=sb&&sb.querySelector('.blok:not([open])');
   $('shame').innerHTML=blokHtml(res,n);
@@ -319,8 +297,8 @@ function texts(){
   const open=[...document.querySelectorAll('#cards details[open]')].map(d=>d.id); /* opengeklapte ranks blijven open bij een taalwissel */
   $('cards').innerHTML=D.R.map((r,i)=>card(i+1,false)).join('');
   open.forEach(id=>{const d=document.getElementById(id); if(d) d.open=true;});
-  /* Startpagina: je eigen rank uit je laatste test staat gemarkeerd en open in de cirkel */
-  if(!document.getElementById('test')) try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); if(l&&typeof l.mmr==='number'){const c=document.getElementById('rank-'+Math.max(1,Math.min(22,22-Math.floor(l.mmr/200)))); if(c){c.classList.add('me'); c.open=true;}}}catch(e){}
+  /* Startpagina: je eigen rank uit je laatste test staat gemarkeerd en open in de spiraal */
+  if(!document.getElementById('test')) try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); if(l&&typeof l.mmr==='number'){const c=document.getElementById('rank-'+rankOf(l.mmr)); if(c){c.classList.add('me'); c.open=true;}}}catch(e){}
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   try{const l=JSON.parse(localStorage.getItem('hmmr')||'null'); $('last').textContent=l&&typeof l.mmr==='number'?fill(U.last,{d:l.d,m:l.mmr}):'';}catch(e){}
   render();
@@ -344,6 +322,8 @@ $('opts').addEventListener('click',e=>{
   if(jumped&&step<here){ step=here; jumped=false; } else step++;
   if(last&&step<N()&&ans.length>=N()){ last=score(ans); show(last); } /* test al af: uitslag meteen bijwerken */
   if(step>=N()){
+    /* rank van de vorige keer, voor de uitleg als je nu verder naar buiten uitkomt */
+    try{const o=JSON.parse(localStorage.getItem('hmmr')||'null'); prevRank=o&&typeof o.mmr==='number'?rankOf(o.mmr):0;}catch(e){}
     last=score(ans); show(last);
     try{localStorage.setItem('hmmr',JSON.stringify({mmr:last.mmr,d:new Date().toLocaleDateString(lang==='nl'?'nl-NL':'en-GB')}))}catch(e){}
     step=N()-1; render(); $('qbar').style.width='100%'; $('qp').textContent='100%';
@@ -352,7 +332,7 @@ $('opts').addEventListener('click',e=>{
 });
 $('opts').addEventListener('pointermove',()=>$('opts').classList.remove('fresh'));
 const openLadder=()=>{$('ladder').style.display='';};
-/* Op de testpagina staat de cirkel niet: dan naar de cirkel op de startpagina */
+/* Op de testpagina staat de spiraal niet: dan naar de spiraal op de startpagina */
 $('showAll').onclick=()=>{if(!document.getElementById('ladder')){location.href='index.html#ladder';return;} openLadder();$('ladder').scrollIntoView()};
 document.querySelectorAll('a[href="#ladder"]').forEach(a=>a.addEventListener('click',openLadder));
 $('back').onclick=()=>{if(step>0){step--;render()}};
