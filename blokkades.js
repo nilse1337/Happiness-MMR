@@ -58,9 +58,9 @@ function rank(answers,nQ,sh,n){
 
 const nl={
  ui:{h:'Wat je nu blokkeert',
-  p:'Dit zijn patronen die je kunnen vasthouden op je plek. Bovenaan staat wat nu het meest helpt om aan te pakken, op basis van je antwoorden en je rank. Klik er een open voor uitleg en stappen.',
+  p:'Dit zijn patronen die je kunnen vasthouden op je plek. Bovenaan staat wat nu het meest helpt om aan te pakken, op basis van je antwoorden en je plek. Klik er een open voor uitleg en stappen.',
   more:'Toon de andere {n} blokkades',less:'Toon alleen de belangrijkste',
-  lvl:['speelt weinig','speelt soms','speelt sterk'],rankTag:'vaak bij jouw rank',
+  lvl:['speelt weinig','speelt soms','speelt sterk'],rankTag:'vaak op jouw plek',
   you:'Bij jou',what:'Wat het is',steps:'Stap voor stap',how:'Oefeningen en boeken',map:'Bekijk op de emotiekaart'},
  schaamte:{n:'Schaamte',w:'Het gevoel dat er iets mis is met wie je bent. Dat is iets anders dan schuld (ik deed iets fout). Schaamte zegt: ik bén fout. Ze laat je wegkijken, verstoppen en klein maken.',
   lv:['Je bent overwegend mild voor jezelf. Je kunt fouten maken zonder dat het je waarde aantast.','Op slechte dagen voelt een fout als bewijs dat er iets mis met je is.','Er is veel schaamte: het gevoel dat er iets mis is met wie je bent. Dat is zwaar, en het is niet de waarheid over jou. Mildheid helpt, en vaak ook hulp van een professional.'],
@@ -110,9 +110,9 @@ const nl={
 
 const en={
  ui:{h:'What is blocking you now',
-  p:'These are patterns that can hold you in place. At the top is what helps most to work on now, based on your answers and your rank. Open one for an explanation and steps.',
+  p:'These are patterns that can hold you in place. At the top is what helps most to work on now, based on your answers and your place. Open one for an explanation and steps.',
   more:'Show the other {n} blocks',less:'Show only the most important',
-  lvl:['plays little','plays sometimes','plays strongly'],rankTag:'common at your rank',
+  lvl:['plays little','plays sometimes','plays strongly'],rankTag:'common at your place',
   you:'For you',what:'What it is',steps:'Step by step',how:'Exercises and books',map:'View on the emotion map'},
  schaamte:{n:'Shame',w:'The feeling that something is wrong with who you are. That is different from guilt (I did something wrong). Shame says: I am wrong. It makes you look away, hide and make yourself small.',
   lv:['You are mostly kind to yourself. You can make mistakes without it touching your worth.','On bad days a mistake feels like proof that something is wrong with you.','There is a lot of shame: the feeling that something is wrong with who you are. That is heavy, and it is not the truth about you. Kindness helps, and often so does help from a professional.'],

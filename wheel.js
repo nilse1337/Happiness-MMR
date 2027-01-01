@@ -86,7 +86,7 @@ function crumbs(){
   $('wback').disabled=!path.length;
 }
 function chips(items){ return `<div class="wchips">${items.map(s=>`<button class="wchip" data-p="${s.to.join(',')}" style="--c:${s.color}"${s.sel?' aria-current="true"':''}>${esc(s.label)}</button>`).join('')}</div>`; }
-function rankBtn(n){ return n?`<button class="wrank" data-e="${n}">${fill(U.rankLink,{n})}</button>`:''; }
+function rankBtn(n){ return n?`<button class="wrank" data-e="${n}">${U.rankLink}</button>`:''; }
 /* Koppeling met de emotiekaart (kaart-data.js wordt op dagboek.html pas geladen als het wiel er staat) */
 const nn=s=>String(s).toLowerCase();
 function mapNode(p){

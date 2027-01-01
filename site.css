@@ -44,11 +44,35 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .stats div:last-child{border:0;margin:0}
 .stats strong{display:block;font-family:"Chakra Petch";font-size:30px;color:var(--ink);line-height:1.2}
 .spiralbox{padding:18px}
-#spiral{width:100%;max-width:470px;margin:0 auto;display:block}
+#spiral{width:100%;max-width:540px;margin:0 auto;display:block}
 .circ{padding:20px 22px;margin-top:18px;text-align:center}
 .circ h3{margin-bottom:6px}
-#mycircle{width:100%;max-width:300px;display:block;margin:0 auto}
-#mycircle.small{max-width:210px}
+#mycircle{width:100%;max-width:380px;display:block;margin:0 auto}
+.spcap{text-align:center;font-size:15px;color:#d6d0e6;max-width:46ch;margin:10px auto 0}
+.spcap p{margin:0 0 8px}
+.spcap ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;padding:0;margin:0;font-size:13px;color:var(--mute)}
+.spcap li{display:flex;align-items:center;gap:7px}
+.spcap i{flex:none;width:22px;height:5px;border-radius:9px}
+.spcap .k-out{background:linear-gradient(90deg,transparent,#8ba3c2)}
+.spcap .k-same{width:10px;height:10px;background:#fff}
+.spcap .k-in{width:12px;height:12px;background:#efe46e;box-shadow:0 0 8px #efe46e}
+.spot{text-align:left;margin-top:12px;font-size:15px}
+.spot p{margin:0 0 10px}
+.spot h4{margin:0 0 2px;font:600 13px/1.4 Inter,sans-serif;color:var(--mute)}
+.spot .sp-at{text-align:center;font-size:16px}
+.spot .sp-at b{color:var(--sc)}
+.spot .sp-th{font:800 20px/1.25 Manrope,sans-serif}
+.spot .sp-step{background:var(--glass2);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.spot .sp-step p{margin:0 0 8px}
+.spot .sp-step .how{margin:0}
+.spot .sp-to{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:14px 0}
+.spot .sp-to p:not(.sp-th){margin:0 0 6px;color:var(--mute)}
+.spot ul,.place-h ul{margin:0;padding-left:18px}
+.place{margin-top:34px}
+.place-h{border-left:4px solid var(--pc);padding-left:16px}
+.place-h h3{font-size:26px}
+.place-h p{margin:4px 0 8px;color:var(--mute)}
+.place-h h4{margin:0 0 2px;font:600 13px/1.4 Inter,sans-serif;color:var(--mute)}
 .circ blockquote{margin:10px 0 0;font-family:Manrope;font-weight:700;font-size:18px;line-height:1.45;color:var(--ink)}
 .circ blockquote::before{content:"“";display:block;font-size:42px;line-height:.6;color:var(--gold)}
 .circ .note{margin-top:10px}
@@ -122,7 +146,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 /* inklapbare ranks in de cirkel-lijst */
 details.card{margin:0;background:var(--glass)}
 details.card>summary{display:block;padding:0;min-height:0}
-details.card>summary::after,details.card[open]>summary::after{content:none}
+details.card.card>summary::after,details.card.card[open]>summary::after{content:none}
+/* de plek staat al boven de kaarten */
+#cards .card header .rk{display:none}
+#cards .card header .emob{font-size:17px}
 details.card>summary:focus-visible{outline:none}
 details.card:has(>summary:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
 details.card header{padding:12px 16px}
@@ -393,7 +420,7 @@ details.rmore h4.down{margin-top:0}
  .badge .mmr{grid-area:mmr;font-size:40px;text-align:right}.badge .lab{grid-area:lab;text-align:right}
  .badge .em{grid-area:em;margin-top:4px}
  .circ{padding:14px 16px}
- #mycircle{max-width:220px}#mycircle.small{max-width:170px}
+ #mycircle{max-width:320px}
  .circ blockquote{font-size:16px}
  .res .nav2{gap:8px}
  .res .nav2 .ghost{padding:9px 14px;font-size:14px;min-height:40px}

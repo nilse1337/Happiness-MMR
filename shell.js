@@ -1,8 +1,8 @@
 /* Gedeelde topbalk voor de losse pagina's. Gebruik: HMMRShell.mount('kaart'|'lichaam', onLang) */
 window.HMMRShell=(function(){
  const NAV={
-  nl:{test:'Kalibreren',wheel:'Emotiewiel',journal:'Dagboek',circle:'Cirkel',map:'Emotiekaart',body:'Lichaamskaart',home:'Happiness MMR'},
-  en:{test:'Calibrate',wheel:'Emotion wheel',journal:'Journal',circle:'Circle',map:'Emotion map',body:'Body map',home:'Happiness MMR'}
+  nl:{test:'Kalibreren',wheel:'Emotiewiel',journal:'Dagboek',circle:'Spiraal',map:'Emotiekaart',body:'Lichaamskaart',home:'Happiness MMR'},
+  en:{test:'Calibrate',wheel:'Emotion wheel',journal:'Journal',circle:'Spiral',map:'Emotion map',body:'Body map',home:'Happiness MMR'}
  };
  const FLAG_NL='<svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg>';
  const FLAG_EN='<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="sk1"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="sk2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#sk1)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#sk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>';

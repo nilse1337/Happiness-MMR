@@ -28,7 +28,7 @@ feel:'What it feels like',grow:'Rank up: how to grow',watch:'Derank alert: watch
 you:'you',upward:'↑ UPWARD SPIRAL',spiralAria:'Spiral of 22 ranks, from Wood III at the bottom to Challenger at the top',
 aboutH:'Background',
 src:[
-['The scale','The 22 levels follow the <b>Emotional Guidance Scale</b> by Abraham-Hicks, from the book <i>Ask and It Is Given</i> (2004): from joy and appreciation at the top to fear, grief and powerlessness at the bottom. Rank 7, contentment, is the turning point into the upward spiral.'],
+['The scale','The 22 emotions follow the <b>Emotional Guidance Scale</b> by Abraham-Hicks, from the book <i>Ask and It Is Given</i> (2004): from joy and appreciation at the top to fear, grief and powerlessness at the bottom. On this site they sit on a spiral: one line that curves inward.'],
 ['Related: David R. Hawkins','In <i>Power vs. Force</i> (1995), David R. Hawkins describes the <b>Map of Consciousness</b>: a different scale that ranks emotions from shame (20) through fear (100), anger (150) and courage (200) up to love (500), joy (540) and peace (600). There, courage is the turning point. The same idea: every step up feels lighter.'],
 ['Dr. K – HealthyGamerGG','Psychiatrist Alok Kanojia combines psychiatry with meditation and Indian philosophy. You\'ll see on this site: the three gunas (tamas = inertia, rajas = drive, sattva = clarity), observing your thoughts instead of believing them, avoidance and dopamine, and action before motivation. <a href="https://www.youtube.com/@HealthyGamerGG">YouTube @healthygamergg</a>'],
 ['Joe Hudson – Art of Accomplishment','Coach Joe Hudson teaches that emotions want to be digested: feeling them in your body, staying curious and pushing nothing away. What you refuse to feel keeps coming back. <a href="https://www.youtube.com/@artofaccomplishment">YouTube @artofaccomplishment</a>']],
@@ -70,14 +70,14 @@ R:[
 'Drive in service of your dharma is healthy. Notice when "I want to" shifts into "I have to, or I\'m nothing".',
 'Passion is what remains when you allow your desire. Stay curious instead of only chasing results.'],
 ['Enthusiasm','Rajas','You\'re up for things. Plans feel doable, you say yes easily and people notice your energy.',
-['Pick 1–2 projects and go deep instead of doing everything at once.','Turn enthusiasm into a small daily habit.|gewoonte','Find people at this level; your squad affects your MMR.'],
-['Saying yes too often and then getting overwhelmed (rank 11).','Chasing dopamine spikes: always starting something new, finishing nothing.','Getting disappointed when others aren\'t as excited.'],
+['Pick 1–2 projects and go deep instead of doing everything at once.','Turn enthusiasm into a small daily habit.|gewoonte','Find people who are excited about things too; their energy carries over into yours.'],
+['Saying yes too often and then getting overwhelmed.','Chasing dopamine spikes: always starting something new, finishing nothing.','Getting disappointed when others aren\'t as excited.'],
 'Your brain gets used to stimulation. Build in moments without input so ordinary things stay enjoyable.',
 'Feel what\'s underneath the enthusiasm: joy or escape? Both are allowed, but know which one it is.'],
 ['Positive expectation · Belief','Sattva','You believe things will work out and that your actions matter. Setbacks feel temporary.',
 ['Write down what you want and what you can do today to get closer.|dharma','Look back at earlier wins: evidence for your brain.|dankbaarheid','Take on a challenge just a bit bigger than comfortable.|beslissen'],
 ['Tying your expectation to one outcome; then it becomes control.','Ignoring problems because "it\'ll be fine".','Writing off people who are less positive.'],
-'Self-confidence grows by keeping small promises to yourself. It\'s a stat you level with actions, not thoughts.',
+'Self-confidence grows by keeping small promises to yourself. It grows through what you do, not what you think.',
 'Real trust isn\'t knowing it will end well, but knowing you can handle any feeling along the way.'],
 ['Optimism','Sattva','You see opportunities and the bright side, even when not everything is perfect.',
 ['Turn optimism into a plan: which concrete goal fits this energy?|gewoonte','Gratitude: write down three things that went well every evening.|dankbaarheid','Move: exercise and fresh air keep your system balanced.|beweging'],
@@ -86,17 +86,17 @@ R:[
 'Optimism that shuts out feelings is fragile. Let the sadness in too; that makes your optimism solid.'],
 ['Hopefulness','Sattva','Not everything is good yet, but you see a way. There\'s light at the end.',
 ['Make your hope small and concrete: what is one step this week?|gewoonte','Talk to someone further along the path you want.','Consciously celebrate small wins.|dankbaarheid'],
-['Only hoping and doing nothing; hope without action slides back into doubt.','Hanging all your hope on one person or event.','Falling back into old patterns as soon as things improve a little.'],
+['Only hoping and doing nothing; hope without action stays doubt.','Hanging all your hope on one person or event.','Thinking you are already there as soon as things improve a little, while the step still has to be taken.'],
 'Hope is fuel to break the cycle of avoidance. Build a routine now, before motivation drops again.',
 'Hope feels vulnerable because you dare to want something again. Notice that vulnerability in your body and let it be.'],
 ['Contentment','Sattva','Calm, okay, balanced. Nothing needs to happen and that feels good. This is the turning point into the upward spiral.',
 ['Use the calm to meditate or reflect: what do I really want?|meditatie','Pick one area where you want to grow on purpose.|dharma','Invest in relationships now that you have room.'],
-['Calm that slackens into stagnation and boredom (rank 8).','Comfort-zone grinding: only doing what\'s safe.','Letting small irritations pile up without speaking up.'],
+['Mistaking rest for no longer engaging with anything.','Comfort-zone grinding: only doing what\'s safe.','Letting small irritations pile up without speaking up.'],
 'Contentment is a great base. The risk is tamas: rest that slowly becomes inertia. Keep moving.',
 'Contentment means you\'re not fighting your experience. Stay curious: what still wants to grow?'],
 ['Boredom','Tamas / rajas','Nothing is really bad, but nothing grabs you either. You scroll, switch channels and wait for something to happen.',
 ['Lower your dose of quick dopamine (shorts, scrolling) so ordinary things become interesting again.|dopamine','Try something new with a little risk: a class, club or project.|beslissen','Ask yourself: what would I be curious about if no one was watching?|dharma'],
-['Filling boredom with endless gaming or scrolling.','Overstimulation that makes everything else dull.','Sliding into "it doesn\'t matter anyway" (pessimism).'],
+['Filling boredom with endless gaming or scrolling.','Overstimulation that makes everything else dull.','Believing the thought "it doesn\'t matter anyway".'],
 'Boredom is often a sign of overstimulation: your reward system has gone numb. Less input brings colour back to life.',
 'Boredom is often a numbed emotion. Sit in it without doing anything: what\'s underneath?'],
 ['Pessimism','Tamas','You expect things to go wrong. "Why try, it won\'t work anyway."',
@@ -139,7 +139,7 @@ R:[
 ['Dropping the basics: sleep, food, movement.','Withdrawing from people.','Discouragement shifting into powerlessness.'],
 'This is tamas: heaviness and inertia. Don\'t wait for motivation; action comes first and motivation follows.',
 'Discouragement asks for gentleness. Let the sadness of "it isn\'t working" be there, without judging it.'],
-['Anger','Rajas','Hot energy, a tight jaw, you want to do or say something. Coming from despair, this is actually a rank-up: there\'s strength again.',
+['Anger','Rajas','Hot energy, a tight jaw, you want to do or say something. Coming from despair, this is a step inward: there\'s strength again.',
 ['Move the anger through your body: exercise, walk, scream into a pillow.|ontladen','Find out which boundary was crossed.|grenzen','Express it as an I-statement: "I\'m angry because…"|ikboodschap'],
 ['Aggression towards people or things.','Swallowing anger until it becomes hatred.','Using anger to avoid vulnerability.'],
 'Anger has more energy than despair. Channel it into action instead of destruction.',
@@ -473,3 +473,34 @@ emoBack:'Back',emoIns:'Insights',emoSrc:'Sources',emoOwn:'Own insight',emoMapGo:
 emoLoad:'Loading…',emoErr:'The info could not be loaded. Try again or open the emotion map.',
 emoFam:{shame:'Shame and judgment',anger:'Anger',fear:'Fear',sad:'Sadness',surprise:'Surprise',light:'Love and joy',state:'States'}});
 Object.assign(L.en.ui,{emoInfoSh:'Info',emoMapSh:'Emotion map',emoOnMap:'On the emotion map:'});
+
+/* ===== From circle to spiral: one line curving inward, six areas per turn (spiraal.js) ===== */
+Object.assign(L.en.ui,{
+navLadder:'Spiral',ladderBtn:'View the spiral',
+how:[['Answer the questions','21 questions about the past two weeks, including shame, guilt and projection, plus the one emotion you recognise most.'],['See where you are','Your score from 0 to 4400 MMR gives you a turn of the spiral, your answers the area where you are now. You also see what is blocking you most.'],['Take your next step','You get one step to move on and see what it gives you. Every emotion also has How? buttons with exercises, books and videos, and clickable emotions with explanations.']],
+ladderH:'The spiral: eight places on one line',
+ladderP:'Progress is one line with a beginning and an end, so long that you cannot oversee it yourself. The line keeps curving inward, from the Coast on the outside to the Spring in the centre. Along the way you pass eight places. No place is better than another: each has something to learn that you take with you. Every turn takes you through the same six areas: body, feeling, self-image, connection, boundaries and direction. So you return to a familiar area, but closer to the centre, and that is why it is never the same twice. You can only move forward. If something feels like a relapse, that step had not been taken yet. Click an <b>emotion</b> to learn what it is telling you, or <b>How?</b> for exercises, books, videos and apps.',
+up:'Inner turns',down:'Outer turns',
+spiralAria:'Spiral: one long line curving inward in eight turns, from the Coast on the outside to the Spring in the centre. Every turn crosses six areas: body, feeling, self-image, connection, boundaries and direction.',
+spiralCap:'You are not going round in circles. You follow one line that curves inward, and every turn brings you out a little closer to the centre.',
+spiralKey:['Beginning','Same area, closer to the centre','End: the Spring'],
+circleH:'Your spiral: {r}',circleAria:'The spiral turn of {r}. You are in the area {v}.',
+spotAt:'You are now in the area <b>{v}</b>.',spotTheme:'Your theme',spotStep:'Your step forward',
+spotNext:'After that, the line continues to <b>{v}</b>.',
+spotWrap:'After that, this turn is complete and you come out at <b>{v}</b> again, closer to the centre.',
+spotCore:'You are in the innermost turn. Keep practising and help others along their line.',
+spotLater:'Further along you pass {v} again, with a new theme: <b>{t}</b>.',
+spotFwd:'You can only move forward. If something feels like a relapse, that step had not been taken yet. You have lost nothing.',
+spotSame:'Did you come out closer to the centre last time? You have not fallen back. It shows that this step is still waiting to be taken, and you can do that now.'
+});
+
+/* ===== Places instead of ranks, with what the next place gives you (spiraal.js) ===== */
+Object.assign(L.en.ui,{
+lead:'Answer 22 short questions and find out which emotion fits you best right now. You see what is blocking you most, which step you can take and what it gives you.',
+testP:'Answer honestly about the <b>past two weeks</b>. There are no right or wrong answers: this is a snapshot.',
+copyText:'My Happiness MMR: {m}. My place: {r} ({e})',
+rankOf:'Your place',showAll:'View all places',emoPickN:'Several emotions belong here. Pick one.',
+crisisLow:'<b>Where you are now is not a failure.</b> If things are really bad or you are thinking about suicide: in the Netherlands call <b>113</b> or <b>0800-0113</b> (free); elsewhere, find a helpline at <a href="https://findahelpline.com">findahelpline.com</a>. In immediate danger, call your local emergency number (<b>112</b> in Europe).',
+footer:'Happiness MMR · a snapshot, not a verdict',
+statRanks:'emotions',placeGain:'What you gain here',spotGain:'What it gives you:',spotTo:'The next place on your line'
+});
