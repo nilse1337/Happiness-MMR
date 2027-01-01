@@ -15,7 +15,7 @@ const T={
   tiles:[['test','test.html','Kalibreren','Beantwoord een korte reeks vragen en ontdek je plek op de spiraal en wat je nu blokkeert.','#f2d25c','#ff8a3d'],
    ['wheel','#wiel','Emotiewiel','Klik door van zes kernemoties naar het woord dat precies past, en houd een logboek bij.','#ec4472','#a978ea'],
    ['journal','#dagboek','Dagboek','Een zelfwaarde-dagboek in stappen: van wat je voelt naar wat je nodig hebt.','#3bb8cc','#4a8fe8'],
-   ['circle','#ladder','Spiraal','Alle 22 ranks op één lijn die naar binnen buigt, met tips per rank.','#a978ea','#4a8fe8'],
+   ['circle','#ladder','Spiraal','Acht plekken op één lijn die naar binnen buigt, met wat je er wint en tips per emotie.','#a978ea','#4a8fe8'],
    ['map','emotiekaart.html','Emotiekaart','Een zwevend netwerk van 77 emoties. Vraag naar de relatie tussen twee emoties en lees waarom ze verbonden zijn.','#ff3b4f','#a978ea',1],
    ['body','lichaamskaart.html','Lichaamskaart','Een 3D-lichaam: klik op een lichaamsdeel en zie welke emoties daar voelbaar worden.','#3fbf8a','#3bb8cc',1]]},
  en:{hubE:'Choose your mode',hubH:'Six ways to look at how you feel',map:'Emotion map',body:'Body map',isNew:'NEW',
@@ -23,7 +23,7 @@ const T={
   tiles:[['test','test.html','Calibrate','Answer a short set of questions and find your place on the spiral and what is blocking you now.','#f2d25c','#ff8a3d'],
    ['wheel','#wiel','Emotion wheel','Click through from six core emotions to the word that fits exactly, and keep a log.','#ec4472','#a978ea'],
    ['journal','#dagboek','Journal','A step-by-step self-worth journal: from what you feel to what you need.','#3bb8cc','#4a8fe8'],
-   ['circle','#ladder','Spiral','All 22 ranks on one line that curves inward, with tips for each rank.','#a978ea','#4a8fe8'],
+   ['circle','#ladder','Spiral','Eight places on one line that curves inward, with what you gain there and tips for each emotion.','#a978ea','#4a8fe8'],
    ['map','emotiekaart.html','Emotion map','A floating network of 77 emotions. Ask how two emotions relate and read why they are connected.','#ff3b4f','#a978ea',1],
    ['body','lichaamskaart.html','Body map','A 3D body: click a body part and see which emotions become noticeable there.','#3fbf8a','#3bb8cc',1]]}
 };

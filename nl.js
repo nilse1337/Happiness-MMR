@@ -28,7 +28,7 @@ feel:'Hoe het voelt',grow:'Rank up: zo groei je',watch:'Derank-alarm: let hierop
 you:'jij',upward:'↑ UPWARD SPIRAL',spiralAria:'Spiraal van 22 ranks, van Wood III onderaan tot Challenger bovenaan',
 aboutH:'Achtergrond',
 src:[
-['De schaal','De 22 niveaus volgen de <b>Emotional Guidance Scale</b> van Abraham-Hicks, uit het boek <i>Ask and It Is Given</i> (2004): van vreugde en waardering bovenaan tot angst, verdriet en machteloosheid onderaan. Op deze site liggen ze op een spiraal: één lijn die naar binnen buigt.'],
+['De schaal','De 22 emoties volgen de <b>Emotional Guidance Scale</b> van Abraham-Hicks, uit het boek <i>Ask and It Is Given</i> (2004): van vreugde en waardering bovenaan tot angst, verdriet en machteloosheid onderaan. Op deze site liggen ze op een spiraal: één lijn die naar binnen buigt.'],
 ['Verwant: David R. Hawkins','In <i>Power vs. Force</i> (1995) beschrijft David R. Hawkins de <b>Map of Consciousness</b>: een andere schaal die emoties rangschikt van schaamte (20) via angst (100), boosheid (150) en moed (200) tot liefde (500), vreugde (540) en vrede (600). Moed is daar het kantelpunt. Dezelfde gedachte: elke stap omhoog voelt lichter.'],
 ['Dr. K – HealthyGamerGG','Psychiater Alok Kanojia combineert psychiatrie met meditatie en Indiase filosofie. Op deze site terug te zien: de drie guna\'s (tamas = traagheid, rajas = drift, sattva = helderheid), je gedachten observeren in plaats van ze te geloven, vermijding en dopamine, en actie vóór motivatie. <a href="https://www.youtube.com/@HealthyGamerGG">YouTube @healthygamergg</a>'],
 ['Joe Hudson – Art of Accomplishment','Coach Joe Hudson leert dat emoties verteerd willen worden: voelen in je lijf, nieuwsgierig blijven en niets wegduwen. Wat je weigert te voelen, blijft terugkomen. <a href="https://www.youtube.com/@artofaccomplishment">YouTube @artofaccomplishment</a>']],
@@ -71,14 +71,14 @@ R:[
 'Drive in dienst van je dharma is gezond. Let op wanneer "ik wil" verschuift naar "ik moet, anders ben ik niets".',
 'Passie is wat overblijft als je je verlangen toestaat. Blijf nieuwsgierig in plaats van alleen resultaatgericht.'],
 ['Enthousiasme','Rajas','Je hebt zin in dingen. Plannen voelen haalbaar, je zegt makkelijk ja en mensen merken je energie.',
-['Kies 1–2 projecten en ga de diepte in in plaats van alles tegelijk.','Zet enthousiasme om in een kleine dagelijkse gewoonte.|gewoonte','Zoek mensen op dit niveau; je squad beïnvloedt je MMR.'],
+['Kies 1–2 projecten en ga de diepte in in plaats van alles tegelijk.','Zet enthousiasme om in een kleine dagelijkse gewoonte.|gewoonte','Zoek mensen die ook zin hebben in dingen; hun energie werkt door in die van jou.'],
 ['Te veel ja zeggen en daarna overweldigd raken.','Dopaminepieken najagen: steeds iets nieuws beginnen, niets afmaken.','Teleurgesteld raken als anderen niet even enthousiast zijn.'],
 'Je brein went aan stimulatie. Bouw ook momenten zonder prikkels in, zodat gewone dingen leuk blijven.',
 'Voel wat er onder het enthousiasme zit: plezier of ontsnapping? Beide mogen er zijn, maar weet welke het is.'],
 ['Positieve verwachting · Geloof','Sattva','Je gelooft dat het goed komt en dat jouw acties ertoe doen. Tegenslag voelt tijdelijk.',
 ['Schrijf op wat je wilt en wat je vandaag kunt doen om dichterbij te komen.|dharma','Kijk terug op eerdere overwinningen: bewijs voor je brein.|dankbaarheid','Neem een uitdaging aan die net iets groter is dan comfortabel.|beslissen'],
 ['Je verwachting vastleggen aan één uitkomst; dan wordt het controle.','Problemen negeren omdat "het toch goed komt".','Anderen afschrijven die minder positief zijn.'],
-'Zelfvertrouwen groeit door kleine beloftes aan jezelf na te komen. Het is een stat die je levelt met acties, niet met gedachten.',
+'Zelfvertrouwen groeit door kleine beloftes aan jezelf na te komen. Het groeit door wat je doet, niet door wat je denkt.',
 'Echt vertrouwen is niet weten dat het goed afloopt, maar weten dat je elk gevoel aankunt dat onderweg komt.'],
 ['Optimisme','Sattva','Je ziet kansen en de zonnige kant, ook als niet alles perfect gaat.',
 ['Maak van optimisme een plan: welk concreet doel past bij deze energie?|gewoonte','Dankbaarheid: noteer elke avond drie dingen die goed gingen.|dankbaarheid','Beweeg: sport en buitenlucht houden je systeem op peil.|beweging'],
@@ -485,13 +485,13 @@ Object.assign(L.nl.ui,{emoInfoSh:'Info',emoMapSh:'Emotiekaart',emoOnMap:'Op de e
 /* ===== Van cirkel naar spiraal: één lijn die naar binnen buigt, zes vlakken per ronde (spiraal.js) ===== */
 Object.assign(L.nl.ui,{
 navLadder:'Spiraal',ladderBtn:'Bekijk de spiraal',
-how:[['Beantwoord de vragen','21 vragen over de afgelopen twee weken, waaronder schaamte, schuld en projectie, en één emotie die je het meest herkent.'],['Zie waar je nu bent','Je score van 0 tot 4400 MMR geeft je een ronde op de spiraal, je antwoorden het vlak waar je nu staat. Je ziet ook wat je het meest blokkeert.'],['Zet je volgende stap','Je krijgt het thema van jouw plek en één stap om verder te komen. Per rank vind je ook Hoe?-knoppen met oefeningen, boeken en video\'s, en klikbare emoties met uitleg.']],
-ladderH:'De spiraal: 22 ranks op één lijn',
-ladderP:'Vooruitgang is één lijn met een begin en een einde, zo lang dat je dat zelf niet kunt overzien. De lijn buigt steeds verder naar binnen, van Wood III aan de buitenkant tot Challenger in het midden. Elke ronde ga je door dezelfde zes vlakken: lichaam, gevoel, zelfbeeld, verbinding, grenzen en richting. Je komt dus terug op een bekend vlak, maar dichter bij het midden, en daardoor is het nooit twee keer hetzelfde. Je kunt alleen vooruit. Voelt iets als een terugval, dan was die stap nog niet gezet. Klik op een <b>emotie</b> voor uitleg over wat ze je vertelt, of op <b>Hoe?</b> voor oefeningen, boeken, video\'s en apps.',
+how:[['Beantwoord de vragen','21 vragen over de afgelopen twee weken, waaronder schaamte, schuld en projectie, en één emotie die je het meest herkent.'],['Zie waar je nu bent','Je score van 0 tot 4400 MMR geeft je een ronde op de spiraal, je antwoorden het vlak waar je nu staat. Je ziet ook wat je het meest blokkeert.'],['Zet je volgende stap','Je krijgt één stap om verder te komen en ziet wat die je oplevert. Per emotie vind je ook Hoe?-knoppen met oefeningen, boeken en video\'s, en klikbare emoties met uitleg.']],
+ladderH:'De spiraal: acht plekken op één lijn',
+ladderP:'Vooruitgang is één lijn met een begin en een einde, zo lang dat je dat zelf niet kunt overzien. De lijn buigt steeds verder naar binnen, van de Kust aan de buitenkant tot de Bron in het midden. Onderweg kom je langs acht plekken. Geen plek is beter dan een andere: elke plek heeft iets wat je er kunt leren en wat je daarna meeneemt. Elke ronde ga je door dezelfde zes vlakken: lichaam, gevoel, zelfbeeld, verbinding, grenzen en richting. Je komt dus terug op een bekend vlak, maar dichter bij het midden, en daardoor is het nooit twee keer hetzelfde. Je kunt alleen vooruit. Voelt iets als een terugval, dan was die stap nog niet gezet. Klik op een <b>emotie</b> voor uitleg over wat ze je vertelt, of op <b>Hoe?</b> voor oefeningen, boeken, video\'s en apps.',
 up:'Binnenste rondes',down:'Buitenste rondes',
-spiralAria:'Spiraal: één lange lijn die in 22 rondes naar binnen buigt, van Wood III aan de buitenkant tot Challenger in het midden. Elke ronde gaat door zes vlakken: lichaam, gevoel, zelfbeeld, verbinding, grenzen en richting.',
+spiralAria:'Spiraal: één lange lijn die in acht rondes naar binnen buigt, van de Kust aan de buitenkant tot de Bron in het midden. Elke ronde gaat door zes vlakken: lichaam, gevoel, zelfbeeld, verbinding, grenzen en richting.',
 spiralCap:'Je loopt geen rondjes. Je volgt één lijn die naar binnen buigt, en komt elke ronde een stukje dichter bij het midden uit.',
-spiralKey:['Begin (Wood III)','Zelfde vlak, dichter bij het midden','Einde (Challenger)'],
+spiralKey:['Begin','Zelfde vlak, dichter bij het midden','Einde: de Bron'],
 circleH:'Jouw spiraal: {r}',circleAria:'De spiraalronde van {r}. Jij staat in het vlak {v}.',
 spotAt:'Je staat nu in het vlak <b>{v}</b>.',spotTheme:'Jouw thema',spotStep:'Jouw stap vooruit',
 spotNext:'Daarna loopt de lijn door naar <b>{v}</b>.',
@@ -500,4 +500,15 @@ spotCore:'Je bent in de binnenste ronde. Blijf oefenen en help anderen op hun li
 spotLater:'Verderop kom je weer langs {v}, met een nieuw thema: <b>{t}</b>.',
 spotFwd:'Je kunt alleen vooruit. Voelt iets als een terugval, dan was die stap nog niet gezet. Je bent niets kwijt.',
 spotSame:'Kwam je vorige keer dichter bij het midden uit? Je bent niet teruggevallen. Het laat zien dat deze stap nog gezet mag worden, en dat kan nu.'
+});
+
+/* ===== Plekken in plaats van ranks, met wat de volgende plek je oplevert (spiraal.js) ===== */
+Object.assign(L.nl.ui,{
+lead:'Beantwoord 22 korte vragen en ontdek welke emotie nu het meest bij je past. Je ziet wat je nu het meest blokkeert, welke stap je kunt zetten en wat die je oplevert.',
+testP:'Beantwoord eerlijk hoe het de <b>afgelopen twee weken</b> ging. Er zijn geen goede of foute antwoorden: het is een momentopname.',
+copyText:'Mijn Happiness MMR: {m}. Mijn plek: {r} ({e})',
+rankOf:'Jouw plek',showAll:'Bekijk alle plekken',emoPickN:'Hier horen meerdere emoties bij. Kies er een.',
+crisisLow:'<b>Waar je nu staat is geen falen.</b> Gaat het echt niet goed of denk je aan zelfdoding? Bel <b>113</b> of gratis <b>0800-0113</b>, chat via <a href="https://www.113.nl">113.nl</a>, of bel bij acuut gevaar <b>112</b>.',
+footer:'Happiness MMR · een momentopname, geen eindoordeel',
+statRanks:'emoties',placeGain:'Wat je hier wint',spotGain:'Wat het je oplevert:',spotTo:'De volgende plek op jouw lijn'
 });

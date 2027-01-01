@@ -1,7 +1,7 @@
 /* De spiraal: één lange lijn die naar binnen buigt en elke ronde dezelfde zes vlakken doorkruist.
-   Eén ronde = één rank. Je kunt alleen vooruit over de lijn; elke ronde kom je op hetzelfde vlak dichter bij het midden uit.
+   Eén ronde = één plek (PL/P). Je kunt alleen vooruit over de lijn; elke ronde kom je op hetzelfde vlak dichter bij het midden uit.
    - home():  de hele lijn (startpagina)
-   - mine():  de ronde van je eigen rank, met jouw plek en de volgende stap (uitslag)
+   - mine():  de ronde van je eigen plek, met jouw plek en de volgende stap (uitslag)
    - section(): het vlak waar je nu staat = het vlak met de laagste gemiddelde antwoorden
    Vraagnummers (q) tellen door over D.Q en D.SQ. Voeg je een vraag toe, zet haar nummer dan ook hier bij een vlak. */
 window.SPIR=(function(){
@@ -70,7 +70,51 @@ en:{names:['Body','Feeling','Self-image','Connection','Boundaries','Direction'],
   ['Giving what you have','Use something you are good at this week to help one other person along.','dharma']]
  ]}
 };
-const layer=n=>n>=17?0:n>=12?1:n>=7?2:3;
+/* De acht plekken op de lijn, van buiten naar binnen. Elke plek is één ronde. Geen plek is beter: ze hebben elk iets eigens.
+   r = [van, tot] in de 22 emoties van D.R. Tekst: [naam, waar het om gaat, wat je hier wint (drie punten)] */
+const PL=[{r:[20,22]},{r:[17,19]},{r:[14,16]},{r:[11,13]},{r:[8,10]},{r:[6,7]},{r:[4,5]},{r:[1,3]}];
+const P={
+nl:[
+ ['Kust','waar golven komen en weer gaan',['Je merkt dat een zwaar gevoel ook weer zakt.','Je leert dat je hulp mag vragen.','Je ontdekt wat je echt belangrijk vindt.']],
+ ['Rivier','waar je kracht gaat stromen',['Je hebt weer energie om iets te doen.','Je voelt waar je grens ligt.','Je durft op te komen voor jezelf.']],
+ ['Bos','waar je zelf een pad kiest',['Je ziet waar je wél invloed op hebt.','Je hoofd wordt rustiger als je één ding tegelijk doet.','Je merkt dat kleine stappen echt tellen.']],
+ ['Heide','waar de mist optrekt',['Je krijgt overzicht in wat eerst te veel was.','Je durft te kiezen zonder alles zeker te weten.','Je kunt een tegenvaller dragen en toch verder.']],
+ ['Vlakte','waar ruimte is om opnieuw te kijken',['Je hebt tijd en aandacht over.','Je wordt weer nieuwsgierig.','Je voelt wat je eigenlijk wilt.']],
+ ['Vallei','waar je op adem komt',['Je kunt rusten zonder onrust.','Je geniet weer van gewone dingen.','Je ziet een weg vooruit.']],
+ ['Tuin','waar groeit wat je aandacht geeft',['Je vertrouwt erop dat je tegenslag aankunt.','Je ziet resultaat van wat je elke dag doet.','Je begint makkelijker aan iets nieuws.']],
+ ['Bron','waar het vanzelf stroomt',['Je doet dingen omdat je ze wilt, niet omdat het moet.','Je voelt je verbonden met jezelf en anderen.','Je hebt genoeg om van te delen.']]
+],
+en:[
+ ['Coast','where waves come and go',['You notice that a heavy feeling also eases again.','You learn that you may ask for help.','You discover what really matters to you.']],
+ ['River','where your strength starts to flow',['You have energy to do something again.','You feel where your boundary is.','You dare to stand up for yourself.']],
+ ['Forest','where you choose your own path',['You see what you do have influence over.','Your head gets calmer when you do one thing at a time.','You notice that small steps really count.']],
+ ['Heath','where the mist lifts',['You get an overview of what used to be too much.','You dare to choose without being sure of everything.','You can carry a setback and still go on.']],
+ ['Plain','where there is room to look again',['You have time and attention to spare.','You become curious again.','You feel what you actually want.']],
+ ['Valley','where you catch your breath',['You can rest without feeling restless.','You enjoy ordinary things again.','You see a way forward.']],
+ ['Garden','where what you tend to grows',['You trust that you can handle setbacks.','You see results from what you do every day.','You start new things more easily.']],
+ ['Spring','where it flows by itself',['You do things because you want to, not because you have to.','You feel connected to yourself and others.','You have enough to share.']]
+]};
+/* Wat de stap van een vlak je oplevert, zelfde volgorde als T.th */
+const GAIN={
+nl:[
+ ['Je lijf heeft iets meer energie, en daardoor wordt de volgende stap lichter.','De spanning zakt en je kunt weer helderder denken.','Gewone dingen gaan weer smaken, zonder dat er meer prikkels nodig zijn.','Je houdt energie over voor wat je graag doet.'],
+ ['Het gevoel wordt iets wat je hebt, in plaats van iets wat je bent.','Je weet wat er echt speelt en hoeft er niet meer tegen te vechten.','Je kiest zelf wat je doet, in plaats van dat de afleiding voor je kiest.','Gevoelens trekken sneller voorbij en je blijft open.'],
+ ['Het wordt stiller in je hoofd en je hoeft minder te vechten met jezelf.','Je criticus verliest zijn grip, omdat je snapt wat hij wil.','Je vertrouwt sneller op wat je kunt.','Je bent vrij om te proberen, ook als het misgaat.'],
+ ['Je hoeft het niet meer alleen te dragen.','Mensen begrijpen je beter en ruzies worden korter.','Je merkt dat mensen blijven als ze je echt zien.','Je relaties worden dieper en rustiger.'],
+ ['Je krijgt ademruimte en merkt dat de wereld blijft draaien.','Je slikt minder in en mensen weten waar ze met je aan toe zijn.','Je hebt tijd voor jezelf en bent daarna ook leuker voor anderen.','Je agenda past bij wat jij belangrijk vindt.'],
+ ['Je hebt iets afgemaakt, en dat geeft vertrouwen voor morgen.','Je energie gaat naar iets wat je kunt veranderen.','Je weet beter waar je naartoe wilt.','Je voelt dat wat je doet ertoe doet.']
+],
+en:[
+ ['Your body has a little more energy, which makes the next step lighter.','The tension drops and you can think more clearly.','Ordinary things taste good again, without needing more stimulation.','You have energy left for what you love doing.'],
+ ['The feeling becomes something you have, instead of something you are.','You know what is really going on and no longer have to fight it.','You choose what you do, instead of distraction choosing for you.','Feelings pass more quickly and you stay open.'],
+ ['It gets quieter in your head and you fight yourself less.','Your critic loses its grip, because you understand what it wants.','You trust your own abilities sooner.','You are free to try, even when it goes wrong.'],
+ ['You no longer have to carry it alone.','People understand you better and arguments get shorter.','You notice that people stay when they really see you.','Your relationships become deeper and calmer.'],
+ ['You get room to breathe and notice that the world keeps turning.','You swallow less and people know where they stand with you.','You have time for yourself and are nicer company afterwards.','Your schedule fits what matters to you.'],
+ ['You have finished something, and that gives confidence for tomorrow.','Your energy goes to something you can change.','You know better where you want to go.','You feel that what you do matters.']
+]};
+const place=n=>PL.findIndex(p=>n>=p.r[0]&&n<=p.r[1]);
+const places=lang=>P[lang]||P.nl;
+const layer=n=>place(n)>>1; /* twee plekken per laag */
 function section(a){
   let best=0, low=9;
   S.forEach((s,i)=>{const v=s.q.reduce((t,k)=>t+a[k],0)/s.q.length; if(v<low){low=v;best=i;}});
@@ -97,27 +141,24 @@ const spokes=(r0,R)=>S.map((s,i)=>{const a=PI+i*PI/3,[x,y]=pt(r0,a),[u,v]=pt(R,a
 
 /* kleur tussen twee ranks in, zodat er links geen naad zit die op losse ringen lijkt */
 const mix=(C,v)=>{const i=Math.max(0,Math.floor(v)), h=(c,k)=>parseInt(c.slice(k,k+2),16), a=C[i], b=C[Math.min(21,i+1)]; return 'rgb('+[1,3,5].map(k=>Math.round(h(a,k)+(h(b,k)-h(a,k))*Math.max(0,v-i)))+')';};
-/* Namen bij de buitenste rondes; verder naar binnen is er geen plek meer om ze te lezen */
-const TIERS=[['Wood',1,26],['Iron',4,22],['Bronze',7,18],['Silver',10,14]];
-/* C = kleuren per rank (app.js). 22 rondes van Wood III naar Challenger; elke ronde is 15% kleiner, kleuren lopen in elkaar over,
-   zodat je ziet dat het één doorlopende lijn is en geen losse ringen. */
+/* C = kleuren per rank (app.js). Acht rondes, één per plek: bewust weinig, het is een versimpelde weergave. */
 function home(lang,C){
-  const t=T[lang]||T.nl, R=300, N=22, rad=x=>R*Math.pow(.85,x), w=x=>rad(x)*.06, M=12;
+  const t=T[lang]||T.nl, R=300, N=8, rad=x=>R-(R-26)*x/N, w=x=>15-7*x/N, M=24;
   let h=`<defs><linearGradient id="spIn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${C[21]}" stop-opacity="0"/><stop offset="1" stop-color="${C[21]}"/></linearGradient></defs>`;
   S.forEach((s,i)=>{h+=`<path d="${wedge(R+8,i)}" fill="${s.c}" opacity=".13"/>`;});
   h+=spokes(0,R+8);
   h+=`<path d="M-343 112C-333 66 -302 52 -300 0" fill="none" stroke="url(#spIn)" stroke-width="${f(w(0))}"/>`;
-  for(let k=0;k<N*M;k++) h+=`<path d="${line(rad,k/M,Math.min(N,(k+1.06)/M))}" fill="none" stroke="${mix(C,21-k/M)}" stroke-width="${f(w(k/M))}"/>`;
-  /* zelfde vlak, steeds een paar rondes verder */
-  const A=[0,2,4,7,11].map(k=>{const x=k+1/12; return [...pt(rad(x),PI+PI/6),8.5*Math.pow(.95,k)];});
+  for(let k=0;k<N*M;k++) h+=`<path d="${line(rad,k/M,Math.min(N,(k+1.06)/M))}" fill="none" stroke="${mix(C,21-21*k/(N*M))}" stroke-width="${f(w(k/M))}"/>`;
+  /* zelfde vlak, elke ronde dichter bij het midden */
+  const A=[0,1,2,3,4,5,6].map(k=>{const x=k+1/12; return [...pt(rad(x),PI+PI/6),8.5-.5*k];});
   h+=`<path d="M${A.map(p=>f(p[0])+' '+f(p[1])).join('L')}" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>`
    +A.map(p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(p[2])}" fill="#fff" stroke="#0b0a12" stroke-width="3"/>`).join('');
-  h+=TIERS.map(([nm,k,z])=>`<text x="0" y="${f(-rad(k+.25)+z*.35)}" text-anchor="middle" ${FONT} font-weight="700" font-size="${z}" fill="#fff" stroke="#0b0a12" stroke-width="6" paint-order="stroke">${nm}</text>`).join('');
+  h+=places(lang).map(([nm],k)=>k>6?'':`<text x="0" y="${f(-rad(k+.25)+7)}" text-anchor="middle" ${FONT} font-weight="700" font-size="${24-k}" fill="#fff" stroke="#0b0a12" stroke-width="7" paint-order="stroke">${nm}</text>`).join('');
   h+=`<circle r="20" fill="${C[0]}" opacity=".3"/><circle r="11" fill="${C[0]}"/>`;
   h+=rim('spH',R+20,t.names,25);
   /* een lichtje reist over de lijn naar binnen */
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    h+=`<circle r="8" fill="${C[0]}" stroke="#0b0a12" stroke-width="2"><animateMotion dur="90s" repeatCount="indefinite" path="${line(rad,0,N)}"/></circle>`;
+    h+=`<circle r="8" fill="${C[0]}" stroke="#0b0a12" stroke-width="2"><animateMotion dur="60s" repeatCount="indefinite" path="${line(rad,0,N)}"/></circle>`;
   return h;
 }
 /* n = rank, s = vlak waar je staat */
@@ -139,8 +180,8 @@ function mine(lang,C,n,s,you){
 }
 /* alles wat de uitslag over jouw plek vertelt */
 function info(lang,n,s){
-  const t=T[lang]||T.nl, l=layer(n), [theme,step,how]=t.th[s][l];
-  return {name:t.names[s],next:t.names[(s+1)%6],wrap:s===5,theme,step,how,later:l<3?t.th[s][l+1][0]:'',c:S[s].c};
+  const t=T[lang]||T.nl, l=layer(n), p=place(n), [theme,step,how]=t.th[s][l];
+  return {name:t.names[s],next:t.names[(s+1)%6],wrap:s===5,theme,step,how,gain:(GAIN[lang]||GAIN.nl)[s][l],place:places(lang)[p],to:places(lang)[p+1],later:l<3?t.th[s][l+1][0]:'',c:S[s].c};
 }
-return {S,T,section,layer,home,mine,info};
+return {S,T,PL,places,place,section,layer,home,mine,info};
 })();
